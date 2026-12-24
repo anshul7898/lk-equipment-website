@@ -1,0 +1,121 @@
+import type { NextConfig } from "next";
+
+const isDev = process.env.NODE_ENV === "development";
+
+/**
+ * Content Security Policy. Inline scripts are allowed because statically
+ * generated pages cannot carry per-request nonces. Frames are limited to the
+ * YouTube player and the Google map on the contact page.
+ */
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' blob: data:",
+  "font-src 'self'",
+  "frame-src https://www.youtube-nocookie.com https://www.google.com https://maps.google.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+];
+
+const products = "/products";
+const water = `${products}/water-park-equipment`;
+const play = `${products}/playground-equipment`;
+const gym = `${products}/outdoor-gym-equipment`;
+const benches = `${products}/park-furniture/benches`;
+
+/**
+ * Pages of the previous website (lkequipment.in on IndiaMART) and where their
+ * content now lives. Permanent (308) redirects keep old links and search
+ * results working.
+ */
+const legacyRedirects: [string, string][] = [
+  ["/index.html", "/"],
+  ["/profile.html", "/about"],
+  ["/quality.html", "/quality"],
+  ["/enquiry.html", "/contact"],
+  ["/corporate-video.html", "/videos"],
+  ["/photos.html", "/projects"],
+  ["/original-pics-at-site.html", "/projects"],
+  ["/testimonial.html", "/about"],
+  ["/franchisee.html", "/contact?type=distribution"],
+  ["/sitemap.html", products],
+  ["/new-items.html", products],
+
+  ["/water-park-equipment.html", water],
+  ["/water-park.html", water],
+  ["/water-park-slides.html", `${water}/frp-water-slides`],
+  ["/water-multiple-station.html", `${water}/aqua-play-stations`],
+  ["/amusement-park.html", `${water}/aqua-play-stations/mini-water-park`],
+  ["/mini-water-park.html", `${water}/aqua-play-stations/mini-water-park`],
+  ["/rain-dance.html", `${water}/rain-dance-and-water-features/rain-dance-setup`],
+  ["/rain-dance-setup-and-installation-service.html", `${water}/rain-dance-and-water-features/rain-dance-setup`],
+  ["/swimming-pool.html", `${water}/rain-dance-and-water-features/mushroom-waterfall-umbrella`],
+
+  ["/playground-equipment.html", play],
+  ["/play-ground-equipment.html", play],
+  ["/children-playground-equipment.html", play],
+  ["/outdoor-playground-equipment.html", play],
+  ["/children-park-equipment.html", `${play}/multiplay-systems`],
+  ["/kids-playstation.html", `${play}/multiplay-systems`],
+  ["/multiplay-playground-equipment.html", `${play}/multiplay-systems`],
+  ["/play-stations.html", `${play}/multiplay-systems`],
+  ["/lldpe-multiplay-station.html", `${play}/multiplay-systems/lldpe-multiplay-station`],
+  ["/watching-tower-machines.html", `${play}/multiplay-systems/swing-with-slide`],
+  ["/playground-slide.html", `${play}/slides`],
+  ["/frp-playground-slide.html", `${play}/slides/frp-straight-slide`],
+  ["/playground-swing.html", `${play}/swings`],
+  ["/frp-dustbin.html", `${play}/swings`],
+  ["/see-saw.html", `${play}/see-saws-and-rockers`],
+  ["/merry-go-round.html", `${play}/merry-go-rounds`],
+  ["/playground-climber.html", `${play}/climbers`],
+  ["/net-climber.html", `${play}/climbers/net-climber`],
+
+  ["/green-outdoor-gym.html", gym],
+  ["/open-green-gym-equipment.html", gym],
+  ["/open-gym-equipment.html", gym],
+  ["/outdoor-fitness-and-gym-equipment.html", gym],
+  ["/outdoor-green-gym-equipment.html", gym],
+  ["/outdoor-physical-fitness-exercise-range.html", gym],
+
+  ["/playground-bench.html", benches],
+  ["/cast-iron-bench.html", `${benches}/cast-iron-bench`],
+  ["/fibre-reinforced-plastic-boat.html", `${benches}/cast-iron-bench`],
+  ["/garden-benches.html", `${benches}/frp-strip-cast-iron-bench`],
+  ["/park-garden-bench.html", `${benches}/frp-garden-bench`],
+];
+
+const nextConfig: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
+  poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+  async redirects() {
+    return legacyRedirects.map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
+};
+
+export default nextConfig;
