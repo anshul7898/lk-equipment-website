@@ -13,6 +13,25 @@ type Props = {
   label?: string;
 };
 
+function Arrow({ direction }: { direction: "left" | "right" }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.25"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="shrink-0"
+    >
+      {direction === "left" ? <path d="M20 12H4m6-6-6 6 6 6" /> : <path d="M4 12h16m-6-6 6 6-6 6" />}
+    </svg>
+  );
+}
+
 /** Full-screen photo viewer built on the native <dialog> element. */
 export function Lightbox({ images, index, onChange, label = "Photo viewer" }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -24,6 +43,19 @@ export function Lightbox({ images, index, onChange, label = "Photo viewer" }: Pr
     if (!dialog) return;
     if (index !== null && !dialog.open) dialog.showModal();
     if (index === null && dialog.open) dialog.close();
+  }, [index]);
+
+  // Escape closes the viewer wherever focus is. The native dialog only does this
+  // while focus is inside it, which is not guaranteed after clicking around.
+  useEffect(() => {
+    if (index === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      ref.current?.close();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [index]);
 
   // Close if the page is hidden and kept for back navigation.
@@ -69,11 +101,13 @@ export function Lightbox({ images, index, onChange, label = "Photo viewer" }: Pr
           </p>
           {count > 1 ? (
             <div className="flex justify-center gap-3 px-4 py-4">
-              <button type="button" onClick={() => step(-1)} className="btn btn-outline-light min-h-11">
+              <button type="button" onClick={() => step(-1)} className="btn btn-outline-light min-h-11 gap-2">
+                <Arrow direction="left" />
                 Previous photo
               </button>
-              <button type="button" onClick={() => step(1)} className="btn btn-outline-light min-h-11">
+              <button type="button" onClick={() => step(1)} className="btn btn-outline-light min-h-11 gap-2">
                 Next photo
+                <Arrow direction="right" />
               </button>
             </div>
           ) : (

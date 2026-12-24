@@ -32,7 +32,20 @@ export function ProductGallery({ images, productName }: { images: ImageAsset[]; 
           blurDataURL={main.blurDataURL}
           preload={active === 0}
         />
-        <span className="absolute bottom-4 right-4 rounded-full bg-navy/85 px-3.5 py-1.5 text-sm font-semibold text-white group-hover:bg-navy">
+        <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-navy/85 px-3.5 py-1.5 text-sm font-semibold text-white group-hover:bg-navy">
+          <svg
+            aria-hidden
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+          </svg>
           Enlarge
         </span>
       </button>

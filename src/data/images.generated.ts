@@ -606,9 +606,9 @@ export const imageSets: Record<string, ImageAsset[]> = {
     },
     {
       "src": "/images/products/double-swing-2.webp",
-      "width": 816,
-      "height": 816,
-      "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQABAAA4BaJQBOj+ACzDeDXMoQAP6vdIn409T/iFK4DKfnOduo+kxsYhd6FRnyj+uy8zCsMjAn3Q0eMAKhOAAA",
+      "width": 801,
+      "height": 601,
+      "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAwAgCdASoQAAwAA4BaJZgCdAD1qWiBb8LAAAD+r4wilnPzBcaZqHKSI/g4vrIlKKfRVsaTpzYQq4gK0B/h1YcOUgAAAA==",
       "alt": "Two-seater swing with a white frame in an open field"
     },
     {
@@ -1054,9 +1054,9 @@ export const imageSets: Record<string, ImageAsset[]> = {
   "net-climber": [
     {
       "src": "/images/products/net-climber-1.webp",
-      "width": 816,
+      "width": 614,
       "height": 816,
-      "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQABAAA4BaJZwAAt+6qxymAAD45ctjUbWrxI64XfwNAHjs5Qdg6Difo+yd4TjqAP2yPZBbB5zGGQpgAAA=",
+      "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoMABAAA4BaJZwAAupbnq/AAPjlh7B85frXtBHYlKdG0pRS4n/5huqND1IAGOlH7hkeGvtAjV+4oEHgAAA=",
       "alt": "Net climber with a yellow net on a blue frame"
     },
     {
@@ -1362,8 +1362,8 @@ export const imageSets: Record<string, ImageAsset[]> = {
     {
       "src": "/images/products/cast-iron-bench-6.webp",
       "width": 816,
-      "height": 816,
-      "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoQABAAA4BaJagCdAEPCepLBC+28AD+8YR3BKN4w44b1+plsqXKEj0eQ7EZjzIQZ3Nfz1X2U3z0IZU60LkhXLZD5kz6saSVrQAAAA==",
+      "height": 614,
+      "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoQAAwAA4BaJagCdAEPCZmk1cBQAAD+8YR3BKN4xFScko+6GUDtBPFoaDXAvD1DtAJz7ocRvTRl0JJzceSS/SHzIxOj1LMzQBAAAA==",
       "alt": "Green cast iron benches in the workshop"
     },
     {
@@ -1545,8 +1545,8 @@ export const imageSets: Record<string, ImageAsset[]> = {
     {
       "src": "/images/gallery/playgrounds-15.webp",
       "width": 800,
-      "height": 719,
-      "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQAA4AA4BaJZQAAn7cxv+9AADyptfJiu2FuDo03FjDmKphjV5inkdllqJlu60GTZCuSAAjp9v6B0dN1U1E1T/fi++Q5irPn/4Pf18Y73UGYAAA",
+      "height": 601,
+      "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAwAA4BaJZQAD4xvskq72eAAAPKm18mKwTntwelxPZVcwGTAxvdQ/gk3mBWMuD/iJiB2HOToQwQG/MUbQVwgUa505S8MyTktWrYTq7Zup1O902gAAA==",
       "alt": "Multiplay station with a pink spiral slide and three canopies"
     },
     {
