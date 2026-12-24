@@ -1,12 +1,14 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 
+import { ArrowIcon } from "@/components/icons";
 import { CtaBand, PageIntro } from "@/components/sections";
 import { certifications } from "@/data/certifications";
+import { imageSets } from "@/data/images.generated";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Quality",
+  title: "Quality checks for play and water park equipment",
   description:
     "How L. K. Equipment checks playground, water park and outdoor gym equipment for durability, safe usage, strength and comfort, and the finishes used across the range.",
   path: "/quality",
@@ -55,6 +57,7 @@ export default async function QualityPage() {
         crumbs={[{ href: "/quality", label: "Quality" }]}
         title="Quality"
         lead="Our quality team checks equipment before it leaves our works, and the materials, sizes and finishes of every order are agreed with you first."
+        image={imageSets["park-gym-setup"]?.[0]}
       />
 
       <section className="container-page py-16 md:py-20" aria-labelledby="checks-heading">
@@ -64,10 +67,11 @@ export default async function QualityPage() {
         <p className="mt-4 max-w-[60ch] text-lg text-slate">
           Products are checked in the quality checking unit at our works on four parameters.
         </p>
-        <ul className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="reveal-group mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {checks.map((c) => (
-            <li key={c.name} className="border-t-2 border-navy pt-5">
-              <h3 className="font-wide text-xl font-extrabold">{c.name}</h3>
+            <li key={c.name} className="rounded-[var(--radius-card)] border border-mist bg-white p-6 shadow-[var(--shadow-card)]">
+              <span aria-hidden className="block h-1.5 w-10 rounded-full bg-cyan" />
+              <h3 className="mt-4 font-wide text-xl font-extrabold">{c.name}</h3>
               <p className="mt-2 text-slate">{c.text}</p>
             </li>
           ))}
@@ -84,11 +88,12 @@ export default async function QualityPage() {
               Each product page lists the materials and finish of that item. If your site or tender needs a particular material or finish, tell us in
               your enquiry.
             </p>
-            <Link href="/manufacturing#materials-heading" className="link mt-5 inline-block font-semibold">
+            <Link href="/manufacturing#materials-heading" className="group mt-5 inline-flex items-center gap-2 font-bold text-cyan-ink hover:underline">
               Materials we work with
+              <ArrowIcon className="h-4 w-4" />
             </Link>
           </div>
-          <dl className="divide-y divide-mist rounded-[var(--radius-card)] border border-mist bg-white">
+          <dl className="reveal divide-y divide-mist overflow-hidden rounded-[var(--radius-card)] border border-mist bg-white shadow-[var(--shadow-card)]">
             {finishes.map((f) => (
               <div key={f.name} className="grid gap-1 px-5 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
                 <dt className="font-extrabold">{f.name}</dt>
@@ -103,10 +108,16 @@ export default async function QualityPage() {
         <h2 id="order-heading" className="max-w-2xl font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
           Quality through the order
         </h2>
-        <ol className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
+        <div aria-hidden className="mt-10 hidden h-1 overflow-hidden rounded-full bg-mist lg:block">
+          <div className="progress-line h-full w-full bg-[linear-gradient(90deg,var(--color-cyan),var(--color-yellow),var(--color-red),var(--color-green))]" />
+        </div>
+        <ol className="reveal-group mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.title} className="flex gap-4">
-              <span aria-hidden className="font-widest tabular text-[2.5rem] font-extrabold leading-none text-cyan-ink">
+              <span
+                aria-hidden
+                className="font-widest tabular inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-cyan-ink text-xl font-extrabold text-cyan-ink"
+              >
                 {i + 1}
               </span>
               <div>
@@ -124,9 +135,9 @@ export default async function QualityPage() {
             <h2 id="certificates-heading" className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
               Certificates
             </h2>
-            <ul className="mt-8 grid gap-5 md:grid-cols-2">
+            <ul className="reveal-group mt-8 grid gap-5 md:grid-cols-2">
               {certs.map((c) => (
-                <li key={c.number} className="rounded-[var(--radius-card)] border border-mist p-6">
+                <li key={c.number} className="rounded-[var(--radius-card)] border border-mist bg-white p-6 shadow-[var(--shadow-card)]">
                   <h3 className="text-xl font-extrabold">{c.name}</h3>
                   {c.scope ? <p className="mt-2 text-slate">{c.scope}</p> : null}
                   <dl className="mt-4 grid grid-cols-[8rem_1fr] gap-x-4 gap-y-1.5">
@@ -162,6 +173,7 @@ export default async function QualityPage() {
           <div className="md:text-right">
             <Link href="/contact?type=bulk-order" className="btn btn-navy">
               Send a tender enquiry
+              <ArrowIcon />
             </Link>
           </div>
         </div>

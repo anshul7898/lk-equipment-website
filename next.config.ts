@@ -3,15 +3,27 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 
 /**
+ * Google Analytics 4 or Google Tag Manager, when an ID is set (see
+ * .env.example). Their domains are added to the policy below only then, so a
+ * site without analytics loads nothing from Google until a visitor plays a
+ * video or reaches the map.
+ */
+const analyticsOn = Boolean(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || process.env.NEXT_PUBLIC_GTM_ID?.trim());
+const analyticsScript = analyticsOn ? " https://*.googletagmanager.com" : "";
+const analyticsConnect = analyticsOn ? " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" : "";
+const analyticsImg = analyticsOn ? " https://*.google-analytics.com https://*.googletagmanager.com" : "";
+
+/**
  * Content Security Policy. Inline scripts are allowed because statically
  * generated pages cannot carry per-request nonces. Frames are limited to the
  * YouTube player and the Google map on the contact page.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${analyticsScript}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
+  `img-src 'self' blob: data:${analyticsImg}`,
+  `connect-src 'self'${analyticsConnect}`,
   "font-src 'self'",
   "frame-src https://www.youtube-nocookie.com https://www.google.com https://maps.google.com",
   "object-src 'none'",
@@ -88,12 +100,39 @@ const legacyRedirects: [string, string][] = [
   ["/outdoor-green-gym-equipment.html", gym],
   ["/outdoor-physical-fitness-exercise-range.html", gym],
 
-  ["/playground-bench.html", benches],
+  ["/playground-bench.html", `${products}/park-furniture`],
   ["/cast-iron-bench.html", `${benches}/cast-iron-bench`],
   ["/fibre-reinforced-plastic-boat.html", `${benches}/cast-iron-bench`],
   ["/garden-benches.html", `${benches}/frp-strip-cast-iron-bench`],
   ["/park-garden-bench.html", `${benches}/frp-garden-bench`],
 ];
+
+/** Short addresses people type or print on brochures. */
+const aliasRedirects: [string, string][] = [
+  ["/about-us", "/about"],
+  ["/contact-us", "/contact"],
+];
+
+/**
+ * One host for the whole site. When the site address starts with www., the bare
+ * domain redirects to it (lkequipment.in/... to www.lkequipment.in/...), so
+ * search engines see one version of every page. HTTP to HTTPS is left to the
+ * host, which knows how requests reach it.
+ */
+const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.lkequipment.in");
+const hostRedirects = siteUrl.hostname.startsWith("www.")
+  ? [
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: siteUrl.hostname.slice(4) }],
+        destination: `${siteUrl.origin}/:path*`,
+        permanent: true,
+      },
+    ]
+  : [];
+
+/** Photos in /public change rarely; when one is replaced, give the new file a new name. */
+const assetCache = "public, max-age=2592000, stale-while-revalidate=86400";
 
 /**
  * GitHub Pages build (GITHUB_PAGES=true, see scripts/build-pages.mjs): a static
@@ -117,13 +156,22 @@ const serverConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Optimised photos are cached for 31 days. There is no purge, so a replaced photo needs a new file name.
+    minimumCacheTTL: 2678400,
   },
   turbopack: { rules: cssRules },
   async redirects() {
-    return legacyRedirects.map(([source, destination]) => ({ source, destination, permanent: true }));
+    return [
+      ...hostRedirects,
+      ...[...legacyRedirects, ...aliasRedirects].map(([source, destination]) => ({ source, destination, permanent: true })),
+    ];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/images/:path*", headers: [{ key: "Cache-Control", value: assetCache }] },
+      { source: "/og/:path*", headers: [{ key: "Cache-Control", value: assetCache }] },
+    ];
   },
 };
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { PageIntro } from "@/components/sections";
+import { analyticsEnabled } from "@/lib/analytics";
 import { pageMetadata } from "@/lib/seo";
 import { site, telHref } from "@/lib/site";
 
@@ -53,7 +54,16 @@ export default function PrivacyPolicyPage() {
           </p>
 
           <h2>Cookies, videos and maps</h2>
-          <p>This website does not use advertising or analytics cookies.</p>
+          {analyticsEnabled ? (
+            <p>
+              This website uses Google Analytics to count visits, the pages viewed, and taps on our phone number, email and WhatsApp links. When a form is
+              sent, it records only that an enquiry was made and which product or enquiry type it was about, never your name, number or message. Google
+              Analytics sets cookies for this, and Google&apos;s privacy policy applies to what it collects. Google signals and ad personalisation are
+              switched off, and the website does not use advertising cookies. You can block or delete these cookies in your browser settings.
+            </p>
+          ) : (
+            <p>This website does not use advertising or analytics cookies.</p>
+          )}
           <ul>
             <li>
               Videos are shown as a picture until you press play. The YouTube player then loads from youtube-nocookie.com, and YouTube&apos;s privacy policy

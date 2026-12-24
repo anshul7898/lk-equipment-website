@@ -1,14 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { CtaBand, PageIntro } from "@/components/sections";
+import { ArrowIcon } from "@/components/icons";
+import { CtaBand, PageIntro, TableScroll } from "@/components/sections";
 import { siteImages } from "@/data/images.generated";
 import { designRenders } from "@/data/gallery";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Manufacturing",
+  title: "Manufacturing in Nagpur: FRP, steel and LLDPE equipment",
   description:
     "L. K. Equipment manufactures playground, water park and outdoor gym equipment in Nagpur, with in-house design, quality checking, custom sizes and contract manufacturing.",
   path: "/manufacturing",
@@ -57,21 +58,23 @@ export default function ManufacturingPage() {
     <>
       <PageIntro
         crumbs={[{ href: "/manufacturing", label: "Manufacturing" }]}
-        title="Manufacturing"
+        title="Manufacturing in Nagpur"
         lead="Our equipment is made at our works in Nagpur, on premises of 20,000 sq ft with separate units for manufacturing, quality checking, warehousing and administration."
       />
 
       <section className="container-page grid gap-12 py-16 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16" aria-labelledby="works-heading">
-        <div className="relative aspect-square overflow-hidden rounded-[var(--radius-media)] bg-spray">
-          <Image
-            src={workshop.src}
-            alt={workshop.alt}
-            fill
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="object-cover"
-            placeholder="blur"
-            blurDataURL={workshop.blurDataURL}
-          />
+        <div className="lg:[@media(min-height:44rem)]:sticky lg:[@media(min-height:44rem)]:top-28">
+          <div className="parallax reveal-media relative aspect-square overflow-hidden rounded-[var(--radius-media)] bg-spray">
+            <Image
+              src={workshop.src}
+              alt={workshop.alt}
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+              placeholder="blur"
+              blurDataURL={workshop.blurDataURL}
+            />
+          </div>
         </div>
         <div>
           <h2 id="works-heading" className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
@@ -81,9 +84,9 @@ export default function ManufacturingPage() {
             The premises is divided into four units, each with its own job. It is connected to the highway, which helps us dispatch equipment on
             schedule by road or by cargo.
           </p>
-          <ul className="mt-8 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-mist bg-mist sm:grid-cols-2">
+          <ul className="reveal-group mt-8 grid gap-4 sm:grid-cols-2">
             {units.map((u) => (
-              <li key={u.name} className="bg-white p-5">
+              <li key={u.name} className="rounded-[var(--radius-card)] border border-mist bg-white p-5 shadow-[var(--shadow-card)]">
                 <h3 className="font-extrabold">{u.name}</h3>
                 <p className="mt-1 text-slate">{u.text}</p>
               </li>
@@ -110,8 +113,8 @@ export default function ManufacturingPage() {
           <p className="mt-4 max-w-[60ch] text-lg text-slate">
             Each product page lists the materials of that item. Across the range, these are the main ones.
           </p>
-          <div className="mt-10 overflow-x-auto rounded-[var(--radius-card)] border border-mist bg-white">
-            <table className="w-full min-w-[32rem] border-collapse text-left">
+          <TableScroll label="Materials used across the L. K. Equipment range" className="reveal mt-10 bg-white shadow-[var(--shadow-card)]">
+            <table className="w-full border-collapse text-left">
               <caption className="sr-only">Materials used across the L. K. Equipment range</caption>
               <thead className="border-b border-mist">
                 <tr>
@@ -126,15 +129,15 @@ export default function ManufacturingPage() {
               <tbody>
                 {materials.map((m) => (
                   <tr key={m.name} className="border-t border-mist align-top first:border-t-0">
-                    <th scope="row" className="w-[40%] px-5 py-3.5 font-semibold">
+                    <th scope="row" className="w-[40%] px-4 py-3.5 font-semibold sm:px-5">
                       {m.name}
                     </th>
-                    <td className="px-5 py-3.5 text-slate">{m.uses}</td>
+                    <td className="px-4 py-3.5 text-slate sm:px-5">{m.uses}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
         </div>
       </section>
 
@@ -164,7 +167,7 @@ export default function ManufacturingPage() {
         <ul className="mt-10 grid gap-4 md:grid-cols-3">
           {renders.map((r) => (
             <li key={r.src}>
-              <div className="relative aspect-video overflow-hidden rounded-[var(--radius-card)] bg-spray">
+              <div className="reveal-media relative aspect-video overflow-hidden rounded-[var(--radius-card)] bg-spray [--reveal-radius:var(--radius-card)]">
                 <Image src={r.src} alt={r.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" placeholder="blur" blurDataURL={r.blurDataURL} />
               </div>
             </li>
@@ -183,6 +186,7 @@ export default function ManufacturingPage() {
             </p>
             <Link href="/contact?type=manufacturing-partnership" className="btn btn-navy mt-7">
               Discuss contract manufacturing
+              <ArrowIcon />
             </Link>
           </div>
           <div>

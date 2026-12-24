@@ -6,7 +6,7 @@ import { clientGroups, sectors } from "@/data/clients";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Clients and industries",
+  title: "Clients: schools, municipal parks, resorts and townships",
   description:
     "L. K. Equipment supplies schools, municipal bodies, defence campuses, PSU townships, resorts and housing projects across India with play and water park equipment.",
   path: "/clients",
@@ -25,9 +25,9 @@ export default function ClientsPage() {
         <h2 id="industries-heading" className="max-w-2xl font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
           Industries we serve
         </h2>
-        <ul className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-mist bg-mist sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="reveal-group mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {sectors.map((s) => (
-            <li key={s.name} className="flex flex-col bg-white p-6">
+            <li key={s.name} className="flex flex-col rounded-[var(--radius-card)] border border-mist bg-white p-6 shadow-[var(--shadow-card)]">
               <h3 className="text-lg font-extrabold">{s.name}</h3>
               <p className="mt-2 text-slate">{s.detail}</p>
               <ul className="mt-auto flex flex-wrap gap-2 pt-5" aria-label={`Product ranges for ${s.name.toLowerCase()}`}>
@@ -37,7 +37,7 @@ export default function ClientsPage() {
                     <li key={slug} data-lane={c.lane}>
                       <Link
                         href={categoryHref(slug)}
-                        className="inline-flex items-center gap-2 rounded-full border border-mist px-3 py-1.5 text-sm font-semibold hover:border-navy"
+                        className="inline-flex min-h-9 items-center gap-2 rounded-full border border-[#768da0] px-3 py-1.5 text-sm font-semibold transition-colors hover:border-navy hover:bg-spray"
                       >
                         <span aria-hidden className="lane-bar h-2.5 w-2.5 rounded-full" />
                         {c.shortName}
@@ -64,7 +64,7 @@ export default function ClientsPage() {
           </div>
           <div className="mt-10 columns-1 gap-5 md:columns-2 lg:columns-3">
             {clientGroups.map((g) => (
-              <section key={g.sector} className="mb-5 break-inside-avoid rounded-[var(--radius-card)] bg-white p-6" aria-labelledby={`group-${slugify(g.sector)}`}>
+              <section key={g.sector} className="mb-5 break-inside-avoid rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]" aria-labelledby={`group-${slugify(g.sector)}`}>
                 <h3 id={`group-${slugify(g.sector)}`} className="text-lg font-extrabold">
                   {g.sector}
                 </h3>

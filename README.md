@@ -44,6 +44,7 @@ public/images/         Every photo, as WebP, served by this site (nothing is hot
 scripts/               check-site.mjs (site crawler) and add-image.mjs (photo converter)
 tests/                 Tests run by npm test
 docs/content-audit.md  Audit of the old site and the owner's confirmation list
+docs/seo/              SEO report, keyword map, content plan and the owner's SEO tasks
 ```
 
 ## Updating content
@@ -145,15 +146,42 @@ Before switching the domain:
 
 The 49 old `.html` addresses redirect permanently (308) to the matching new pages, so old links and search results keep working. After launch, submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools, and update the website link on the company's Google Business Profile, YouTube channel and IndiaMART listing.
 
-Security headers, including the Content Security Policy, are set in `next.config.ts`. Adding analytics, a chat widget or another embed means adding its domains there, or the browser will block it.
+Security headers, including the Content Security Policy, are set in `next.config.ts`. Google Analytics and Tag Manager domains are added automatically when their IDs are set; a chat widget or another embed means adding its domains there, or the browser will block it.
+
+## Search engines and analytics
+
+The full SEO report, keyword map and owner checklist are in [docs/seo/](docs/seo/). In short:
+
+- `NEXT_PUBLIC_SITE_URL` sets canonical addresses, the sitemap and structured data. When it starts with `www.`, the bare domain redirects permanently to it.
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION` add the Search Console and Bing verification tags (a DNS record verifies the whole domain instead and needs no code).
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` (GA4, `G-...`) or `NEXT_PUBLIC_GTM_ID` (`GTM-...`) switches analytics on. Nothing loads without one. The site then reports `generate_lead` when a form is sent, and `phone_call_click`, `email_click` and `whatsapp_click`; no names, numbers or messages are sent to Google.
+- Preview copies stay out of search results: `SITE_NOINDEX=true`, the GitHub Pages build and Vercel preview deployments all send `noindex`.
+
+All three affect the built pages, so rebuild after changing them.
 
 ## Testing
 
-- `npm test`: unique slugs and valid categories; every product has photos, a summary, specs and sources; no prices; SEO description lengths; related products; image files and alt text; video thumbnails; gallery photos; clients and industries; form validation (mobile numbers, required fields, enquiry types); the rate limit.
+- `npm test`: unique slugs and valid categories; every product has photos, a summary, specs and sources; no prices; SEO description lengths; related products; image files and alt text; video thumbnails; gallery photos; clients and industries; form validation (mobile numbers, required fields, enquiry types); the rate limit; unique titles, descriptions, intros and FAQs for every category, range and product, and the canonical address of ranges that duplicate another page.
 - `npm run lint` and `npm run build`.
-- `npm run check:site -- http://localhost:3000`, with `npm start` running: every page in the sitemap (status, a single h1, heading order, title, description, canonical address, Open Graph image, JSON-LD, alt text, local images only, internal links and #anchors), the 49 legacy redirects, robots.txt, the 404 status of unknown addresses and the security headers. It exits with code 1 if anything fails.
+- `npm run check:site -- http://localhost:3000`, with `npm start` running: every page in the sitemap (status, a single h1, heading order, title, unique description, canonical address matching `og:url`, robots meta, Open Graph image, JSON-LD without prices, offers or ratings, alt text, local images only, internal links and #anchors), the legacy and alias redirects, the bare-domain redirect, robots.txt, the 404 status of unknown addresses and the security headers. It exits with code 1 if anything fails.
 
 During development the pages were also checked in headless Chrome at widths from 320 to 1920 px: horizontal overflow, menus, lightbox, gallery filters, video player, and both forms with delivery switched off, switched on and rate limited, and with WhatsApp on and off. Those browser scripts are not part of this project.
+
+## Browser support and accessibility
+
+The site targets WCAG 2.2 level AA. The full audit, with what was tested and what still needs a real device, is in [docs/accessibility-report.md](docs/accessibility-report.md).
+
+**Browsers.** Full design and interactivity need Chrome or Edge 111+, Firefox 111+, or Safari 16.4+ (iOS and iPadOS 16.4+). That is the documented support floor of Next.js 16 and Tailwind CSS 4. Older browsers, including many smart TVs made before 2023, cannot read the main stylesheet, because they do not support CSS cascade layers. For them, a small script in `src/app/layout.tsx` loads `public/legacy.css` instead, which gives a plain single-column page where every link, phone number and form still works. Modern browsers never download that file.
+
+When changing the design, keep to these rules:
+
+- Size things in `rem`, not `px`, so they follow the visitor's text size. On large displays (QHD, 4K, TVs) the root font size is raised in `globals.css`, which scales the whole layout.
+- Keep the focus ring from `globals.css`. It sits outside the cascade layers on purpose, so utility classes cannot remove it.
+- Every new control needs a visible label, at least a 24 x 24 px target, and must work by keyboard. Do not rely on hover alone.
+- Body text needs 4.5:1 contrast with its background; large text, icons and field borders need 3:1.
+- Use `.h-viewport` and `.min-h-viewport` instead of `h-screen` or `h-dvh`; they include a fallback for older browsers.
+- Wide tables go in a scroll box with `role="region"`, an accessible name and `tabIndex={0}` (see `VariantsTable` in `src/components/sections.tsx`).
+- Motion must stop under `prefers-reduced-motion`; the global rule in `globals.css` covers transitions and animations.
 
 ## Content rules
 

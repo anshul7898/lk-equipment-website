@@ -5,10 +5,13 @@
  *   npm run build && npm run start          (in one terminal)
  *   npm run check:site -- http://localhost:3000
  *
- * Checks: status codes, one h1 and no skipped heading levels, title,
- * description, canonical URL, Open Graph image, valid JSON-LD, alt text,
- * local images only, internal links and #anchors, legacy redirects, robots.txt,
- * the 404 page and security headers. Exits with code 1 if anything fails.
+ * Checks: status codes, one h1 and no skipped heading levels, unique titles and
+ * descriptions, canonical URL and og:url, robots meta, Open Graph image, valid
+ * JSON-LD (with no offers, ratings or reviews, which the site does not have),
+ * alt text, local images only, internal links and #anchors, the canonical URL
+ * of linked pages left out of the sitemap, legacy redirects, the www host
+ * redirect, robots.txt, the 404 page and security headers. Exits with code 1 if
+ * anything fails.
  */
 import nextConfig from "../next.config.ts";
 
@@ -66,14 +69,16 @@ function analyse(path, html) {
   const description = decode(metas.find((m) => m.name === "description")?.content ?? "");
   const ogImage = metas.find((m) => m.property === "og:image")?.content;
   const canonical = tags(html, "link").find((l) => l.rel === "canonical")?.href;
+  const ogUrl = metas.find((m) => m.property === "og:url")?.content;
   const robots = metas.find((m) => m.name === "robots")?.content ?? "";
+  const googlebot = metas.find((m) => m.name === "googlebot")?.content ?? "";
 
   const headings = [...body.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1]));
   const images = tags(body, "img");
   const links = tags(body, "a").map((a) => decode(a.href ?? ""));
   const iframes = tags(body, "iframe");
   const ids = new Set([...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
-  return { title, description, ogImage, canonical, robots, headings, images, links, iframes, jsonLd, ids };
+  return { title, description, ogImage, canonical, ogUrl, robots, googlebot, headings, images, links, iframes, jsonLd, ids };
 }
 
 // 1. Sitemap
@@ -103,15 +108,19 @@ for (const path of pagePaths) {
   const a = analyse(path, html);
 
   if (!a.title) fail(path, "missing <title>");
-  else if (a.title.length > 70) warn(path, `title is ${a.title.length} characters: ${a.title}`);
+  // Google cuts titles at about 600 px. The site name at the end may be cut (Google shows it above the result anyway),
+  // but the part before " | " must fit: about 60 characters.
+  else if (a.title.split(" | ")[0].length > 60 || a.title.length > 75) warn(path, `title is ${a.title.length} characters: ${a.title}`);
   if (!a.description) fail(path, "missing meta description");
   else if (a.description.length < 50 || a.description.length > 170) warn(path, `description is ${a.description.length} characters`);
   titles.set(a.title, [...(titles.get(a.title) ?? []), path]);
   descriptions.set(a.description, [...(descriptions.get(a.description) ?? []), path]);
 
   if (a.canonical !== SITE_URL + (path === "/" ? "" : path) && a.canonical !== SITE_URL + path) fail(path, `canonical is ${a.canonical}`);
+  if (a.ogUrl !== a.canonical) fail(path, `og:url ${a.ogUrl} differs from the canonical URL`);
   if (!a.ogImage) fail(path, "missing og:image");
   if (/noindex/.test(a.robots)) fail(path, "page is marked noindex");
+  if (!/max-image-preview:large/.test(a.googlebot)) fail(path, "googlebot meta without max-image-preview:large");
 
   const h1s = a.headings.filter((h) => h === 1).length;
   if (h1s !== 1) fail(path, `${h1s} h1 elements`);
@@ -139,6 +148,8 @@ for (const path of pagePaths) {
     try {
       const data = JSON.parse(raw);
       for (const item of [data].flat()) types.push(item["@type"]);
+      // The site sells by quotation and publishes no reviews: none of these may appear.
+      if (/"(offers|aggregateRating|review|price|priceCurrency)"\s*:/.test(raw)) fail(path, "JSON-LD has offers, prices, ratings or reviews");
     } catch (e) {
       fail(path, `invalid JSON-LD: ${e.message}`);
     }
@@ -170,7 +181,7 @@ for (const path of pagePaths) {
 }
 
 for (const [t, paths] of titles) if (paths.length > 1) fail("titles", `"${t}" is used on ${paths.join(", ")}`);
-for (const paths of descriptions.values()) if (paths.length > 1) warn("descriptions", `the same description is used on ${paths.join(", ")}`);
+for (const paths of descriptions.values()) if (paths.length > 1) fail("descriptions", `the same description is used on ${paths.join(", ")}`);
 
 // 3. Internal links and anchors
 for (const [href, from] of linkTargets) {
@@ -181,10 +192,31 @@ for (const [href, from] of linkTargets) {
     continue;
   }
   if (hash && !new RegExp(`\\sid="${hash}"`).test(target.html)) fail(from[0], `link to ${href}: anchor not found`);
+  // A linked page left out of the sitemap must name a sitemap page as its canonical URL.
+  const linkedPath = new URL(pathAndQuery || "/", SITE_URL).pathname;
+  if (!pagePaths.includes(linkedPath) && !pagePaths.includes(pathAndQuery)) {
+    const canonical = analyse(linkedPath, target.html).canonical ?? "";
+    if (!pagePaths.includes(toPath(canonical))) fail(linkedPath, `not in the sitemap, and its canonical URL ${canonical} is not either`);
+  }
 }
 
 // 4. Legacy redirects
-const redirects = await nextConfig.redirects();
+const allRedirects = await nextConfig.redirects();
+const redirects = allRedirects.filter((r) => !r.has);
+for (const r of allRedirects.filter((r) => r.has?.[0]?.type === "host")) {
+  // The bare domain redirects to www. Node's fetch cannot set the Host header, so use a raw request.
+  const host = r.has[0].value;
+  const res = await new Promise((resolve, reject) => {
+    const u = new URL(BASE + "/about");
+    import("node:http").then(({ request }) =>
+      request({ host: u.hostname, port: u.port, path: u.pathname, headers: { host } }, (r) => (r.resume(), resolve(r)))
+        .on("error", reject)
+        .end(),
+    );
+  });
+  const location = res.headers.location ?? "";
+  if (res.statusCode !== 308 || location !== `${SITE_URL}/about`) fail(`host ${host}`, `expected 308 to ${SITE_URL}/about, got ${res.statusCode} ${location}`);
+}
 for (const r of redirects) {
   const res = await get(r.source);
   const location = res.headers.get("location") ?? "";

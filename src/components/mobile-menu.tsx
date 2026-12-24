@@ -1,13 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 
 import type { NavLink } from "@/lib/navigation";
 
+import { ArrowIcon } from "./icons";
 import { Logo } from "./logo";
 
-type ProductMenu = { href: string; label: string; lane: string; links: NavLink[] }[];
+type ProductMenu = { href: string; label: string; lane: string; image?: { src: string; blurDataURL: string }; links: NavLink[] }[];
 
 export function MobileMenu({
   productMenu,
@@ -52,9 +54,9 @@ export function MobileMenu({
         ref={dialogRef}
         aria-label="Site menu"
         onClose={() => setIsOpen(false)}
-        className="mobile-menu m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-white p-0 text-navy"
+        className="mobile-menu h-viewport m-0 max-h-none w-full max-w-none overflow-y-auto bg-white p-0 text-navy shadow-[var(--shadow-lift)] sm:ml-auto sm:mr-0 sm:max-w-[30rem]"
       >
-        <div className="sticky top-0 z-10 flex h-[72px] items-center justify-between border-b border-mist bg-white px-5">
+        <div className="sticky top-0 z-10 flex min-h-[4.5rem] items-center justify-between border-b border-mist bg-white px-5">
           <Link href="/" onClick={close} aria-label="L. K. Equipment home">
             <Logo />
           </Link>
@@ -74,7 +76,12 @@ export function MobileMenu({
           <ul className="mt-3 space-y-5">
             {productMenu.map((c) => (
               <li key={c.href} data-lane={c.lane} className="border-l-4 border-[var(--lane)] pl-4">
-                <Link href={c.href} onClick={close} className="font-wide text-xl font-extrabold">
+                <Link href={c.href} onClick={close} className="flex items-center gap-3 font-wide text-xl font-extrabold">
+                  {c.image ? (
+                    <span className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-spray">
+                      <Image src={c.image.src} alt="" fill sizes="4rem" className="object-cover" placeholder="blur" blurDataURL={c.image.blurDataURL} />
+                    </span>
+                  ) : null}
                   {c.label}
                 </Link>
                 <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
@@ -106,6 +113,7 @@ export function MobileMenu({
           <div className="mt-8 grid gap-3">
             <Link href="/request-a-quote" onClick={close} className="btn btn-primary w-full">
               Request a quote
+              <ArrowIcon />
             </Link>
             <a href={`tel:${phone.tel}`} className="btn btn-outline w-full">
               Call {phone.display}

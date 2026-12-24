@@ -1,0 +1,214 @@
+/*
+  Fallback styles for browsers without CSS cascade layers: roughly Chrome and
+  Edge before version 99, Safari before 15.4, Firefox before 97, and many smart
+  TVs made before 2023. Those browsers ignore the site's main stylesheet, so the
+  inline script in app/layout.tsx loads this file instead and adds the "legacy"
+  class to <html>. It gives a plain, readable single-column page in which every
+  link, form and phone number works, including without JavaScript.
+
+  Keep it to long-supported CSS: no custom properties, grid, :is() or layers.
+*/
+
+html.legacy body {
+  max-width: 60em;
+  margin: 0 auto;
+  padding: 0 1em 2em;
+  background: #fff;
+  color: #0a2b4e;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 100%;
+  line-height: 1.55;
+}
+
+html.legacy h1,
+html.legacy h2,
+html.legacy h3 {
+  line-height: 1.2;
+}
+
+/* The site's motion lives outside the cascade layers, so some of it still
+   reaches these browsers. Switch it off: the plain page should not move, and
+   older TV browsers are slow to animate. */
+html.legacy *,
+html.legacy *:before,
+html.legacy *:after {
+  -webkit-animation: none !important;
+  animation: none !important;
+  -webkit-transition: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  -webkit-transform: none !important;
+  transform: none !important;
+  scale: none !important;
+  translate: none !important;
+}
+
+html.legacy a {
+  color: #006a93;
+}
+
+html.legacy :focus {
+  outline: 3px solid #006a93;
+  outline-offset: 2px;
+}
+
+/* Photos: show them in the flow at a sensible size, whatever inline position
+   the image component gave them. */
+html.legacy img {
+  position: static !important;
+  display: block;
+  width: auto !important;
+  max-width: 100%;
+  height: auto !important;
+  max-height: 28em;
+  margin: 0.5em 0;
+}
+
+html.legacy svg {
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: middle;
+}
+
+html.legacy .hero-lanes {
+  display: none;
+}
+
+/* Visually hidden text stays available to screen readers. */
+html.legacy .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Header: the logo, then every menu link as a plain list. The menu buttons need
+   JavaScript and a modern browser, so their panels are shown open instead. */
+html.legacy header {
+  padding: 0.75em 0;
+  border-bottom: 1px solid #d6e3ea;
+}
+
+html.legacy header ul {
+  margin: 0.5em 0;
+  padding: 0;
+  list-style: none;
+}
+
+html.legacy header li {
+  display: inline-block;
+  margin: 0 1em 0.4em 0;
+}
+
+html.legacy header nav [hidden] {
+  display: block;
+  margin: 0.5em 0;
+}
+
+/* Category photos in the menu panels would put several large pictures above
+   every page; the links alone are enough here. */
+html.legacy header img,
+html.legacy header picture {
+  display: none !important;
+}
+
+html.legacy header nav button[aria-expanded],
+html.legacy button[aria-haspopup="dialog"] {
+  display: none;
+}
+
+/* Dialogs (mobile menu, photo viewer) stay closed; their links are elsewhere. */
+html.legacy dialog {
+  display: none;
+}
+
+html.legacy dialog[open] {
+  display: block;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  overflow: auto;
+  background: #fff;
+}
+
+html.legacy section,
+html.legacy footer {
+  margin: 1.5em 0;
+}
+
+html.legacy footer {
+  padding-top: 1em;
+  border-top: 1px solid #d6e3ea;
+}
+
+/* Buttons and button-styled links */
+html.legacy .btn,
+html.legacy button {
+  display: inline-block;
+  margin: 0.25em 0.5em;
+  padding: 0.6em 1.1em;
+  line-height: 1.2;
+  border: 2px solid #0a2b4e;
+  border-radius: 1.5em;
+  background: #ffc21a;
+  color: #0a2b4e;
+  font: bold 1em Arial, Helvetica, sans-serif;
+  text-decoration: none;
+}
+
+/* Forms. The hidden spam-trap field must stay hidden. */
+html.legacy form div[aria-hidden="true"] {
+  display: none;
+}
+
+html.legacy label {
+  display: block;
+  margin-top: 0.9em;
+  font-weight: bold;
+}
+
+html.legacy input,
+html.legacy select,
+html.legacy textarea {
+  display: block;
+  width: 100%;
+  max-width: 32em;
+  margin: 0.3em 0 0.2em;
+  padding: 0.55em;
+  border: 1.5px solid #768da0;
+  border-radius: 6px;
+  font: 1em Arial, Helvetica, sans-serif;
+  color: #0a2b4e;
+  background: #fff;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+html.legacy input[type="checkbox"],
+html.legacy input[type="radio"] {
+  display: inline-block;
+  width: auto;
+}
+
+/* Tables */
+html.legacy table {
+  border-collapse: collapse;
+}
+
+html.legacy th,
+html.legacy td {
+  padding: 0.4em 0.6em;
+  border: 1px solid #d6e3ea;
+  text-align: left;
+  vertical-align: top;
+}
+
+html.legacy iframe {
+  max-width: 100%;
+  border: 0;
+}

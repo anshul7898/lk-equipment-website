@@ -984,8 +984,8 @@ export const imageSets: Record<string, ImageAsset[]> = {
     {
       "src": "/images/products/abc-climber-1.webp",
       "width": 1600,
-      "height": 1600,
-      "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQABAAA4BaJZAAAuXfDm5gAP73QhWuAOJA1/4n4UoiOJ7btRvwsDFdjCP6Njp8Zu/JP27BqAhbpFmh3H737jTvxRxV+ndh0MO8TMdsgAA=",
+      "height": 946,
+      "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQAAkAA4BaJbACdAD6hdukoAD+uEJw7WeCRm2Jvn20zYBmOYe78ds7HP4hYZMb839I5MAINzUfEZZqWffEyms4eaGiPp4cQu1OAAAA",
       "alt": "A-B-C letter climber in red and yellow in a garden"
     },
     {
@@ -1385,8 +1385,8 @@ export const imageSets: Record<string, ImageAsset[]> = {
     {
       "src": "/images/products/frp-strip-cast-iron-bench-2.webp",
       "width": 1000,
-      "height": 1000,
-      "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoQABAAA4BaJQBOj+ADAw8v5E6AAP71Bxaz5Ry/bdbQH9DXRuk2CPzjzVd9TEf1eETnFWwkBO7YQ4yAAAA=",
+      "height": 682,
+      "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoQAAsAA4BaJYgCdAEPR19yyyigAP60CQcxEunYzlSEu8V0zlpjzJTbVkkjz5aLbsC9QCh9ZEm79dATdAAAAA==",
       "alt": "Brown FRP strip bench with cast iron legs on a paved floor"
     },
     {
@@ -1430,9 +1430,9 @@ export const imageSets: Record<string, ImageAsset[]> = {
     },
     {
       "src": "/images/gallery/water-parks-3.webp",
-      "width": 720,
-      "height": 1280,
-      "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAQCdASoJABAAA4BaJbACdADX3fgAAN+uXqnOptzuMYnJBAJUrhMxbtr0CKyhTot+4BHetump2fda/9Ulk8f4/4P4v62u+P6Q35FePXpIAA==",
+      "width": 1280,
+      "height": 720,
+      "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQAAkAA4BaJbACdEyAAMfb4AD+JyJaiNI/zOFOcgSDTWxEcYU5cw/4tRS7LSZPLoymxwb9T0V8enh/SAku//THuFkuzmtl9v/4Mp/k399OAAAA",
       "alt": "Aerial view of an aqua play station in a pool"
     },
     {
@@ -1446,9 +1446,9 @@ export const imageSets: Record<string, ImageAsset[]> = {
   "gallery-playgrounds": [
     {
       "src": "/images/gallery/playgrounds-1.webp",
-      "width": 556,
-      "height": 502,
-      "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAA4AA4BaJQBOgCHpTSIPMJmAAP62zHCKenLloL1GQHSFDZPqWFJjrRSpHk/QfYUsrZjONNrPcDKJzeBEtaSFJYVAFKQrjuf/NMayXnHu1GHVSSkafZpoAAA=",
+      "width": 490,
+      "height": 386,
+      "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAA0AA4BaJYgCdADbpXYYUgAA/nW1ZXvw4DyOn457qxVFgi4oL7MNZ+BvHTPU2+CP4YAGZEoWZSNsghTB5uvGZDeots9TI6qaGsmPpKOyqggA",
       "alt": "Multiplay station with a blue spiral slide and coloured roofs during installation"
     },
     {

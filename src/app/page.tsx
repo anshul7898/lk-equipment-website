@@ -1,22 +1,36 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
 
+import { CategoryTile } from "@/components/category-tile";
+import { CountUp } from "@/components/count-up";
 import { ContactFormFromParams, EnquiryForm } from "@/components/enquiry-form";
-import { HeroLanes } from "@/components/hero-lanes";
+import { LaneStripe } from "@/components/hero-lanes";
+import { ArrowIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
+import { ProductRail, type RailItem } from "@/components/product-rail";
 import { VideoFacade } from "@/components/video-facade";
-import { categories, categoryHref, productHref, productImages, productsIn } from "@/data/catalogue";
+import {
+  categories,
+  categoryHref,
+  getProduct,
+  productCard,
+  productHref,
+  productImages,
+  products,
+  productsIn,
+  subcategoryCanonical,
+} from "@/data/catalogue";
 import { sectors } from "@/data/clients";
 import { imageSets, siteImages, videoThumbnails } from "@/data/images.generated";
 import { featuredVideo } from "@/data/videos";
-import { localBusinessJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
+import { organizationJsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
 import { site, telHref } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Water park and playground equipment manufacturer in Nagpur | L. K. Equipment",
+  title: "Water park and playground equipment manufacturer in India | L. K. Equipment",
   description:
-    "L. K. Equipment, Nagpur, makes FRP water slides, aqua play stations, rain dance setups, multiplay systems, swings, climbers, outdoor gyms and park benches.",
+    "Manufacturer and supplier in Nagpur of FRP water slides, aqua play stations, rain dance setups, multiplay systems, outdoor gyms and park benches across India.",
   path: "/",
   absoluteTitle: true,
 });
@@ -37,8 +51,31 @@ const tileImages: Record<string, string> = {
   "park-furniture": "cast-iron-bench",
 };
 
+/** Featured products, alternating between the ranges so "All ranges" shows variety from the first card. */
+const featured = [
+  "multilane-racer-slide",
+  "frp-multiplay-station",
+  "park-gym-setup",
+  "frp-strip-cast-iron-bench",
+  "aqua-multiplay-station",
+  "children-park-multiplay-station",
+  "surf-board",
+  "cast-iron-bench",
+  "spiral-tube-slide",
+  "lldpe-multiplay-station",
+  "rower",
+  "kids-water-play-setup",
+  "arch-swing",
+  "four-seater-merry-go-round",
+  "pendulum-slide",
+  "abc-climber",
+];
+
+const HERO_PRODUCT = "multilane-racer-slide";
+
 export default function HomePage() {
-  const hero = imageSets["multilane-racer-slide"][0];
+  const heroProduct = getProduct(HERO_PRODUCT);
+  const [hero, heroThumb] = imageSets[HERO_PRODUCT];
   const waterProducts = productsIn("water-park-equipment");
   const mosaic = [
     productImages("spiral-tube-slide")[2],
@@ -48,93 +85,180 @@ export default function HomePage() {
   ];
   const workshop = siteImages["workshop-slides"];
   const [water, ...others] = categories;
+  // One link per equipment type, to the page that ranks for it (see subcategoryCanonical).
+  const equipmentTypes = [
+    ...new Map(
+      categories.flatMap((c) =>
+        c.subcategories.map((s) => {
+          const href = subcategoryCanonical(c, s);
+          // One-word names ("Slides", "Benches") need their range to make sense out of context.
+          return [href, { href, label: /\s/.test(s.name) ? s.name : (s.heading ?? s.name), lane: c.lane }] as const;
+        }),
+      ),
+    ).values(),
+  ];
+  const railItems: RailItem[] = featured.flatMap((slug) => {
+    const p = getProduct(slug);
+    return p ? [{ ...productCard(p), category: p.category }] : [];
+  });
 
   return (
     <>
-      <JsonLd data={[organizationJsonLd(), localBusinessJsonLd()]} />
+      <JsonLd data={[organizationJsonLd(categories), websiteJsonLd()]} />
 
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-navy text-white">
-        <HeroLanes className="absolute inset-0 -z-10 h-full w-full opacity-90" />
-        <div className="container-page grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:py-24">
-          <div>
-            <h1 className="font-widest text-[clamp(1.85rem,8.6vw,2.4rem)] leading-[1.03] sm:text-[3.1rem] lg:text-[3.05rem] xl:text-[3.85rem]">
-              Water park and playground equipment, made in Nagpur
-            </h1>
-            <p className="mt-6 max-w-[58ch] text-lg text-foam">
-              L. K. Equipment manufactures FRP water slides, aqua play stations, multiplay systems, swings, see-saws, climbers, outdoor gym equipment,
-              park benches and rain dance setups for resorts, schools, municipal parks and housing societies.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/products" className="btn btn-primary">
-                Explore our products
-              </Link>
-              <Link href="/request-a-quote" className="btn btn-outline-light">
-                Request a quote
-              </Link>
-            </div>
-            <p className="mt-6 text-foam">
-              <Link href="/contact" className="link-light font-semibold">
-                Contact us
-              </Link>{" "}
-              or call{" "}
-              <a href={telHref()} className="link-light font-semibold tabular">
-                {site.phone.display}
-              </a>
-            </p>
+      {/* Hero: one installation photo, full bleed, with the headline set over its darker side. */}
+      <section className="relative isolate overflow-hidden bg-abyss text-white" aria-labelledby="hero-heading">
+        <div className="hero-media absolute inset-0 -z-10">
+          <div className="hero-photo absolute inset-0">
+            <Image
+              src={hero.src}
+              alt={hero.alt}
+              fill
+              preload
+              fetchPriority="high"
+              sizes="100vw"
+              className="object-cover object-[64%_45%]"
+              placeholder="blur"
+              blurDataURL={hero.blurDataURL}
+            />
           </div>
-          <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-media)] shadow-[0_30px_60px_-30px_rgb(0_0_0_/_0.6)]">
-              <Image
-                src={hero.src}
-                alt={hero.alt}
-                fill
-                preload
-                sizes="(min-width: 1024px) 46vw, 100vw"
-                className="object-cover"
-                placeholder="blur"
-                blurDataURL={hero.blurDataURL}
-              />
-            </div>
-          </div>
+          {/* Phones: an even veil with a deep base for the text. Wider screens: dark on the text side, clear on the photo side. */}
+          <span aria-hidden className="absolute inset-0 bg-abyss/55 md:bg-[linear-gradient(90deg,var(--color-abyss)_0%,rgb(4_21_42/0.88)_30%,rgb(4_21_42/0.3)_60%,rgb(4_21_42/0)_100%)]" />
+          <span aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-abyss via-abyss/80 to-transparent md:h-2/5 md:from-abyss/90 md:via-abyss/30" />
         </div>
+
+        <div className="container-page relative flex min-h-[min(94svh,56rem)] flex-col justify-end pb-14 pt-20 md:pb-24 md:pt-32 lg:min-h-[min(90svh,58rem)]">
+          {/* The h1 names what the company is; the slogan below it is display text. */}
+          <h1 id="hero-heading" className="hero-fade flex items-center gap-3 font-semibold text-foam" style={{ "--step": -3 } as CSSProperties}>
+            <LaneStripe className="h-1.5 w-12 shrink-0 overflow-hidden rounded-full" />
+            Water park and playground equipment manufacturer in Nagpur, India
+          </h1>
+          <p className="mt-5 max-w-[17ch] font-widest text-[clamp(2rem,5.4vw+0.6rem,5.1rem)] font-extrabold leading-[0.98] tracking-[-0.015em] text-balance">
+            <span className="hero-line">
+              <span>Engineering exciting experiences.</span>
+            </span>{" "}
+            <span className="hero-line" style={{ "--line": 1 } as CSSProperties}>
+              <span>Building extraordinary play spaces.</span>
+            </span>
+          </p>
+          <p className="hero-fade mt-6 max-w-[56ch] text-foam md:mt-7 md:text-lg" style={{ "--step": 0 } as CSSProperties}>
+            We design and manufacture FRP water slides, aqua play stations, multiplay systems, outdoor gyms and park furniture for resorts, schools,
+            municipal parks and housing societies across India.
+          </p>
+          <div className="hero-fade mt-7 flex flex-wrap gap-3 md:mt-9" style={{ "--step": 1 } as CSSProperties}>
+            <Link href="/products" className="btn btn-primary">
+              Explore our products
+              <ArrowIcon />
+            </Link>
+            <Link href="/request-a-quote" className="btn btn-outline-light">
+              Request a quote
+            </Link>
+          </div>
+          <p className="hero-fade mt-6 text-foam" style={{ "--step": 2 } as CSSProperties}>
+            Or call{" "}
+            <a href={telHref()} className="link-light font-semibold tabular">
+              {site.phone.display}
+            </a>
+          </p>
+
+          {heroProduct && heroThumb ? (
+            <Link
+              href={productHref(heroProduct)}
+              className="hero-fade group absolute bottom-24 right-5 hidden max-w-xs items-center gap-4 rounded-[1.25rem] bg-abyss/80 p-3 pr-5 ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-abyss lg:flex xl:right-8"
+              style={{ "--step": 3 } as CSSProperties}
+            >
+              <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl">
+                <Image src={heroThumb.src} alt="" fill sizes="80px" className="object-cover" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm text-foam">In the photo</span>
+                <span className="block font-bold leading-snug">{heroProduct.name}</span>
+              </span>
+              <ArrowIcon className="h-5 w-5 shrink-0" />
+            </Link>
+          ) : null}
+        </div>
+        <LaneStripe animate="draw" className="absolute inset-x-0 bottom-0" />
       </section>
 
-      {/* Range */}
+      {/* Ranges */}
       <section className="container-page py-16 md:py-24" aria-labelledby="range-heading">
-        <div className="max-w-3xl">
-          <h2 id="range-heading" className="font-wide text-[2rem] leading-tight md:text-[2.75rem]">
-            Much more than water slides
-          </h2>
-          <p className="mt-4 text-lg text-slate">
-            Four product ranges, from single pieces to complete installations: equipment for water parks, children&apos;s playgrounds, open-air gyms and
-            public seating.
-          </p>
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-3xl">
+            <h2 id="range-heading" className="font-wide text-[2rem] leading-tight md:text-[2.75rem]">
+              Much more than water slides
+            </h2>
+            <p className="reveal mt-4 text-lg text-slate">
+              Four product ranges, from single pieces to complete installations: equipment for water parks, children&apos;s playgrounds, open-air gyms
+              and public seating.
+            </p>
+          </div>
+          <Link href="/products" className="group reveal inline-flex shrink-0 items-center gap-2 font-bold text-cyan-ink hover:underline">
+            See all {products.length} products
+            <ArrowIcon className="h-4 w-4" />
+          </Link>
         </div>
-        <div className="mt-10 grid gap-5 lg:grid-cols-3 lg:grid-rows-2">
-          <CategoryTile category={water} imageSet={tileImages[water.slug]} large />
+        <ul className="reveal-group mt-10 grid gap-5 lg:grid-cols-3 lg:grid-rows-2">
+          <li className="lg:col-span-2 lg:row-span-2">
+            <CategoryTile category={water} image={imageSets[tileImages[water.slug]]?.[0]} size="large" />
+          </li>
           {others.slice(0, 2).map((c) => (
-            <CategoryTile key={c.slug} category={c} imageSet={tileImages[c.slug]} />
+            <li key={c.slug}>
+              <CategoryTile category={c} image={imageSets[tileImages[c.slug]]?.[0]} />
+            </li>
           ))}
-        </div>
-        <div className="mt-5">
-          <CategoryTile category={others[2]} imageSet={tileImages[others[2].slug]} wide />
+          <li className="lg:col-span-3">
+            <CategoryTile category={others[2]} image={imageSets[tileImages[others[2].slug]]?.[0]} size="wide" />
+          </li>
+        </ul>
+        <nav aria-labelledby="types-heading" className="reveal mt-12">
+          <h3 id="types-heading" className="text-lg font-extrabold">
+            Find equipment by type
+          </h3>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
+            {equipmentTypes.map((t) => (
+              <li key={t.href} data-lane={t.lane}>
+                <Link href={t.href} className="chip">
+                  <span aria-hidden className="lane-bar h-2 w-2 rounded-full" />
+                  {t.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </section>
+
+      {/* Featured products */}
+      <section className="overflow-hidden bg-spray" aria-labelledby="featured-heading">
+        <div className="container-page py-16 md:py-24">
+          <div className="max-w-3xl">
+            <h2 id="featured-heading" className="font-wide text-[2rem] leading-tight md:text-[2.75rem]">
+              Featured equipment
+            </h2>
+            <p className="reveal mt-4 text-lg text-slate">
+              A selection from each range. Choose a range to narrow the list, then swipe or use the arrows to browse.
+            </p>
+          </div>
+          <div className="mt-9">
+            <ProductRail items={railItems} categories={categories.map((c) => ({ value: c.slug, label: c.shortName }))} />
+          </div>
         </div>
       </section>
 
       {/* Water parks */}
-      <section className="bg-navy text-white" aria-labelledby="water-heading" data-lane="cyan">
+      <section className="relative isolate overflow-hidden bg-navy text-white" aria-labelledby="water-heading" data-lane="cyan">
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_80%_at_0%_100%,rgb(11_90_143/0.55),transparent_70%)]" />
         <div className="container-page grid gap-12 py-16 md:py-24 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div>
             <span aria-hidden className="lane-bar block h-1.5 w-16 rounded-full" />
             <h2 id="water-heading" className="mt-5 font-wide text-[2rem] leading-tight md:text-[2.75rem]">
               From a single slide to a complete water park
             </h2>
-            <p className="mt-5 max-w-[56ch] text-lg text-foam">
-              We design and build FRP water slides, aqua play stations and rain dance areas, and take on complete water parks as design only, design and
-              build, or turnkey projects.
+            <p className="reveal mt-5 max-w-[56ch] text-lg text-foam">
+              We design and build FRP water slides, aqua play stations and rain dance areas, and take on complete water parks as design only, design
+              and build, or turnkey projects.
             </p>
-            <ul className="mt-7 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+            <ul className="reveal mt-7 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {waterProducts.map((p) => (
                 <li key={p.slug}>
                   <Link href={productHref(p)} className="font-semibold text-white underline decoration-cyan decoration-2 underline-offset-4 hover:decoration-white">
@@ -143,46 +267,62 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="reveal mt-9 flex flex-wrap gap-3">
               <Link href="/contact?type=water-park" className="btn btn-primary">
                 Plan a water park project
+                <ArrowIcon />
               </Link>
               <Link href={categoryHref("water-park-equipment")} className="btn btn-outline-light">
                 See water park equipment
               </Link>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3 md:gap-4">
-            {mosaic.map((img) =>
+          <ul className="grid grid-cols-2 gap-3 md:gap-4">
+            {mosaic.map((img, i) =>
               img ? (
-                <div key={img.src} className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)]">
+                <li
+                  key={img.src}
+                  className={`reveal-media relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] [--reveal-radius:var(--radius-card)] ${i % 2 ? "lg:translate-y-8" : ""}`}
+                >
                   <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 26vw, 50vw" className="object-cover" placeholder="blur" blurDataURL={img.blurDataURL} />
-                </div>
+                </li>
               ) : null,
             )}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* Manufacturing */}
-      <section className="bg-spray" aria-labelledby="works-heading">
-        <div className="container-page grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div className="relative aspect-square overflow-hidden rounded-[var(--radius-media)]">
-            <Image src={workshop.src} alt={workshop.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" placeholder="blur" blurDataURL={workshop.blurDataURL} />
+      <section className="bg-white" aria-labelledby="works-heading">
+        <div className="container-page grid gap-10 py-16 md:py-24 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
+          <div className="parallax reveal-media relative aspect-[4/5] overflow-hidden rounded-[var(--radius-media)] bg-spray sm:aspect-[4/3] lg:aspect-[4/5]">
+            <Image src={workshop.src} alt={workshop.alt} fill sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" placeholder="blur" blurDataURL={workshop.blurDataURL} />
           </div>
           <div>
             <h2 id="works-heading" className="font-wide text-[2rem] leading-tight md:text-[2.75rem]">
               Made at our works in Nagpur
             </h2>
-            <p className="mt-5 max-w-[58ch] text-lg text-slate">
-              Our premises in Nagpur has its own units for manufacturing, quality checking and warehousing. Sizes, colours and layouts can be adapted for
-              each order, and we also take on contract manufacturing.
+            <p className="reveal mt-5 max-w-[58ch] text-lg text-slate">
+              Our premises in Nagpur has its own units for manufacturing, quality checking and warehousing. Sizes, colours and layouts can be adapted
+              for each order, and we also take on contract manufacturing.
             </p>
-            <dl className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+            <dl className="reveal mt-8 grid grid-cols-2 gap-6 border-y border-mist py-7">
               <div>
-                <dt className="font-bold">Premises</dt>
-                <dd className="mt-1 text-slate">20,000 sq ft in Nagpur, with road access to the highway</dd>
+                <dt className="sr-only">Premises</dt>
+                <dd className="font-widest text-[clamp(2.1rem,3vw+1rem,3.1rem)] font-extrabold leading-none">
+                  <CountUp value={20000} />
+                </dd>
+                <dd className="mt-2 text-slate">sq ft premises in Nagpur, with road access to the highway</dd>
               </div>
+              <div>
+                <dt className="sr-only">Product range</dt>
+                <dd className="font-widest text-[clamp(2.1rem,3vw+1rem,3.1rem)] font-extrabold leading-none">
+                  <CountUp value={products.length} />
+                </dd>
+                <dd className="mt-2 text-slate">products across four ranges</dd>
+              </div>
+            </dl>
+            <dl className="reveal mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-2">
               <div>
                 <dt className="font-bold">Departments</dt>
                 <dd className="mt-1 text-slate">Manufacturing, quality checking, warehousing and administration</dd>
@@ -191,36 +331,45 @@ export default function HomePage() {
                 <dt className="font-bold">Team</dt>
                 <dd className="mt-1 text-slate">Architects, designers, quality controllers, R&amp;D staff and a skilled workforce</dd>
               </div>
-              <div>
+              <div className="sm:col-span-2">
                 <dt className="font-bold">Materials across the range</dt>
                 <dd className="mt-1 text-slate">FRP, GI and MS steel, cast iron and LLDPE</dd>
               </div>
             </dl>
-            <Link href="/manufacturing" className="btn btn-navy mt-9">
+            <Link href="/manufacturing" className="btn btn-navy reveal mt-9">
               About our manufacturing
+              <ArrowIcon />
             </Link>
           </div>
         </div>
       </section>
 
       {/* Sectors */}
-      <section className="container-page py-16 md:py-24" aria-labelledby="sectors-heading">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <h2 id="sectors-heading" className="max-w-2xl font-wide text-[2rem] leading-tight md:text-[2.75rem]">
-            Who we supply
-          </h2>
-          <Link href="/clients" className="link font-semibold">
-            Clients and industries
-          </Link>
+      <section className="border-t border-mist bg-white" aria-labelledby="sectors-heading">
+        <div className="container-page py-16 md:py-24">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <h2 id="sectors-heading" className="max-w-2xl font-wide text-[2rem] leading-tight md:text-[2.75rem]">
+              Who we supply
+            </h2>
+            <Link href="/clients" className="group inline-flex items-center gap-2 font-bold text-cyan-ink hover:underline">
+              Clients and industries
+              <ArrowIcon className="h-4 w-4" />
+            </Link>
+          </div>
+          <ul className="reveal-group mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {sectors.map((s) => (
+              <li key={s.name} className="rounded-[var(--radius-card)] border border-mist bg-white p-6 shadow-[var(--shadow-card)]">
+                <ul aria-hidden className="flex gap-1.5">
+                  {s.categories.map((slug) => (
+                    <li key={slug} data-lane={categories.find((c) => c.slug === slug)?.lane} className="lane-bar h-1.5 w-6 rounded-full" />
+                  ))}
+                </ul>
+                <h3 className="mt-4 text-lg font-extrabold">{s.name}</h3>
+                <p className="mt-2 text-slate">{s.detail}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-mist bg-mist sm:grid-cols-2 lg:grid-cols-3">
-          {sectors.map((s) => (
-            <li key={s.name} className="bg-white p-6">
-              <h3 className="text-lg font-extrabold">{s.name}</h3>
-              <p className="mt-2 text-slate">{s.detail}</p>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* Process */}
@@ -229,10 +378,16 @@ export default function HomePage() {
           <h2 id="process-heading" className="max-w-2xl font-wide text-[2rem] leading-tight md:text-[2.75rem]">
             How an order runs
           </h2>
-          <ol className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          <div aria-hidden className="mt-10 hidden h-1 overflow-hidden rounded-full bg-mist lg:block">
+            <div className="progress-line h-full w-full bg-[linear-gradient(90deg,var(--color-cyan),var(--color-yellow),var(--color-red),var(--color-green))]" />
+          </div>
+          <ol className="reveal-group mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {steps.map((s, i) => (
               <li key={s.title} className="flex gap-4">
-                <span aria-hidden className="font-widest tabular text-[2.5rem] font-extrabold leading-none text-cyan-ink">
+                <span
+                  aria-hidden
+                  className="font-widest tabular inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-cyan-ink text-xl font-extrabold text-cyan-ink"
+                >
                   {i + 1}
                 </span>
                 <div>
@@ -247,16 +402,19 @@ export default function HomePage() {
 
       {/* Video */}
       <section className="container-page grid gap-10 py-16 md:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center" aria-labelledby="video-heading">
-        <VideoFacade id={featuredVideo.id} title={featuredVideo.title} thumbnail={videoThumbnails[featuredVideo.id]} />
+        <div className="reveal-media rounded-[var(--radius-card)] [--reveal-radius:var(--radius-card)]">
+          <VideoFacade id={featuredVideo.id} title={featuredVideo.title} thumbnail={videoThumbnails[featuredVideo.id]} />
+        </div>
         <div>
           <h2 id="video-heading" className="font-wide text-[2rem] leading-tight md:text-[2.5rem]">
             See our work on video
           </h2>
-          <p className="mt-4 max-w-[52ch] text-lg text-slate">
+          <p className="reveal mt-4 max-w-[52ch] text-lg text-slate">
             Watch our company video, product videos and 3D walkthroughs of water park designs prepared by our team.
           </p>
-          <Link href="/videos" className="btn btn-outline mt-7">
+          <Link href="/videos" className="btn btn-outline reveal mt-7">
             Watch all videos
+            <ArrowIcon />
           </Link>
         </div>
       </section>
@@ -275,9 +433,14 @@ export default function HomePage() {
               <ContactFormFromParams phone={site.phone} />
             </Suspense>
           </div>
-          <aside className="h-fit rounded-[var(--radius-card)] bg-navy p-7 text-foam md:p-8" aria-label="Contact details">
+          <aside
+            className="relative isolate h-fit overflow-hidden rounded-[var(--radius-media)] bg-navy p-7 text-foam shadow-[var(--shadow-lift)] md:p-9 lg:[@media(min-height:44rem)]:sticky lg:[@media(min-height:44rem)]:top-28"
+            aria-label="Contact details"
+          >
+            <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_100%_0%,rgb(11_90_143/0.7),transparent_70%)]" />
+            <LaneStripe className="mb-7 h-1.5 w-16 overflow-hidden rounded-full" />
             <h3 className="text-xl font-extrabold text-white">Prefer to talk?</h3>
-            <a href={telHref()} className="mt-3 block font-wide text-2xl font-extrabold text-white tabular hover:underline">
+            <a href={telHref()} className="mt-3 block text-[1.7rem] font-extrabold leading-tight text-white tabular hover:underline">
               {site.phone.display}
             </a>
             <h3 className="mt-7 font-bold text-white">{site.office.label}</h3>
@@ -291,7 +454,7 @@ export default function HomePage() {
             <Link href="/contact" className="link-light mt-5 inline-block font-semibold">
               Directions and other contact details
             </Link>
-            <p className="mt-7 border-t border-white/15 pt-5 text-sm">
+            <p className="mt-7 border-t border-[#ffffff26] pt-5 text-sm">
               Planning a water park?{" "}
               <Link href="/products/water-park-equipment/water-park-projects/turnkey-water-park" className="link-light">
                 See how our project service works
@@ -302,53 +465,5 @@ export default function HomePage() {
         </div>
       </section>
     </>
-  );
-}
-
-function CategoryTile({
-  category,
-  imageSet,
-  large,
-  wide,
-}: {
-  category: (typeof categories)[number];
-  imageSet: string;
-  large?: boolean;
-  wide?: boolean;
-}) {
-  const img = imageSets[imageSet]?.[0];
-  const count = productsIn(category.slug).length;
-  return (
-    <article
-      data-lane={category.lane}
-      className={`group relative isolate flex overflow-hidden rounded-[var(--radius-media)] bg-navy text-white ${
-        large ? "min-h-[26rem] lg:col-span-2 lg:row-span-2 lg:min-h-[36rem]" : wide ? "min-h-[16rem] md:min-h-[14rem]" : "min-h-[17rem]"
-      }`}
-    >
-      {img ? (
-        <Image
-          src={img.src}
-          alt={img.alt}
-          fill
-          sizes={large ? "(min-width: 1024px) 66vw, 100vw" : wide ? "100vw" : "(min-width: 1024px) 33vw, 100vw"}
-          className="-z-10 object-cover"
-          placeholder="blur"
-          blurDataURL={img.blurDataURL}
-        />
-      ) : null}
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/95 via-navy-deep/45 to-transparent" />
-      <div className={`mt-auto w-full p-6 md:p-8 ${wide ? "md:flex md:items-end md:justify-between md:gap-8" : ""}`}>
-        <div>
-          <span aria-hidden className="lane-bar block h-1.5 w-14 rounded-full" />
-          <h3 className={`mt-4 font-wide font-extrabold leading-tight ${large ? "text-[2rem] md:text-[2.6rem]" : "text-[1.6rem]"}`}>
-            <Link href={categoryHref(category.slug)} className="after:absolute after:inset-0 after:content-[''] group-hover:underline">
-              {category.name}
-            </Link>
-          </h3>
-          <p className={`mt-2 text-foam ${large ? "max-w-[44ch] text-lg" : "max-w-[40ch]"}`}>{category.summary}</p>
-        </div>
-        <p className={`mt-3 text-sm font-semibold text-white ${wide ? "md:mt-0 md:shrink-0" : ""}`}>{count} products</p>
-      </div>
-    </article>
   );
 }

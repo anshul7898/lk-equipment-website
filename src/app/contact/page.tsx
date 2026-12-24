@@ -3,14 +3,16 @@ import { Suspense } from "react";
 
 import { WhatsAppIcon } from "@/components/contact-actions";
 import { ContactFormFromParams, EnquiryForm } from "@/components/enquiry-form";
+import { LaneStripe } from "@/components/hero-lanes";
+import { ArrowIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { MapEmbed, PageIntro, mapsDirectionsHref } from "@/components/sections";
 import { PhoneIcon } from "@/components/site-header";
-import { localBusinessJsonLd, pageMetadata } from "@/lib/seo";
+import { organizationJsonLd, pageMetadata } from "@/lib/seo";
 import { site, telHref, whatsappHref } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Contact us",
+  title: "Contact us: playground equipment manufacturer in Nagpur",
   description:
     "Call L. K. Equipment, Nagpur, or send an enquiry for water park, playground and outdoor gym equipment. Office at Rajat Hills, Amravati Road, Nagpur 440033.",
   path: "/contact",
@@ -22,22 +24,24 @@ export default function ContactPage() {
 
   return (
     <>
-      <JsonLd data={localBusinessJsonLd()} />
+      <JsonLd data={organizationJsonLd()} />
       <PageIntro
         crumbs={[{ href: "/contact", label: "Contact us" }]}
         title="Contact us"
         lead="Call us or send an enquiry. Tell us about the site, the people who will use it and the equipment you have in mind, and we will reply with suggestions and a quotation."
       />
 
-      <section className="container-page grid gap-12 py-16 md:py-20 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+      <section className="container-page grid gap-12 py-16 md:py-20 lg:grid-cols-[1fr_1.6fr] lg:items-start lg:gap-14">
         <div className="space-y-9">
-          <div>
-            <h2 className="text-xl font-extrabold">Call us</h2>
-            <a href={telHref()} className="mt-2 inline-flex items-center gap-3 font-wide text-[1.75rem] font-extrabold tabular hover:underline">
-              <PhoneIcon className="h-6 w-6 text-cyan-ink" />
+          <div className="relative isolate overflow-hidden rounded-[var(--radius-media)] bg-navy p-7 text-foam shadow-[var(--shadow-lift)] md:p-8">
+            <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_100%_0%,rgb(11_90_143/0.7),transparent_70%)]" />
+            <LaneStripe className="mb-6 h-1.5 w-16 overflow-hidden rounded-full" />
+            <h2 className="text-xl font-extrabold text-white">Call us</h2>
+            <a href={telHref()} className="mt-2 inline-flex items-center gap-3 text-[1.7rem] font-extrabold leading-tight text-white tabular hover:underline">
+              <PhoneIcon className="h-6 w-6 shrink-0 text-cyan" />
               {site.phone.display}
             </a>
-            <p className="mt-1 text-slate">
+            <p className="mt-2">
               Contact person: {leader.name}, {leader.role}
             </p>
           </div>
@@ -71,8 +75,9 @@ export default function ContactPage() {
                 </span>
               ))}
             </address>
-            <a href={mapsDirectionsHref()} className="link mt-2 inline-block font-semibold" target="_blank" rel="noopener noreferrer">
+            <a href={mapsDirectionsHref()} className="group mt-2 inline-flex items-center gap-2 font-bold text-cyan-ink hover:underline" target="_blank" rel="noopener noreferrer">
               Get directions<span className="sr-only"> on Google Maps (opens in a new tab)</span>
+              <ArrowIcon className="h-4 w-4" />
             </a>
           </div>
 
@@ -91,14 +96,14 @@ export default function ContactPage() {
             <h2 className="text-xl font-extrabold">Business details</h2>
             <dl className="mt-2 grid grid-cols-[6rem_1fr] gap-y-1 text-slate">
               <dt className="font-semibold">GSTIN</dt>
-              <dd className="tabular">{site.gstin}</dd>
+              <dd className="tabular wrap-anywhere">{site.gstin}</dd>
               <dt className="font-semibold">Firm</dt>
               <dd>{site.legalForm}</dd>
             </dl>
           </div>
         </div>
 
-        <div id="enquiry" className="scroll-mt-24">
+        <div id="enquiry" className="scroll-mt-24 rounded-[var(--radius-media)] border border-mist bg-white p-5 shadow-[var(--shadow-lift)] sm:p-7 md:p-10">
           <h2 className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">Send an enquiry</h2>
           <p className="mb-8 mt-3 max-w-[58ch] text-lg text-slate">
             For a quotation on a specific product, use the{" "}

@@ -1,13 +1,14 @@
+const LANE_COLOURS = ["#00AEEF", "#FFC21A", "#EF4B3F", "#2EAA5B"];
+
 /**
- * Four slide lanes in the category colours, drawn once when the home page
- * loads. They run from the top right corner, behind the hero photo, to the
- * bottom edge, and stay clear of the headline and text. Decorative only.
+ * Four slide lanes in the category colours, sweeping down from the top right
+ * like a multilane racer slide. They draw themselves as their band scrolls
+ * into view (see .lane-paths in globals.css). Decorative only.
  */
-export function HeroLanes({ className = "" }: { className?: string }) {
-  const lanes = ["#00AEEF", "#FFC21A", "#EF4B3F", "#2EAA5B"];
+export function LanePaths({ className = "" }: { className?: string }) {
   return (
-    <svg className={`hero-lanes ${className}`} viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden>
-      {lanes.map((color, i) => {
+    <svg className={`lane-paths ${className}`} viewBox="780 -40 760 760" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden>
+      {LANE_COLOURS.map((color, i) => {
         const x = i * 26;
         const y = i * 20;
         return (
@@ -22,5 +23,23 @@ export function HeroLanes({ className = "" }: { className?: string }) {
         );
       })}
     </svg>
+  );
+}
+
+/**
+ * The four lane colours as a flat stripe: the site's signature edge (under
+ * the home page hero, along the top of the footer). "draw" grows it once on
+ * page load; "scroll" grows it as it scrolls into view.
+ */
+export function LaneStripe({ className = "", animate }: { className?: string; animate?: "draw" | "scroll" }) {
+  const motion = animate === "draw" ? "lane-stripe-draw" : animate === "scroll" ? "lane-stripe-scroll" : "";
+  return (
+    // A span (displayed as flex by .lane-stripe), so it can sit inside text elements too.
+    <span aria-hidden className={`lane-stripe ${motion} ${className}`}>
+      <span className="bg-cyan" />
+      <span className="bg-yellow" />
+      <span className="bg-red" />
+      <span className="bg-green" />
+    </span>
   );
 }

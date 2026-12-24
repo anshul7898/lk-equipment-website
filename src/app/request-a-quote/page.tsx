@@ -2,13 +2,14 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { EnquiryForm, QuoteFormFromParams } from "@/components/enquiry-form";
+import { LaneStripe } from "@/components/hero-lanes";
 import { PageIntro } from "@/components/sections";
 import { productOptions } from "@/data/catalogue";
 import { pageMetadata } from "@/lib/seo";
 import { site, telHref } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Request a quote",
+  title: "Request a quote for playground and water park equipment",
   description:
     "Request a quotation from L. K. Equipment, Nagpur, for FRP water slides, multiplay systems, swings, see-saws, outdoor gym equipment, park benches or a rain dance setup.",
   path: "/request-a-quote",
@@ -34,16 +35,16 @@ export default function RequestAQuotePage() {
         lead="Choose the product, tell us how many you need and where they will be installed. We will reply with a quotation and the specifications."
       />
 
-      <section className="container-page grid gap-12 py-16 md:py-20 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
-        <div>
+      <section className="container-page grid gap-12 py-16 md:py-20 lg:grid-cols-[1.6fr_1fr] lg:items-start lg:gap-14">
+        <div className="rounded-[var(--radius-media)] border border-mist bg-white p-5 shadow-[var(--shadow-lift)] sm:p-7 md:p-10">
           <h2 className="sr-only">Quotation request form</h2>
           <Suspense fallback={<EnquiryForm kind="product" productOptions={options} phone={site.phone} />}>
             <QuoteFormFromParams productOptions={options} phone={site.phone} />
           </Suspense>
         </div>
 
-        <aside className="h-fit space-y-8 lg:sticky lg:top-28" aria-labelledby="helpful-heading">
-          <div className="rounded-[var(--radius-card)] border border-mist p-6 md:p-7">
+        <aside className="h-fit space-y-6 lg:[@media(min-height:44rem)]:sticky lg:[@media(min-height:44rem)]:top-28" aria-labelledby="helpful-heading">
+          <div className="rounded-[var(--radius-card)] border border-mist bg-white p-6 shadow-[var(--shadow-card)] md:p-7">
             <h2 id="helpful-heading" className="text-xl font-extrabold">
               What helps us quote
             </h2>
@@ -60,12 +61,14 @@ export default function RequestAQuotePage() {
             </p>
           </div>
 
-          <div className="rounded-[var(--radius-card)] bg-navy p-6 text-foam md:p-7">
+          <div className="relative isolate overflow-hidden rounded-[var(--radius-card)] bg-navy p-6 text-foam shadow-[var(--shadow-lift)] md:p-7">
+            <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_100%_0%,rgb(11_90_143/0.7),transparent_70%)]" />
+            <LaneStripe className="mb-5 h-1.5 w-14 overflow-hidden rounded-full" />
             <h2 className="text-xl font-extrabold text-white">Prefer to talk?</h2>
-            <a href={telHref()} className="mt-2 block font-wide text-2xl font-extrabold text-white tabular hover:underline">
+            <a href={telHref()} className="mt-2 block text-[1.6rem] font-extrabold leading-tight text-white tabular hover:underline">
               {site.phone.display}
             </a>
-            <p className="mt-5 border-t border-white/15 pt-5">
+            <p className="mt-5 border-t border-[#ffffff26] pt-5">
               Planning a whole water park or playground?{" "}
               <Link href="/contact#enquiry" className="link-light">
                 Send a project enquiry

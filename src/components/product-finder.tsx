@@ -38,7 +38,7 @@ export function ProductFinder({ items, categories }: { items: FinderItem[]; cate
               type="button"
               aria-pressed={category === c.value}
               onClick={() => setCategory(c.value)}
-              className="rounded-full border-2 border-navy px-4 py-2 font-semibold hover:bg-spray aria-pressed:bg-navy aria-pressed:text-white"
+              className="chip"
             >
               {c.label}
             </button>
@@ -50,14 +50,15 @@ export function ProductFinder({ items, categories }: { items: FinderItem[]; cate
       </p>
       {visible.length ? (
         <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {/* Keyed by slug: cards that come back into the list after a filter change fade in, the rest stay put. */}
           {visible.map((i) => (
-            <li key={i.slug}>
+            <li key={i.slug} className="fade-in">
               <ProductCard product={i} />
             </li>
           ))}
         </ul>
       ) : (
-        <div className="mt-4 rounded-[var(--radius-card)] border border-mist bg-spray p-6">
+        <div className="fade-in mt-4 rounded-[var(--radius-card)] border border-mist bg-spray p-6">
           <p className="font-semibold">No products match your search.</p>
           <p className="mt-1 text-slate">
             Try a different word, or{" "}

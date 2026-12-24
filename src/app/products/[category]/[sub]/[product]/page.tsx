@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { WhatsAppIcon } from "@/components/contact-actions";
+import { ArrowIcon } from "@/components/icons";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
@@ -18,14 +19,22 @@ import {
   productImages,
   products,
   relatedProducts,
+  subcategoryCanonical,
   subcategoryHref,
 } from "@/data/catalogue";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, productJsonLd } from "@/lib/seo";
 import { absoluteUrl, site, telHref, whatsappHref } from "@/lib/site";
 
 export function generateStaticParams() {
   return products.map((p) => ({ category: p.category, sub: p.sub, product: p.slug }));
 }
+
+/**
+ * Every product page is prerendered from generateStaticParams, so navigating to
+ * one loads a finished page. This only opts the route out of the instant
+ * navigation check, which would otherwise want params read inside Suspense.
+ */
+export const instant = false;
 
 function load(categorySlug: string, subSlug: string, productSlug: string) {
   const product = getProduct(productSlug);
@@ -58,23 +67,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
   const keySpecs = product.specs.slice(0, 4);
   const wa = whatsappHref(`Hello L. K. Equipment, I would like a quotation for ${product.name}. ${absoluteUrl(href)}`);
   const related = relatedProducts(product);
+  // Where the range label above the name leads: nowhere when the range page is this product's own page.
+  const rangeHref = subcategoryCanonical(category, sub);
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: product.name,
-          description: [product.summary, ...product.description].join(" "),
-          url: absoluteUrl(href),
-          image: images.map((i) => absoluteUrl(i.src)),
-          category: `${category.name} > ${sub.name}`,
-          brand: { "@type": "Brand", name: site.name },
-          manufacturer: { "@type": "Organization", name: site.name, url: site.url },
-          additionalProperty: product.specs.map((x) => ({ "@type": "PropertyValue", name: x.label, value: x.value })),
-        }}
-      />
+      {/* No offers, price or rating: products are sold by quotation and have no published reviews. */}
+      <JsonLd data={productJsonLd({ product, category, sub, images, url: href })} />
 
       <section className="container-page pb-14 pt-7 md:pb-20 md:pt-9">
         <Breadcrumbs
@@ -85,20 +84,25 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
             { href, label: product.name },
           ]}
         />
-        <div className="mt-8 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
-          <ProductGallery images={images} productName={product.name} />
-          <div data-lane={category.lane}>
+        <div className="mt-8 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-start lg:gap-14">
+          <ProductGallery images={images} productName={product.name} slug={product.slug} />
+          {/* Stays beside the photos while they scroll, on screens tall enough to show all of it. */}
+          <div data-lane={category.lane} className="lg:[@media(min-height:50rem)]:sticky lg:[@media(min-height:50rem)]:top-28">
             <p className="flex items-center gap-3 font-semibold text-slate">
               <span aria-hidden className="lane-bar inline-block h-1.5 w-10 rounded-full" />
-              <Link href={subcategoryHref(category.slug, sub.slug)} className="hover:underline">
-                {sub.name}
-              </Link>
+              {rangeHref === href ? (
+                sub.name
+              ) : (
+                <Link href={rangeHref} className="hover:underline">
+                  {sub.name}
+                </Link>
+              )}
             </p>
-            <h1 className="mt-3 font-wide text-[2.1rem] leading-[1.06] md:text-[2.75rem]">{product.name}</h1>
+            <h1 className="intro-in mt-3 font-widest text-[2.1rem] leading-[1.04] md:text-[2.9rem]">{product.name}</h1>
             <p className="mt-4 text-lg text-slate">{product.summary}</p>
-            <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-mist py-6">
+            <dl className="mt-7 grid grid-cols-2 gap-3">
               {keySpecs.map((x) => (
-                <div key={x.label}>
+                <div key={x.label} className="rounded-[var(--radius-card)] bg-spray px-4 py-3.5">
                   <dt className="text-sm text-slate">{x.label}</dt>
                   <dd className="mt-1 font-bold tabular">{x.value}</dd>
                 </div>
@@ -107,6 +111,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#quote" className="btn btn-primary">
                 Request a quote
+                <ArrowIcon />
               </a>
               <a href={telHref()} className="btn btn-outline tabular">
                 Call {site.phone.display}
@@ -137,7 +142,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
             <h3 className="mt-10 text-lg font-extrabold">Where it is used</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {product.applications.map((a) => (
-                <li key={a} className="rounded-full bg-spray px-3.5 py-1.5 text-[0.95rem] font-semibold">
+                <li key={a} className="rounded-full border border-mist bg-white px-3.5 py-1.5 text-[0.95rem] font-semibold">
                   {a}
                 </li>
               ))}
@@ -176,8 +181,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
                 {site.phone.display}
               </a>
             </p>
+            <h3 className="mt-9 text-lg font-extrabold">How ordering works</h3>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-slate marker:text-cyan-ink">
+              <li>Your quotation lists the specifications of each item, with sizes and colours adapted to your site where needed.</li>
+              <li>Equipment is packed for the journey and sent from Nagpur by road or cargo, to sites across India.</li>
+              <li>Our team supports installation on site and remains available for service after handover.</li>
+            </ul>
           </div>
-          <div className="rounded-[var(--radius-card)] bg-white p-5 shadow-[0_1px_0_rgb(10_43_78_/_0.06)] sm:p-7 md:p-9">
+          <div className="rounded-[var(--radius-media)] bg-white p-5 shadow-[var(--shadow-lift)] sm:p-7 md:p-10">
             <EnquiryForm kind="product" product={{ slug: product.slug, name: product.name }} phone={site.phone} />
           </div>
         </div>
@@ -189,14 +200,15 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
             <h2 id="related-heading" className="font-wide text-[1.75rem] leading-tight md:text-[2.1rem]">
               Related products
             </h2>
-            <Link href={categoryHref(category.slug)} className="link font-semibold">
+            <Link href={categoryHref(category.slug)} className="group inline-flex items-center gap-2 font-bold text-cyan-ink hover:underline">
               All {category.name.toLowerCase()}
+              <ArrowIcon className="h-4 w-4" />
             </Link>
           </div>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="reveal-group mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((p) => (
               <li key={p.slug}>
-                <ProductCard product={productCard(p)} />
+                <ProductCard product={productCard(p)} morph={false} />
               </li>
             ))}
           </ul>

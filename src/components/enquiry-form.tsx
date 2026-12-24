@@ -6,7 +6,8 @@ import { useActionState, useEffect, useId, useRef, useState, type ReactNode } fr
 
 import { submitEnquiry } from "@/app/actions/enquiry";
 import { indianStates } from "@/data/indian-states";
-import { enquiryTypes, initialEnquiryState, type EnquiryField } from "@/lib/enquiry-schema";
+import { trackEvent } from "@/lib/analytics";
+import { enquiryTypes, initialEnquiryState, type EnquiryField } from "@/lib/enquiry-options";
 
 export type ProductOptionGroup = { label: string; items: { value: string; label: string }[] };
 
@@ -88,6 +89,18 @@ function EnquiryFormInner({
   const statusRef = useRef<HTMLDivElement>(null);
   const startedRef = useRef<HTMLInputElement>(null);
   const startTime = useRef(0);
+  // What the last submission was about, for the analytics event (no personal details).
+  const submitted = useRef<{ product?: string; enquiryType?: string }>({});
+  const tracked = useRef("");
+
+  const action = (data: FormData) => {
+    const field = (name: string) => {
+      const v = data.get(name);
+      return typeof v === "string" && /^[a-z0-9-]{1,80}$/.test(v) ? v : undefined;
+    };
+    submitted.current = { product: field("product"), enquiryType: field("enquiryType") };
+    formAction(data);
+  };
 
   // Record when the visitor opened the form (a simple check against bots). React
   // resets the form after each submission, so the original time is written back.
@@ -103,7 +116,18 @@ function EnquiryFormInner({
     } else if (state.status !== "idle") {
       statusRef.current?.focus();
     }
-  }, [state]);
+    if (state.status === "sent" && tracked.current !== state.reference) {
+      tracked.current = state.reference;
+      trackEvent({
+        name: "generate_lead",
+        params: {
+          form_type: kind === "product" ? "quote" : "enquiry",
+          enquiry_type: submitted.current.enquiryType,
+          product: submitted.current.product,
+        },
+      });
+    }
+  }, [state, kind]);
 
   if (state.status === "sent") {
     return (
@@ -128,7 +152,7 @@ function EnquiryFormInner({
   const submitLabel = kind === "product" ? "Send quotation request" : "Send enquiry";
 
   return (
-    <form ref={formRef} action={formAction} noValidate className="grid gap-5 sm:grid-cols-2">
+    <form ref={formRef} action={action} noValidate className="grid gap-5 sm:grid-cols-2">
       <input type="hidden" name="kind" value={kind} />
       <input type="hidden" name="page" value={pathname} />
       <input ref={startedRef} type="hidden" name="startedAt" defaultValue="" />

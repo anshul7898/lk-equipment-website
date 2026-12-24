@@ -1,14 +1,12 @@
-import Image from "next/image";
-import Link from "next/link";
-
+import { CategoryTile } from "@/components/category-tile";
 import { ProductFinder, type FinderItem } from "@/components/product-finder";
 import { CtaBand, PageIntro } from "@/components/sections";
-import { categories, categoryHref, getCategory, getSubcategory, productCard, products, productsIn } from "@/data/catalogue";
+import { categories, getCategory, getSubcategory, productCard, products } from "@/data/catalogue";
 import { imageSets } from "@/data/images.generated";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Water park, playground and outdoor gym equipment",
+  title: "Water park, playground and outdoor gym equipment range",
   description:
     "The L. K. Equipment range: FRP water slides, aqua play stations, rain dance setups, multiplay systems, swings, see-saws, climbers, outdoor gyms and benches.",
   path: "/products",
@@ -36,34 +34,20 @@ export default function ProductsPage() {
     <>
       <PageIntro
         crumbs={[{ href: "/products", label: "Products" }]}
-        title="Our product range"
+        title="Water park, playground and outdoor gym equipment"
         lead="Equipment for water parks, playgrounds, outdoor gyms and parks. Every item is quoted to your requirement: choose a product to see its listed specifications, or send us your site details."
+        image={imageSets["spiral-tube-slide"]?.[0]}
       />
       <section className="container-page py-14 md:py-20" aria-labelledby="categories-heading">
         <h2 id="categories-heading" className="sr-only">
           Product categories
         </h2>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((c) => {
-            const img = imageSets[covers[c.slug]]?.[0];
-            return (
-              <li key={c.slug} data-lane={c.lane} className="relative overflow-hidden rounded-[var(--radius-card)] border border-mist bg-white">
-                <div className="relative aspect-[16/10] bg-spray">
-                  {img ? <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" placeholder="blur" blurDataURL={img.blurDataURL} /> : null}
-                </div>
-                <span aria-hidden className="lane-bar block h-1.5" />
-                <div className="p-5">
-                  <h3 className="font-wide text-xl font-extrabold leading-tight">
-                    <Link href={categoryHref(c.slug)} className="after:absolute after:inset-0 after:content-[''] hover:underline">
-                      {c.name}
-                    </Link>
-                  </h3>
-                  <p className="mt-2 text-slate">{c.summary}</p>
-                  <p className="mt-3 text-sm font-semibold">{productsIn(c.slug).length} products</p>
-                </div>
-              </li>
-            );
-          })}
+        <ul className="reveal-group grid gap-5 md:grid-cols-2">
+          {categories.map((c) => (
+            <li key={c.slug}>
+              <CategoryTile category={c} image={imageSets[covers[c.slug]]?.[0]} sizes="(min-width: 768px) 50vw, 100vw" className="md:min-h-[24rem]" />
+            </li>
+          ))}
         </ul>
       </section>
       <section className="border-t border-mist bg-white" aria-labelledby="all-heading">

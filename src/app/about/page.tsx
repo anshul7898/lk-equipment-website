@@ -1,15 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ArrowIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
+import { LaneStripe } from "@/components/hero-lanes";
 import { CtaBand, PageIntro } from "@/components/sections";
 import { categories, categoryHref } from "@/data/catalogue";
-import { siteImages } from "@/data/images.generated";
+import { imageSets, siteImages } from "@/data/images.generated";
 import { organizationJsonLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "About us",
+  title: "About us: play and water park equipment maker, Nagpur",
   description:
     "L. K. Equipment, established in Nagpur in 2008, manufactures and supplies water park, playground and outdoor gym equipment and park furniture across India.",
   path: "/about",
@@ -65,6 +67,7 @@ export default function AboutPage() {
         crumbs={[{ href: "/about", label: "About us" }]}
         title="About L. K. Equipment"
         lead="We manufacture and supply equipment for children's playgrounds, water parks, open-air gyms and public seating, from our base in Nagpur, Maharashtra."
+        image={imageSets["children-park-multiplay-station"]?.[0]}
       />
 
       <section className="container-page grid gap-12 py-16 md:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-16" aria-labelledby="story-heading">
@@ -88,15 +91,16 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        <aside aria-labelledby="facts-heading" className="h-fit rounded-[var(--radius-card)] border border-mist">
-          <h2 id="facts-heading" className="border-b border-mist px-6 py-4 text-xl font-extrabold">
+        <aside aria-labelledby="facts-heading" className="reveal h-fit overflow-hidden rounded-[var(--radius-card)] border border-mist bg-white shadow-[var(--shadow-card)]">
+          <LaneStripe className="h-1.5" />
+          <h2 id="facts-heading" className="no-reveal border-b border-mist px-6 py-4 text-xl font-extrabold">
             Company facts
           </h2>
           <dl className="divide-y divide-mist">
             {facts.map((f) => (
               <div key={f.label} className="grid gap-1 px-6 py-3.5 sm:grid-cols-[11rem_1fr] sm:gap-4">
                 <dt className="font-semibold text-slate">{f.label}</dt>
-                <dd className="tabular font-semibold">{f.value}</dd>
+                <dd className="tabular font-semibold wrap-anywhere">{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -104,7 +108,7 @@ export default function AboutPage() {
       </section>
 
       <figure className="container-page">
-        <div className="relative aspect-[2/1] overflow-hidden rounded-[var(--radius-media)] bg-spray md:aspect-[5/2]">
+        <div className="parallax reveal-media relative aspect-[2/1] overflow-hidden rounded-[var(--radius-media)] bg-spray md:aspect-[5/2]">
           <Image
             src={office.src}
             alt={office.alt}
@@ -122,7 +126,7 @@ export default function AboutPage() {
         <h2 id="offer-heading" className="max-w-2xl font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
           What we offer
         </h2>
-        <ul className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="reveal-group mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
           {offers.map((o) => (
             <li key={o.title} className="border-t-2 border-navy pt-5">
               <h3 className="text-lg font-extrabold">{o.title}</h3>
@@ -145,6 +149,7 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/manufacturing" className="btn btn-navy">
                 How we manufacture
+                <ArrowIcon />
               </Link>
               <Link href="/quality" className="btn btn-outline">
                 Our quality checks
@@ -153,16 +158,17 @@ export default function AboutPage() {
           </div>
           <div>
             <h2 className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">Our product ranges</h2>
-            <ul className="mt-6 divide-y divide-mist border-y border-mist">
+            <ul className="reveal-group mt-6 divide-y divide-mist border-y border-mist">
               {categories.map((c) => (
-                <li key={c.slug} data-lane={c.lane} className="flex items-center gap-4 py-4">
-                  <span aria-hidden className="lane-bar h-8 w-1.5 shrink-0 rounded-full" />
-                  <div>
-                    <Link href={categoryHref(c.slug)} className="text-lg font-extrabold hover:underline">
+                <li key={c.slug} data-lane={c.lane} className="group relative flex items-center gap-4 py-4">
+                  <span aria-hidden className="lane-bar h-8 w-1.5 shrink-0 rounded-full transition-[height] duration-300 ease-out-expo group-hover:h-12" />
+                  <div className="min-w-0 flex-1">
+                    <Link href={categoryHref(c.slug)} className="text-lg font-extrabold after:absolute after:inset-0 after:content-[''] group-hover:underline">
                       {c.name}
                     </Link>
                     <p className="text-slate">{c.summary}</p>
                   </div>
+                  <ArrowIcon className="h-5 w-5 shrink-0 text-cyan-ink" />
                 </li>
               ))}
             </ul>

@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
 import type { ImageAsset } from "@/data/images.generated";
+
+import { ArrowIcon } from "./icons";
 
 type Props = {
   images: ImageAsset[];
@@ -13,30 +15,15 @@ type Props = {
   label?: string;
 };
 
-function Arrow({ direction }: { direction: "left" | "right" }) {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.25"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="shrink-0"
-    >
-      {direction === "left" ? <path d="M20 12H4m6-6-6 6 6 6" /> : <path d="M4 12h16m-6-6 6 6-6 6" />}
-    </svg>
-  );
-}
-
 /** Full-screen photo viewer built on the native <dialog> element. */
 export function Lightbox({ images, index, onChange, label = "Photo viewer" }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const count = images.length;
-  const current = index !== null ? images[index] : undefined;
+  // Keep showing the last photo while the viewer fades out after closing.
+  const [shownIndex, setShownIndex] = useState(index);
+  if (index !== null && index !== shownIndex) setShownIndex(index);
+  const shown = index ?? shownIndex;
+  const current = shown !== null ? images[shown] : undefined;
 
   useEffect(() => {
     const dialog = ref.current;
@@ -69,11 +56,25 @@ export function Lightbox({ images, index, onChange, label = "Photo viewer" }: Pr
     onChange((index + delta + count) % count);
   };
 
+  // Swipe left or right on the photo to move through the set (touch screens).
+  // The Previous and Next buttons do the same for everyone else.
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const onPointerDown = (e: ReactPointerEvent) => {
+    if (e.pointerType !== "mouse") swipeStart.current = { x: e.clientX, y: e.clientY };
+  };
+  const onPointerUp = (e: ReactPointerEvent) => {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - start.y)) step(dx < 0 ? 1 : -1);
+  };
+
   return (
     <dialog
       ref={ref}
       aria-label={label}
-      className="lightbox m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 text-white"
+      className="lightbox h-viewport m-0 max-h-none w-full max-w-none bg-[#041221eb] p-0 text-white"
       onClose={() => onChange(null)}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") step(1);
@@ -87,14 +88,22 @@ export function Lightbox({ images, index, onChange, label = "Photo viewer" }: Pr
         <div className="flex h-full flex-col" onClick={(e) => e.target === e.currentTarget && ref.current?.close()}>
           <div className="flex items-center justify-between gap-4 px-4 py-3 md:px-6">
             <p className="tabular text-foam" aria-live="polite">
-              Photo {index! + 1} of {count}
+              Photo {shown! + 1} of {count}
             </p>
             <button type="button" autoFocus onClick={() => ref.current?.close()} className="btn btn-outline-light min-h-11">
+              <svg aria-hidden viewBox="0 0 14 14" className="h-3.5 w-3.5">
+                <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
               Close
             </button>
           </div>
-          <figure className="relative mx-3 flex-1 md:mx-16">
-            <Image key={current.src} src={current.src} alt={current.alt} fill sizes="100vw" className="object-contain" />
+          <figure
+            className="relative mx-3 flex-1 touch-pan-y md:mx-16"
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
+            onPointerCancel={() => (swipeStart.current = null)}
+          >
+            <Image key={current.src} src={current.src} alt={current.alt} fill sizes="100vw" className="photo-in object-contain" />
           </figure>
           <p aria-hidden className="mx-auto max-w-3xl px-4 pt-3 text-center text-foam">
             {current.alt}
@@ -102,12 +111,12 @@ export function Lightbox({ images, index, onChange, label = "Photo viewer" }: Pr
           {count > 1 ? (
             <div className="flex justify-center gap-3 px-4 py-4">
               <button type="button" onClick={() => step(-1)} className="btn btn-outline-light min-h-11 gap-2">
-                <Arrow direction="left" />
+                <ArrowIcon direction="left" />
                 Previous photo
               </button>
               <button type="button" onClick={() => step(1)} className="btn btn-outline-light min-h-11 gap-2">
                 Next photo
-                <Arrow direction="right" />
+                <ArrowIcon />
               </button>
             </div>
           ) : (

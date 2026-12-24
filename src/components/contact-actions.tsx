@@ -19,25 +19,31 @@ export function WhatsAppFloat() {
   const href = whatsappHref(DEFAULT_MESSAGE);
   if (!href) return null;
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-30 hidden h-14 items-center gap-2 rounded-full bg-[#1f8f4e] px-5 font-bold text-white shadow-lg hover:bg-[#187540] md:inline-flex"
-    >
-      <WhatsAppIcon />
-      WhatsApp us<span className="sr-only"> (opens in a new tab)</span>
-    </a>
+    <aside aria-label="WhatsApp">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-30 hidden min-h-14 items-center gap-2 rounded-full bg-[#1f8f4e] px-5 font-bold text-white shadow-lg hover:bg-[#187540] md:inline-flex"
+      >
+        <WhatsAppIcon />
+        WhatsApp us<span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    </aside>
   );
 }
 
-/** Bottom action bar on small screens: call, quote and (if configured) WhatsApp. */
+/**
+ * Bottom action bar on small screens: call, quote and (if configured) WhatsApp.
+ * On short screens (phones in landscape) it sits at the end of the page instead
+ * of covering a third of the view.
+ */
 export function MobileActionBar() {
   const wa = whatsappHref(DEFAULT_MESSAGE);
   // Three buttons need tighter spacing to fit narrow phones.
   const size = wa ? "gap-1.5 px-2 text-[0.875rem]" : "px-3 text-[0.95rem]";
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-mist bg-white/95 px-3 py-2.5 backdrop-blur md:hidden">
+    <nav aria-label="Quick contact" className="fixed inset-x-0 bottom-0 z-30 border-t border-mist bg-white px-3 py-2.5 md:hidden [@media(max-height:30rem)]:static">
       <div className={`grid gap-2 ${wa ? "grid-cols-3" : "grid-cols-2"}`}>
         <a href={telHref()} aria-label={`Call ${site.phone.display}`} className={`btn btn-outline min-h-11 ${size}`}>
           <PhoneIcon className={`h-4 w-4 ${wa ? "max-[379px]:hidden" : ""}`} />
@@ -60,6 +66,6 @@ export function MobileActionBar() {
           </a>
         ) : null}
       </div>
-    </div>
+    </nav>
   );
 }

@@ -9,6 +9,10 @@
 @theme {
   --color-navy: #0a2b4e;
   --color-navy-deep: #071f3a;
+  /* Darkest surface (hero, page intros, footer) and the deep-water blue that
+     gradients run into. */
+  --color-abyss: #04152a;
+  --color-ocean: #0b5a8f;
   --color-cyan: #00aeef;
   --color-cyan-ink: #006a93;
   --color-spray: #eaf6fb;
@@ -46,6 +50,15 @@
   --radius-media: 28px;
 
   --container-page: 78rem;
+
+  /* One easing curve for everything that responds to the visitor: fast start,
+     long soft landing. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Elevation: resting cards, and cards the pointer is on. Navy-tinted so they
+     sit in the palette instead of looking grey. */
+  --shadow-card: 0 1px 2px rgb(10 43 78 / 0.06), 0 10px 28px -16px rgb(10 43 78 / 0.22);
+  --shadow-lift: 0 2px 6px rgb(10 43 78 / 0.07), 0 26px 50px -22px rgb(10 43 78 / 0.45);
 }
 
 @theme inline {
@@ -57,6 +70,55 @@
     color: var(--color-navy);
     background: #fff;
     -webkit-text-size-adjust: 100%;
+    /* A word too long for its line (a heading on a 280 px screen, or any text at
+       200% size) breaks instead of pushing the page sideways (WCAG 1.4.10).
+       Words that fit are never split. */
+    overflow-wrap: break-word;
+    /* Keep keyboard focus and #anchor targets clear of the sticky header and,
+       on phones, the bottom action bar (WCAG 2.4.11). */
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (max-width: 47.99rem) {
+    html {
+      scroll-padding-bottom: 5rem;
+    }
+  }
+
+  /* Short screens (phones in landscape, high zoom): the header and action bar
+     stop following the page, so nothing needs to be kept clear. */
+  @media (max-height: 30rem) {
+    html {
+      scroll-padding-top: 0.75rem;
+      scroll-padding-bottom: 0.75rem;
+    }
+  }
+
+  /* Large displays (QHD, 4K, TVs reporting their full resolution): scale the
+     whole layout, which is sized in rem, instead of leaving a narrow column of
+     small text. Percentages keep the visitor's own font size setting. */
+  @media (min-width: 2200px) and (min-height: 1200px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+
+  @media (min-width: 2560px) and (min-height: 1400px) {
+    html {
+      font-size: 125%;
+    }
+  }
+
+  @media (min-width: 3200px) and (min-height: 1800px) {
+    html {
+      font-size: 150%;
+    }
+  }
+
+  @media (min-width: 3800px) and (min-height: 2000px) {
+    html {
+      font-size: 175%;
+    }
   }
 
   body {
@@ -73,6 +135,10 @@
     font-variation-settings: "wdth" 112;
     letter-spacing: -0.012em;
     text-wrap: balance;
+    /* Display words are wide. "anywhere" (unlike break-word) also lowers the
+       heading's minimum width, so a grid or flex column holding it can stay
+       inside the screen at 200% text instead of growing to fit one long word. */
+    overflow-wrap: anywhere;
   }
 
   h4 {
@@ -81,11 +147,6 @@
 
   p {
     text-wrap: pretty;
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--color-cyan);
-    outline-offset: 2px;
   }
 
   ::selection {
@@ -108,18 +169,31 @@
     padding-inline: 1.25rem;
   }
 
+  /* Folded phones and other very narrow screens */
+  @media (max-width: 22.49rem) {
+    .container-page {
+      padding-inline: 1rem;
+    }
+  }
+
   @media (min-width: 768px) {
     .container-page {
       padding-inline: 2rem;
     }
   }
 
+  /* The wide display face makes single words very long (one 5-digit group of
+     the phone number is about 10em). "anywhere" lets such a word break, and lowers
+     the minimum width of whatever holds it, so the page still fits a phone at
+     200% text size. Words that fit are never split. */
   .font-wide {
     font-variation-settings: "wdth" 120;
+    overflow-wrap: anywhere;
   }
 
   .font-widest {
     font-variation-settings: "wdth" 125;
+    overflow-wrap: anywhere;
   }
 
   .tabular {
@@ -133,14 +207,44 @@
     justify-content: center;
     gap: 0.5rem;
     min-height: 3rem;
-    padding: 0.7rem 1.25rem;
     border-radius: 999px;
     font-weight: 700;
     font-size: var(--text-base);
     line-height: 1.2;
+    text-align: center;
     text-decoration: none;
-    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
-    white-space: nowrap;
+    /* A transparent border keeps every button outlined in Windows high
+       contrast mode; the padding allows for it. */
+    border: 2px solid transparent;
+    padding: calc(0.7rem - 2px) calc(1.25rem - 2px);
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 260ms var(--ease-out-expo),
+      translate 260ms var(--ease-out-expo),
+      scale 120ms ease;
+  }
+
+  /* A pressed button sinks slightly, so a tap visibly registers. */
+  .btn:active {
+    scale: 0.97;
+  }
+
+  /* Arrow icons inside buttons and links move toward where the link goes. */
+  .btn-icon {
+    flex-shrink: 0;
+    transition: translate 260ms var(--ease-out-expo);
+  }
+
+  :is(.btn, .group):hover .btn-icon,
+  :is(.btn, .group):focus-visible .btn-icon {
+    translate: 0.25rem 0;
+  }
+
+  :is(.btn, .group):hover .btn-icon-back,
+  :is(.btn, .group):focus-visible .btn-icon-back {
+    translate: -0.25rem 0;
   }
 
   .btn-primary {
@@ -150,6 +254,8 @@
 
   .btn-primary:hover {
     background: var(--color-yellow-deep);
+    translate: 0 -1px;
+    box-shadow: 0 12px 26px -12px rgb(240 176 0 / 0.75);
   }
 
   .btn-navy {
@@ -159,10 +265,63 @@
 
   .btn-navy:hover {
     background: var(--color-navy-deep);
+    translate: 0 -1px;
+    box-shadow: 0 12px 26px -12px rgb(10 43 78 / 0.6);
+  }
+
+  /* Filter and section chips: one style everywhere (product finder, gallery,
+     featured products, category sections). */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 1rem;
+    /* #768da0 keeps the chip edge at 3:1 against white (WCAG 1.4.11). */
+    border: 2px solid #768da0;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-navy);
+    font-weight: 650;
+    line-height: 1.2;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      scale 120ms ease;
+  }
+
+  .chip:hover {
+    border-color: var(--color-navy);
+  }
+
+  .chip:active {
+    scale: 0.97;
+  }
+
+  .chip[aria-pressed="true"],
+  .chip[aria-current="true"] {
+    border-color: var(--color-navy);
+    background: var(--color-navy);
+    color: #fff;
+  }
+
+  /* Chips on dark surfaces (page intros). */
+  .chip-light {
+    /* Solid edge: 5.7:1 against the abyss intro background. */
+    border-color: #7d93a8;
+    background: transparent;
+    color: #fff;
+  }
+
+  .chip-light:hover {
+    border-color: #fff;
+    background: #fff;
+    color: var(--color-navy);
   }
 
   .btn-outline {
-    border: 2px solid currentColor;
+    border-color: currentColor;
     color: var(--color-navy);
     background: transparent;
   }
@@ -172,7 +331,7 @@
   }
 
   .btn-outline-light {
-    border: 2px solid rgb(255 255 255 / 0.7);
+    border-color: rgb(255 255 255 / 0.7);
     color: #fff;
     background: transparent;
   }
@@ -219,7 +378,8 @@
     width: 100%;
     min-height: 3rem;
     padding: 0.65rem 0.85rem;
-    border: 1.5px solid #9fb5c4;
+    /* #768da0 is 3.4:1 against white, so the field edge is visible (WCAG 1.4.11). */
+    border: 1.5px solid #768da0;
     border-radius: var(--radius-field);
     background: #fff;
     color: var(--color-navy);
@@ -232,8 +392,6 @@
   }
 
   .field-input:focus-visible {
-    outline: 3px solid var(--color-cyan);
-    outline-offset: 0;
     border-color: var(--color-navy);
   }
 
@@ -315,25 +473,235 @@
   .lane-bar {
     background: var(--lane);
   }
+
+  /* Full-height panels. 100vh first for browsers without dynamic viewport
+     units; 100dvh then follows the mobile browser toolbar as it shows and hides. */
+  .h-viewport {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .min-h-viewport {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
 }
 
-/* The hero lanes draw in once on page load. */
-.hero-lanes path {
+/*
+  Motion
+  ------
+  Three kinds, all switched off for visitors who ask for reduced motion:
+
+  1. The home page hero plays one entrance when the page loads.
+  2. Content further down fades up the first time it scrolls into view. The
+     trigger is scrolling (src/components/scroll-reveal.tsx) but the fade runs
+     on a clock, so it always finishes and text on screen is never left part
+     faded. Only elements the script has marked can be hidden, so without
+     JavaScript nothing is. Photo frames, parallax and the decorative lanes
+     follow the scroll position directly (CSS scroll timelines); browsers
+     without those show them still.
+  3. Controls respond to the pointer and to presses (buttons, cards, chips).
+
+  Only opacity, transform and clip-path are animated, so nothing reflows.
+*/
+
+/* The four lanes: the gelcoat colours of the four product ranges, drawn as a
+   stripe. */
+.lane-stripe {
+  display: flex;
+  height: 0.375rem;
+}
+
+.lane-stripe > span {
+  flex: 1;
+  transform-origin: left center;
+}
+
+/* SVG lanes (closing call-to-action band) */
+.lane-paths path {
   stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: lane-draw 1.6s cubic-bezier(0.25, 0.7, 0.2, 1) forwards;
+  stroke-dashoffset: 0;
 }
 
-.hero-lanes path:nth-child(2) {
-  animation-delay: 0.12s;
+/* Each sentence of the home headline starts on its own line, with or without
+   the entrance animation. */
+.hero-line {
+  display: block;
 }
 
-.hero-lanes path:nth-child(3) {
-  animation-delay: 0.24s;
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Home page hero entrance */
+  .hero-photo {
+    animation: hero-settle 2.4s var(--ease-out-expo) both;
+  }
+
+  .hero-line {
+    overflow: hidden;
+    /* Room for descenders inside the clipping box. */
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .hero-line > span {
+    display: block;
+    animation: hero-rise 1.1s var(--ease-out-expo) both;
+    animation-delay: calc(0.15s + var(--line, 0) * 0.12s);
+  }
+
+  .hero-fade {
+    animation: fade-up 0.9s var(--ease-out-expo) both;
+    animation-delay: calc(0.55s + var(--step, 0) * 0.1s);
+  }
+
+  .lane-stripe-draw > span {
+    animation: lane-grow 1.2s var(--ease-out-expo) both;
+    animation-delay: calc(0.5s + var(--lane-i, 0) * 0.1s);
+  }
+
+  .lane-stripe-draw > span:nth-child(2) {
+    --lane-i: 1;
+  }
+
+  .lane-stripe-draw > span:nth-child(3) {
+    --lane-i: 2;
+  }
+
+  .lane-stripe-draw > span:nth-child(4) {
+    --lane-i: 3;
+  }
+
+  /* Page intros: the heading and lead settle in on every page load. */
+  .intro-in {
+    animation: fade-up 0.8s var(--ease-out-expo) both;
+    animation-delay: calc(var(--step, 0) * 0.08s);
+  }
+
+  /* 2. Scroll reveals. Waiting elements are hidden; once any part of one is
+     in view it fades up over 0.7s, whether or not scrolling continues. */
+  .reveal-pending {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+
+  @media print {
+    .reveal-pending {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  .reveal-in {
+    animation: fade-up 0.7s var(--ease-out-expo) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
+  /* Items in the same row arrive one after another. */
+  .reveal-group > :nth-child(4n + 2) {
+    --reveal-delay: 70ms;
+  }
+
+  .reveal-group > :nth-child(4n + 3) {
+    --reveal-delay: 140ms;
+  }
+
+  .reveal-group > :nth-child(4n + 4) {
+    --reveal-delay: 210ms;
+  }
+
+  /* Anything holding focus is shown at once. */
+  :is(.reveal-pending, .reveal-in):is(:focus-visible, :focus-within) {
+    opacity: 1;
+    translate: none;
+    animation: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Photos open out from a slightly inset frame while the picture inside
+       settles from a small zoom. */
+    .reveal-media {
+      animation: media-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    .reveal-media img {
+      animation: media-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+
+    /* Depth: the photo drifts against its frame as the page scrolls. The frame
+       names the timeline so the moving image does not measure itself. */
+    .parallax {
+      view-timeline-name: --parallax;
+    }
+
+    .parallax img {
+      animation: parallax-drift linear both;
+      animation-timeline: --parallax;
+      animation-range: cover;
+    }
+
+    /* The hero photo drifts down as the hero scrolls away. */
+    .hero-media {
+      animation: hero-exit linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* Lanes draw as the closing call to action comes into view. */
+    .lane-paths path {
+      stroke-dashoffset: 1;
+      animation: lane-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+
+    .lane-stripe-scroll > span {
+      animation: lane-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* A line that grows along an ordered sequence (the order process). */
+    .progress-line {
+      transform-origin: left center;
+      animation: lane-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 60%;
+    }
+  }
 }
 
-.hero-lanes path:nth-child(4) {
-  animation-delay: 0.36s;
+@keyframes hero-settle {
+  from {
+    scale: 1.12;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    translate: 0 105%;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lane-grow {
+  from {
+    scale: 0 1;
+  }
 }
 
 @keyframes lane-draw {
@@ -342,10 +710,242 @@
   }
 }
 
+@keyframes media-open {
+  from {
+    clip-path: inset(7% 7% 7% 7% round var(--reveal-radius, var(--radius-media)));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--reveal-radius, var(--radius-media)));
+  }
+}
+
+@keyframes media-zoom {
+  from {
+    scale: 1.14;
+  }
+}
+
+@keyframes parallax-drift {
+  from {
+    scale: 1.14;
+    translate: 0 -5%;
+  }
+  to {
+    scale: 1.14;
+    translate: 0 5%;
+  }
+}
+
+@keyframes hero-exit {
+  to {
+    translate: 0 18%;
+  }
+}
+
+/* A photo that has just been swapped in (galleries, photo viewer) */
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    scale: 0.985;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-in {
+    animation: photo-in 420ms var(--ease-out-expo) both;
+  }
+
+  .fade-in {
+    animation: fade-in 360ms ease both;
+  }
+}
+
+/* 3. Cards: lift, image zoom and a lane-coloured edge when pointed at or
+   focused. Touch screens get the same information without hover. */
+.card-lift {
+  transition:
+    translate 420ms var(--ease-out-expo),
+    box-shadow 420ms var(--ease-out-expo),
+    border-color 240ms ease;
+}
+
+.card-zoom img {
+  transition: scale 900ms var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .card-lift:hover {
+    translate: 0 -0.3rem;
+    box-shadow: var(--shadow-lift);
+    border-color: var(--lane, var(--color-navy));
+  }
+
+  .card-zoom:hover img {
+    scale: 1.06;
+  }
+}
+
+.card-lift:has(:focus-visible) {
+  border-color: var(--lane, var(--color-navy));
+  box-shadow: var(--shadow-lift);
+}
+
+/* Horizontal product rail: scrolls by touch, trackpad and the arrow buttons. */
+.rail {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Header: gains a shadow once the page scrolls under it. */
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-raise linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 6rem;
+  }
+}
+
+@keyframes header-raise {
+  to {
+    border-bottom-color: transparent;
+    box-shadow: 0 12px 32px -20px rgb(10 43 78 / 0.5);
+  }
+}
+
+/* Header dropdowns and floating buttons open with a short drop and fade. */
+.pop-in {
+  transition:
+    opacity 200ms ease,
+    translate 320ms var(--ease-out-expo);
+}
+
+@starting-style {
+  .pop-in {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+/* Floating "back to top" button */
+.float-in {
+  transition:
+    opacity 240ms ease,
+    translate 360ms var(--ease-out-expo);
+}
+
+@starting-style {
+  .float-in {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+/* Page transitions (React <ViewTransition>): the old page fades out quickly,
+   the new one rises in. The header stays put as the fixed reference. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page) {
+  animation: 140ms ease-in both vt-out;
+}
+
+::view-transition-new(.page) {
+  animation: 320ms var(--ease-out-expo) 90ms both vt-in;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@keyframes via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-lanes path {
-    animation: none;
-    stroke-dashoffset: 0;
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+
+  /* Visitors who ask for less motion get instant state changes everywhere. */
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+  Focus ring: a cyan-ink ring between two white rings, so it keeps at least 3:1
+  contrast on white, navy and photo backgrounds (WCAG 1.4.11 and 2.4.7). It is
+  outside the cascade layers so no utility class can remove it. The transparent
+  outline turns into a solid system-colour outline in Windows high contrast mode,
+  where box shadows are not drawn. Embedded frames (the map) get the ring
+  while focus is inside them.
+*/
+:focus-visible,
+iframe:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 5px var(--color-cyan-ink),
+    0 0 0 7px #fff;
+}
+
+/* Windows high contrast and other forced-colour modes remove backgrounds, so
+   selected and current states also get an outline or underline there. */
+@media (forced-colors: active) {
+  [aria-pressed="true"] {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  [aria-current="page"] {
+    text-decoration: underline;
   }
 }
 
@@ -360,4 +960,42 @@ dialog.lightbox::backdrop {
 
 dialog.mobile-menu::backdrop {
   background: rgb(4 18 33 / 0.5);
+}
+
+/* Dialogs open and close with a short transition. "overlay" and "display"
+   keep them painted while they animate out; browsers without discrete
+   transitions simply close them at once. */
+@media (prefers-reduced-motion: no-preference) {
+  dialog.mobile-menu,
+  dialog.mobile-menu::backdrop,
+  dialog.lightbox,
+  dialog.lightbox::backdrop {
+    transition:
+      translate 380ms var(--ease-out-expo),
+      opacity 240ms ease,
+      overlay 380ms allow-discrete,
+      display 380ms allow-discrete;
+  }
+
+  dialog.mobile-menu:not([open]) {
+    translate: 100% 0;
+  }
+
+  dialog.lightbox:not([open]),
+  dialog.mobile-menu:not([open])::backdrop,
+  dialog.lightbox:not([open])::backdrop {
+    opacity: 0;
+  }
+
+  @starting-style {
+    dialog.mobile-menu[open] {
+      translate: 100% 0;
+    }
+
+    dialog.lightbox[open],
+    dialog.mobile-menu[open]::backdrop,
+    dialog.lightbox[open]::backdrop {
+      opacity: 0;
+    }
+  }
 }

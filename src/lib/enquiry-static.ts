@@ -1,4 +1,4 @@
-import { enquiryFieldNames, type EnquiryState, type EnquiryValues } from "@/lib/enquiry-schema";
+import { enquiryFieldNames, type EnquiryState, type EnquiryValues } from "@/lib/enquiry-options";
 import { site } from "@/lib/site";
 
 /**

@@ -1,13 +1,14 @@
 import { JsonLd } from "@/components/json-ld";
 import { CtaBand, PageIntro } from "@/components/sections";
 import { VideoFacade } from "@/components/video-facade";
+import { YouTubeIcon } from "@/components/icons";
 import { videoThumbnails } from "@/data/images.generated";
 import { videos, type Video } from "@/data/videos";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Videos",
+  title: "Videos: water park designs and playground equipment",
   description:
     "Watch the L. K. Equipment company video, playground and outdoor gym equipment videos, and 3D walkthroughs of water park designs by our team in Nagpur.",
   path: "/videos",
@@ -40,6 +41,7 @@ function VideoItem({ video, large }: { video: Video; large?: boolean }) {
         title={video.title}
         thumbnail={videoThumbnails[video.id]}
         sizes={large ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
+        preload={large}
       />
       <div className={large ? "" : "mt-4"}>
         <h3 className={large ? "font-wide text-[1.6rem] leading-tight md:text-[2rem]" : "text-lg font-extrabold leading-snug"}>{video.title}</h3>
@@ -65,7 +67,7 @@ export default function VideosPage() {
       <JsonLd data={videos.map(videoJsonLd)} />
       <PageIntro
         crumbs={[{ href: "/videos", label: "Videos" }]}
-        title="Videos"
+        title="Equipment and project videos"
         lead="Our company video, product videos and 3D walkthroughs of water park designs prepared by our team. Each video loads from YouTube when you press play."
       />
 
@@ -85,7 +87,7 @@ export default function VideosPage() {
           <h2 id="product-heading" className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
             Product videos
           </h2>
-          <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2">
+          <ul className="reveal-group mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2">
             {product.map((v) => (
               <VideoItem key={v.id} video={v} />
             ))}
@@ -98,20 +100,19 @@ export default function VideosPage() {
           <h2 id="design-heading" className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
             Water park design walkthroughs
           </h2>
-          <p className="mt-4 max-w-[62ch] text-lg text-slate">
+          <p className="reveal mt-4 max-w-[62ch] text-lg text-slate">
             3D walkthroughs of water park designs prepared by our design team. They show designs, not recordings of finished parks.
           </p>
-          <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="reveal-group mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {design.map((v) => (
               <VideoItem key={v.id} video={v} />
             ))}
           </ul>
-          <p className="mt-12 text-slate">
-            More videos are on our{" "}
-            <a href={site.social.youtube} className="link font-semibold" target="_blank" rel="noopener noreferrer">
-              YouTube channel<span className="sr-only"> (opens in a new tab)</span>
+          <p className="mt-12">
+            <a href={site.social.youtube} className="btn btn-navy" target="_blank" rel="noopener noreferrer">
+              <YouTubeIcon />
+              More videos on our YouTube channel<span className="sr-only"> (opens in a new tab)</span>
             </a>
-            .
           </p>
         </div>
       </section>

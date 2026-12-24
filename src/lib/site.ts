@@ -30,6 +30,8 @@ const url = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.lkequipment.in").r
 
 export const site = {
   name: "L. K. Equipment",
+  /** Other spellings of the name in use: the YouTube channels are "L.K Equipment Nagpur" and "Lk Equipment". */
+  alternateNames: ["LK Equipment", "L.K. Equipment"],
   url,
   tagline: "Water park, playground and outdoor gym equipment manufacturer in Nagpur",
   description:

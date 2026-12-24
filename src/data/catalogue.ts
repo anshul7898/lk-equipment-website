@@ -32,12 +32,23 @@ export type Product = {
   sources: string[];
 };
 
+/** A question buyers ask, answered only with facts from the listings and the company profile. */
+export type Faq = { question: string; answer: string };
+
+export type GuidePoint = { title: string; text: string };
+
 export type Subcategory = {
   slug: string;
   name: string;
   summary: string;
-  /** Page title when "{name}: {category}" would be too long. */
-  seoTitle?: string;
+  /** The page's h1. Defaults to the name. */
+  heading?: string;
+  /** Page title, without the " | L. K. Equipment" suffix. */
+  seoTitle: string;
+  seoDescription: string;
+  /** Paragraphs shown under the heading: what the range covers and how to choose. */
+  intro: string[];
+  faqs?: Faq[];
 };
 
 export type CategorySlug = "water-park-equipment" | "playground-equipment" | "outdoor-gym-equipment" | "park-furniture";
@@ -48,9 +59,14 @@ export type Category = {
   shortName: string;
   lane: Lane;
   summary: string;
+  /** The page's h1. */
+  heading: string;
   intro: string[];
   seoTitle: string;
   seoDescription: string;
+  /** What a buyer should tell us, with the listed figures that help them plan. */
+  guide: { title: string; points: GuidePoint[] };
+  faqs: Faq[];
   subcategories: Subcategory[];
 };
 
@@ -61,18 +77,125 @@ export const categories: Category[] = [
     shortName: "Water parks",
     lane: "cyan",
     summary: "FRP water slides, aqua play stations, rain dance setups and complete water park projects.",
+    heading: "Water park equipment manufacturer",
     intro: [
       "We make FRP water slides, aqua play stations and rain dance setups for resorts, amusement parks, farmhouses and public parks, and take on complete water park projects as design only, design and build, or turnkey work.",
-      "Slide shapes, the number of slides and play station layouts are customised for each site. Send your site plan or a rough sketch with your enquiry and we will suggest a layout.",
+      "Slide shapes, the number of slides and play station layouts are customised for each site. We supply from Nagpur, Maharashtra, to sites across India. Send your site plan or a rough sketch with your enquiry and we will suggest a layout.",
     ],
-    seoTitle: "Water park equipment manufacturer in Nagpur, India",
+    seoTitle: "Water park equipment manufacturer in India",
     seoDescription:
-      "FRP water slides, multilane racers, aqua play stations, kids water play setups, rain dance setups and turnkey water park projects from L. K. Equipment, Nagpur.",
+      "FRP water slides, aqua play stations, kids water play setups, rain dance setups and turnkey water parks, from L. K. Equipment, Nagpur, for sites across India.",
+    guide: {
+      title: "Planning a water park or splash area",
+      points: [
+        {
+          title: "The site and the pool",
+          text: "Send the site plan or a sketch with dimensions, and tell us whether the pool exists or is still to be built. Slides and play stations are designed around it, and the slides in our range finish in a pool.",
+        },
+        {
+          title: "Who will ride",
+          text: "Tell us the age groups and how many visitors you expect at once. The kids water play setup is listed for 20 to 25 riders; the pendulum slide is listed for riders aged 18 to 45.",
+        },
+        {
+          title: "The space you have",
+          text: "The listed setups give a sense of scale: about 4,000 sq ft for a kids water play setup, about 6,000 sq ft for a mini water park, and 20,001 to 50,000 sq ft for the listed turnkey project.",
+        },
+        {
+          title: "How much of the work we do",
+          text: "Choose design only, design and build, or a turnkey project. Our design team prepares layouts and 3D renders, so you can review the design before fabrication starts.",
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: "Do you supply water park equipment outside Maharashtra?",
+        answer:
+          "Yes. Our works are in Nagpur, and we supply water slides, aqua play stations and rain dance setups to sites across India. Equipment is packed to suit the journey and sent by road or by cargo.",
+      },
+      {
+        question: "Can you build a complete water park?",
+        answer:
+          "Yes. We take on water parks as design only, design and build, or turnkey projects within India. One listed project covered 20,001 to 50,000 sq ft for up to 200 people, with a family slide, water slides, an activity pool, a tunnel slide and a filtration system.",
+      },
+      {
+        question: "What are your water slides made of?",
+        answer:
+          "Our water slides are FRP (fibre-reinforced plastic). The listed pendulum slide, for example, is 8 mm thick FRP on a GI structure. The mini water park also uses roto-moulded LLDPE parts.",
+      },
+      {
+        question: "Can the slides be designed for our site?",
+        answer:
+          "Yes. Slide shapes, the number of slides and lanes, heights and play station layouts are set during design for each site, and our team prepares drawings and 3D renders before fabrication.",
+      },
+      {
+        question: "How much does water park equipment cost?",
+        answer:
+          "Prices depend on the type, size and number of slides, the materials, the quantity and the delivery location, so we quote each project separately. Send your site plan and requirements and we will reply with a quotation.",
+      },
+    ],
     subcategories: [
-      { slug: "frp-water-slides", name: "FRP water slides", summary: "Multilane racers, tube, pendulum, wave and tower slides in FRP." },
-      { slug: "aqua-play-stations", name: "Aqua play stations", summary: "Water play structures for splash pools, from kids setups to mini water parks." },
-      { slug: "water-park-projects", name: "Water park projects", summary: "Design, design and build, and turnkey water parks." },
-      { slug: "rain-dance-and-water-features", name: "Rain dance and water features", summary: "Rain dance frames and FRP water features for pools and parks." },
+      {
+        slug: "frp-water-slides",
+        name: "FRP water slides",
+        summary: "Multilane racers, tube, pendulum, wave and tower slides in FRP.",
+        heading: "FRP water slides for water parks and resorts",
+        seoTitle: "FRP water slide manufacturer in India",
+        seoDescription:
+          "Multilane racers, spiral tube slides, pendulum, wave and family slides and slide towers in FRP, designed for each site, from L. K. Equipment, Nagpur.",
+        intro: [
+          "Our water slides are made in FRP (fibre-reinforced plastic) and designed for each site: multilane racers with parallel lanes, open and enclosed spiral tube slides, a large pendulum half-pipe, wave and family slides, and towers that launch several slides from one platform.",
+          "The listed models show the range of sizes: a 36 inch tube diameter for tube slides, about 125 ft of slide for the pendulum, and up to 30 ft of vertical height for a combination tower. Shape, height and the number of slides are set during design, and each slide finishes in a splash pool.",
+        ],
+        faqs: [
+          {
+            question: "Which water slide suits our park?",
+            answer:
+              "It depends on your riders and your space. Wave and family slides suit mixed age groups, multilane racers let a group race side by side, and the pendulum slide is listed for riders aged 18 to 45. Tell us about your visitors and the site, and we will suggest a mix.",
+          },
+          {
+            question: "Can several slides share one tower?",
+            answer:
+              "Yes. A slide tower groups tube, wave and open slides around one staircase and start platform, which saves space and gives visitors a choice of rides from one climb. The listed combination slide has a maximum vertical height of 30 ft (9.1 m).",
+          },
+        ],
+      },
+      {
+        slug: "aqua-play-stations",
+        name: "Aqua play stations",
+        summary: "Water play structures for splash pools, from kids setups to mini water parks.",
+        heading: "Aqua play stations and kids water play equipment",
+        seoTitle: "Aqua play stations for pools and water parks",
+        seoDescription:
+          "FRP aqua multiplay stations, kids water play setups and mini water parks with slides and splash features for shallow pools at resorts and water parks.",
+        intro: [
+          "Aqua play stations put slides, ladders, bridges and water features into one structure standing in shallow water, so many children can play at the same time. They are used at resorts, hotels, farmhouses, amusement parks and water parks.",
+          "The range runs from a kids water play setup for 20 to 25 riders on about 4,000 sq ft, through a mini water park with 8 slides on about 6,000 sq ft, to a 50 x 50 ft aqua multiplay station 25 ft high. Layouts and themes are customised to the pool.",
+        ],
+      },
+      {
+        slug: "water-park-projects",
+        name: "Water park projects",
+        summary: "Design, design and build, and turnkey water parks.",
+        seoTitle: "Water park projects: design, build and turnkey",
+        seoDescription:
+          "Complete water park projects from L. K. Equipment, Nagpur: design only, design and build, or turnkey, with slides, activity pools and filtration.",
+        intro: [
+          "We take on complete water parks within India as design only, design and build, or turnkey projects. The project page below describes what a listed project included and how our design team prepares layouts and 3D renders before fabrication.",
+        ],
+      },
+      {
+        slug: "rain-dance-and-water-features",
+        name: "Rain dance and water features",
+        summary: "Rain dance frames and FRP water features for pools and parks.",
+        heading: "Rain dance setups and water features",
+        seoTitle: "Rain dance and water features for pools and resorts",
+        seoDescription:
+          "Rain dance frames in GI pipe with 2 to 5 HP pumps, and FRP mushroom waterfall umbrellas, for resorts, hotels, water parks and pool sides.",
+        intro: [
+          "A rain dance area showers guests from an overhead frame of GI pipes and sprinklers, fed by a pump. Permanent setups for resorts, hotels and water parks use pumps of 2 to 5 HP and are listed with installation in 3 to 5 hours.",
+          "Water features give a pool or play area a focal point. The mushroom waterfall umbrella pours a ring-shaped curtain of water from an 8 ft FRP top with a gelcoat finish, in colours that follow your theme.",
+        ],
+      },
     ],
   },
   {
@@ -81,20 +204,153 @@ export const categories: Category[] = [
     shortName: "Playgrounds",
     lane: "yellow",
     summary: "Multiplay systems, slides, swings, see-saws, merry-go-rounds and climbers.",
+    heading: "Playground equipment manufacturer",
     intro: [
       "Our playground range covers everything from a single slide for a play school to multiplay stations for 30 or more children in a municipal park. Frames are galvanised iron or mild steel; slides, seats and panels are FRP or roto-moulded LLDPE.",
-      "Each product page lists the age group and capacity given for that product. Colours and sizes can be adapted for most items.",
+      "Each product page lists the age group and capacity given for that product. Colours and sizes can be adapted for most items. We supply schools, parks, housing societies and resorts across India from our base in Nagpur.",
     ],
     seoTitle: "Playground equipment manufacturer in Nagpur, India",
     seoDescription:
-      "Multiplay systems, FRP slides, swings, see-saws, merry-go-rounds and climbers for schools, parks, societies and resorts, made by L. K. Equipment, Nagpur.",
+      "Multiplay systems, FRP slides, swings, see-saws, merry-go-rounds and climbers for schools, parks, societies and resorts across India. L. K. Equipment, Nagpur.",
+    guide: {
+      title: "Planning a play area",
+      points: [
+        {
+          title: "The age group",
+          text: "Each product page gives the listed age group, from 2 to 5 years for the horse merry-go-round to 5 to 16 years for the net climber. Tell us who will use the play area so we can suggest suitable pieces.",
+        },
+        {
+          title: "How many children",
+          text: "Multiplay stations are listed for 5 to 10 children (the all-in-one combo set) up to more than 30 (larger LLDPE stations). Swings, see-saws and merry-go-rounds add capacity around them.",
+        },
+        {
+          title: "The space",
+          text: "Listed footprints include 18 x 12 ft for the combo set, 20 x 20 ft for the children's park multiplay station and about 10 x 8 ft for a two-seater swing. Send us the dimensions of the area.",
+        },
+        {
+          title: "Materials and finish",
+          text: "Frames are galvanised iron or mild steel, with FRP or roto-moulded LLDPE slides, seats and panels, finished in epoxy paint, powder coat or galvanising. Tell us if your tender names a material or finish.",
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: "Do you supply playground equipment for schools and municipal parks?",
+        answer:
+          "Yes. Our playground equipment is listed for schools, play schools, public parks, residential societies, resorts and government and panchayat projects. Each product page shows where that item is used.",
+      },
+      {
+        question: "Which age groups is your playground equipment for?",
+        answer:
+          "It depends on the item. Rocking boats are listed for 3 to 6 years, the 4 ft mini slide for 2 to 8 years, most slides and climbers for children up to 12, and the net climber for 5 to 16 years. Each product page gives the listed age group.",
+      },
+      {
+        question: "What is the difference between FRP and LLDPE play equipment?",
+        answer:
+          "FRP (fibre-reinforced plastic) parts are moulded from glass fibre and resin; we use them for slides, seats, panels and figures on GI frames. LLDPE (linear low-density polyethylene) parts are roto-moulded plastic, used on our LLDPE multiplay stations, the children's park multiplay station and the rotary chair merry-go-round.",
+      },
+      {
+        question: "Do you install the equipment?",
+        answer:
+          "Our team supports installation when the equipment reaches your site. Most playground pieces are fixed in the ground; rocking boats stand free.",
+      },
+      {
+        question: "How is playground equipment priced?",
+        answer:
+          "Each order is quoted on the items, their sizes, the quantity and the delivery location. Send us your list or the size of the area, or use the quotation form.",
+      },
+    ],
     subcategories: [
-      { slug: "multiplay-systems", name: "Multiplay systems", summary: "Play towers with slides, bridges, tunnels and activity panels." },
-      { slug: "slides", name: "Slides", summary: "Straight, spiral, wave, canopy and nursery slides." },
-      { slug: "swings", name: "Swings", summary: "Two-seater, arch, circular, party and canopy bench swings." },
-      { slug: "see-saws-and-rockers", name: "See-saws and rockers", summary: "Two-seater, multi-seater and double see-saws and rocking boats." },
-      { slug: "merry-go-rounds", name: "Merry-go-rounds", summary: "Rotary chair, star, duck, horse, standing and seating models." },
-      { slug: "climbers", name: "Climbers", summary: "Rainbow, ring, letter, globe, spider, dome and net climbers." },
+      {
+        slug: "multiplay-systems",
+        name: "Multiplay systems",
+        summary: "Play towers with slides, bridges, tunnels and activity panels.",
+        heading: "Multiplay systems for parks and schools",
+        seoTitle: "Multiplay playground equipment manufacturer",
+        seoDescription:
+          "FRP and LLDPE multiplay stations with slides, bridges, tunnels and climbers, for 5 to more than 30 children, for parks, schools and housing societies.",
+        intro: [
+          "A multiplay system, also called a multiplay station or play station, combines towers, slides, bridges, tunnels, climbers and activity panels in one structure, so a group of children can play together in a compact area.",
+          "We build them on galvanised iron frames with FRP or roto-moulded LLDPE play components. Listed models range from the all-in-one combo set for 5 to 10 children on 18 x 12 ft, to the four-way canopy play station for 25 to 30 children, to larger LLDPE stations for more than 30. Layout, canopy shapes and colours are planned for each site.",
+        ],
+        faqs: [
+          {
+            question: "Should we choose an FRP or an LLDPE multiplay station?",
+            answer:
+              "Both are built on galvanised frames. FRP stations use moulded fibreglass slides and panels, with canopy shapes and colours that vary from project to project. LLDPE stations use roto-moulded plastic slides, panels and roofs in bright colours. Tell us about the site and the children, and we will suggest options in both.",
+          },
+          {
+            question: "How many children can a multiplay station take?",
+            answer:
+              "Listed capacities run from 5 to 10 children for the all-in-one combo set, 20 to 25 for the FRP multiplay and children's park stations, 25 to 30 for the four-way canopy station, and above 30 for larger LLDPE models.",
+          },
+        ],
+      },
+      {
+        slug: "slides",
+        name: "Slides",
+        summary: "Straight, spiral, wave, canopy and nursery slides.",
+        heading: "Playground slides",
+        seoTitle: "FRP playground slides: straight, spiral and wave",
+        seoDescription:
+          "FRP straight, spiral, wave and canopy slides and nursery slide sets for parks, schools and play schools, from a 4 ft mini slide to a 12 ft jumbo set.",
+        intro: [
+          "Most of our playground slides are moulded in FRP and mounted on steel frames with ladders and platforms. Choose a straight slide from 4 ft to 10 ft, a spiral slide that fits a longer ride into an 8 x 5 ft footprint, a wave slide, a slide with a canopy roof, or the 12 ft jumbo nursery set with a straight slide and a roller slide.",
+          "Listed age groups run from 2 to 8 years for the 4 ft mini slide to 4 to 14 years for the slide with canopy, so there are sizes for play schools as well as public parks.",
+        ],
+      },
+      {
+        slug: "swings",
+        name: "Swings",
+        summary: "Two-seater, arch, circular, party and canopy bench swings.",
+        heading: "Playground swings",
+        seoTitle: "Playground swing manufacturer: 2 to 6 seater swings",
+        seoDescription:
+          "Two-seater and arch swings with FRP seats, four-seater circular and party swings, and a six-seater canopy bench swing, on GI and steel frames.",
+        intro: [
+          "Our swings hang FRP or metal seats from painted GI or steel frames. The two-seater swing and the arch swings (two and four seater) are 9 ft high; the circular, party and canopy bench swings let three to six children ride together.",
+          "Listed age groups are mostly 3 to 10 or 3 to 12 years, with the party swing listed for 5 to 15. Each product page gives the height, the area needed and the weight capacity where they are listed.",
+        ],
+      },
+      {
+        slug: "see-saws-and-rockers",
+        name: "See-saws and rockers",
+        summary: "Two-seater, multi-seater and double see-saws and rocking boats.",
+        heading: "See-saws and rocking boats",
+        seoTitle: "Playground see-saws and rocking boats",
+        seoDescription:
+          "Two-seater, multi-seater and double see-saws with FRP seats on steel frames, and free-standing FRP rocking boats for children aged 3 to 6.",
+        intro: [
+          "Our see-saws have FRP seats on mild steel or galvanised frames: a single-beam two-seater, a double see-saw with two seats at each end, and a multi-seater with four seats on crossed beams.",
+          "Rocking boats are free-standing FRP boats that two or four small children rock with their own weight. They are listed for ages 3 to 6, for play schools, primary schools and parks.",
+        ],
+      },
+      {
+        slug: "merry-go-rounds",
+        name: "Merry-go-rounds",
+        summary: "Rotary chair, star, duck, horse, standing and seating models.",
+        heading: "Merry-go-rounds",
+        seoTitle: "Playground merry-go-rounds: 4 and 6 seater",
+        seoDescription:
+          "Rotary chair, star, duck, horse, standing and four-seater merry-go-rounds in GI and iron with FRP or LLDPE seats, for parks, schools and play schools.",
+        intro: [
+          "Our merry-go-rounds carry four to six children on LLDPE chairs, FRP seats or FRP figures such as ducks and horses, on GI or iron frames. The standing model is a 6 ft round platform with handrails.",
+          "The duck and horse models are listed for children from 2 years, and the standing and four-seater models for 5 to 12 years. Most listed models are 5 or 6 ft in diameter, and colours and designs can be customised.",
+        ],
+      },
+      {
+        slug: "climbers",
+        name: "Climbers",
+        summary: "Rainbow, ring, letter, globe, spider, dome and net climbers.",
+        heading: "Playground climbers",
+        seoTitle: "Playground climbers: rainbow, dome, net and ring",
+        seoDescription:
+          "Rainbow, Roman ring, A-B-C letter, globe, spider, dome and rope net climbers in GI and steel for parks, schools and play areas.",
+        intro: [
+          "Our climbers are frames of GI or steel pipe that children climb over, through or hang from: a rainbow arch, Roman rings, ladder frames shaped as letters, a globe, a spider frame, a dome and a rope net.",
+          "Most are listed for children aged 5 to 12, and the net climber for 5 to 16. The letter, globe and spider climbers take 5 to 12 children at a time, depending on the model, with powder-coated, epoxy-painted or anticorrosion finishes.",
+        ],
+      },
     ],
   },
   {
@@ -103,22 +359,99 @@ export const categories: Category[] = [
     shortName: "Outdoor gyms",
     lane: "red",
     summary: "Air walkers, twisters, cross trainers, surf boards, rowers and complete park gyms.",
+    heading: "Outdoor gym equipment manufacturer",
     intro: [
-      "Our outdoor gym stations are built for open-air use in parks, housing societies, schools and campuses. They are manual machines in B-class heavy pipe, finished in powder coat, epoxy paint or zinc plating, and fixed to the ground.",
-      "Order single stations or a complete set planned for your park.",
+      "Our outdoor gym stations, often called open gyms or green gyms, are built for open-air use in parks, housing societies, schools and campuses. They are manual machines in B-class heavy pipe, finished in powder coat, epoxy paint or zinc plating, and fixed to the ground.",
+      "Order single stations or a complete set planned for your park. We supply them from Nagpur to sites across India.",
     ],
-    seoTitle: "Outdoor gym equipment manufacturer in Nagpur, India",
+    seoTitle: "Outdoor and open gym equipment manufacturer in India",
     seoDescription:
-      "Open green gym equipment for parks and societies: air walkers, triple twisters, cross trainers, surf boards, rowers and multi-station units. L. K. Equipment, Nagpur.",
+      "Open green gym equipment for parks, societies and schools: air walkers, twisters, cross trainers, surf boards, rowers and complete park gyms, from Nagpur.",
+    guide: {
+      title: "Planning an open gym",
+      points: [
+        {
+          title: "The users",
+          text: "Listed stations are for teens and adults. The surf board is listed for users aged 12 to 60, and the air walkers for users up to 100 or 120 kg, depending on the model.",
+        },
+        {
+          title: "How many people at once",
+          text: "Single-user stations such as the rider and the rower suit small spaces. The double air walker, double surf board and triple twister let two or three people exercise together.",
+        },
+        {
+          title: "The area",
+          text: "Stations are ground or floor mounted. Send us the size of the area, and we will plan a set of stations to fit it.",
+        },
+        {
+          title: "Finish",
+          text: "Stations are built in B-class heavy pipe with zinc-plated, epoxy-painted or powder-coated finishes. Tell us if your tender names a finish.",
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: "What is an open gym or green gym?",
+        answer:
+          "It is a set of manual exercise stations installed outdoors, usually in a public park, housing society or campus, that people use without electricity. Our stations are built in B-class heavy pipe and fixed to the ground.",
+      },
+      {
+        question: "Which outdoor gym equipment do you make?",
+        answer:
+          "Single and double air walkers, cross trainers, triple twisters, double surf boards, rowers, riders and multi-station units. Our park gym setups combine these and can also include outdoor cycles and push-up bars.",
+      },
+      {
+        question: "Can you supply a complete gym for a park or society?",
+        answer:
+          "Yes. We put a set of stations together to suit the space and the users, and supply it as one area. Send us the size of the area and who will use it.",
+      },
+      {
+        question: "Do the machines need electricity?",
+        answer: "No. They are manual stations worked by the user's own movement.",
+      },
+      {
+        question: "How much does an outdoor gym cost?",
+        answer:
+          "It depends on the number and type of stations, the finish, the quantity and the delivery location. Send your list or the size of the area and we will send a quotation.",
+      },
+    ],
     subcategories: [
-      { slug: "walkers-and-trainers", name: "Walkers and cross trainers", summary: "Single and double air walkers and cross trainers." },
+      {
+        slug: "walkers-and-trainers",
+        name: "Walkers and cross trainers",
+        summary: "Single and double air walkers and cross trainers.",
+        heading: "Air walkers and cross trainers",
+        seoTitle: "Outdoor air walkers and cross trainers",
+        seoDescription:
+          "Single and double air walkers (sky walkers) and outdoor cross trainers for parks, housing societies and open gyms, for users up to 120 kg. L. K. Equipment.",
+        intro: [
+          "Air walkers and cross trainers are the cardio stations of an outdoor gym. On an air walker the user strides on swinging footplates, a low-impact walking movement; the cross trainer adds arm movement for a full-body workout.",
+          "The double air walker, also called a sky walker, lets two people exercise at once on one frame with a 100 mm main pipe. Listed walkers take users up to 100 or 120 kg, depending on the model.",
+        ],
+      },
       {
         slug: "strength-and-mobility",
         name: "Strength and mobility stations",
         summary: "Twisters, surf boards, rowers, riders and multi-station units.",
+        heading: "Strength and mobility stations",
         seoTitle: "Outdoor gym strength and mobility stations",
+        seoDescription:
+          "Triple twisters, double surf boards, outdoor rowers, riders and multi-station units in B-class heavy GI pipe for parks, societies and school grounds.",
+        intro: [
+          "These stations work the waist, back, arms and legs: the triple twister for three users at once, the double surf board for side-to-side movement, the rower and the rider for pulling and pushing, and multi-station units that group several exercises around one frame.",
+          "All are built in B-class heavy pipe, ground mounted and finished in powder coat or epoxy paint. The surf board is listed for users aged 12 to 60.",
+        ],
       },
-      { slug: "park-gym-setups", name: "Complete park gyms", summary: "Full sets of stations planned for a park or society." },
+      {
+        slug: "park-gym-setups",
+        name: "Complete park gyms",
+        summary: "Full sets of stations planned for a park or society.",
+        seoTitle: "Complete park gyms for parks and societies",
+        seoDescription:
+          "Complete outdoor gyms for parks, housing societies and campuses, planned from our range of open gym stations and supplied as one area. L. K. Equipment.",
+        intro: [
+          "For a park, housing society or campus we plan a full set of stations together, chosen to suit the space and the users. The page below lists the stations we combine and the finishes available.",
+        ],
+      },
     ],
   },
   {
@@ -127,13 +460,53 @@ export const categories: Category[] = [
     shortName: "Park furniture",
     lane: "green",
     summary: "Cast iron, FRP strip and FRP garden benches for parks and campuses.",
+    heading: "Park and garden bench manufacturer",
     intro: [
-      "Three-seater benches for parks, gardens, campuses, railway stations, hospitals and bus stands, in cast iron with slatted seats or in moulded FRP.",
+      "Three-seater benches for parks, gardens, campuses, railway stations, hospitals and bus stands, in cast iron with slatted seats or in moulded FRP, supplied from Nagpur to sites across India.",
     ],
-    seoTitle: "Park and garden bench manufacturer in Nagpur",
+    seoTitle: "Park bench manufacturer: cast iron and FRP benches",
     seoDescription:
-      "Cast iron park benches, FRP strip benches with cast iron frames and FRP garden benches for parks, gardens and public places, from L. K. Equipment, Nagpur.",
-    subcategories: [{ slug: "benches", name: "Benches", summary: "Cast iron, FRP strip and FRP garden benches." }],
+      "Cast iron park benches, FRP strip benches on cast iron frames and FRP garden benches for parks, campuses and public places. L. K. Equipment, Nagpur.",
+    guide: {
+      title: "Which bench to choose",
+      points: [
+        {
+          title: "Cast iron park bench",
+          text: "A slatted seat and backrest on decorative cast iron side legs, with armrests. 5 ft (1524 mm) long, listed as weather resistant and easy to maintain.",
+        },
+        {
+          title: "FRP strip bench with cast iron frame",
+          text: "FRP strips in a brown, textured finish on a cast iron frame, with backrest and armrests. 1500 mm long.",
+        },
+        {
+          title: "FRP garden bench",
+          text: "A one-colour moulded FRP bench, 5 ft long, with a backrest and no armrests, fixed in the ground. Assembly is required on site.",
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: "Where are these benches used?",
+        answer:
+          "They are made for outdoor public places: parks, gardens, railway stations, bus stands, hospitals, schools and office campuses, as listed on each product page.",
+      },
+      {
+        question: "Do you take bulk and tender orders for benches?",
+        answer:
+          "Yes. Benches are quoted on quantity and delivery location. For a tender or a large order, send the specification and the quantity, and we will tell you what we can supply against it.",
+      },
+    ],
+    subcategories: [
+      {
+        slug: "benches",
+        name: "Benches",
+        summary: "Cast iron, FRP strip and FRP garden benches.",
+        heading: "Park benches",
+        seoTitle: "Park benches: cast iron and FRP benches",
+        seoDescription: "Three-seater cast iron, FRP strip and FRP garden benches for parks, gardens, campuses and public places, from L. K. Equipment, Nagpur.",
+        intro: ["Our three-seater benches come in cast iron with slatted seats, FRP strips on a cast iron frame, or moulded FRP."],
+      },
+    ],
   },
 ];
 
@@ -368,7 +741,7 @@ export const products: Product[] = [
       { label: "Service region, rental setup", value: "Within city" },
     ],
     applications: ["Resorts", "Water parks", "Hotels", "Party and college events"],
-    seoTitle: "Rain dance setup and installation",
+    seoTitle: "Rain dance setup manufacturer and installer",
     seoDescription:
       "Permanent rain dance setups in GI pipe with 2 to 5 HP pumps for resorts, water parks and hotels, plus rental event setups. L. K. Equipment, Nagpur.",
     sources: ["rain-dance-setup-and-installation-service.html#rain-dance-setup", "rain-dance.html#rain-dance-setup"],
@@ -599,7 +972,7 @@ export const products: Product[] = [
       { label: "Installation", value: "Ground mounted" },
     ],
     applications: ["Parks", "Schools", "Play schools", "Day care centres", "Residential societies"],
-    seoTitle: "FRP playground slides 4 ft to 10 ft",
+    seoTitle: "FRP straight slide for playgrounds, 4 to 10 ft",
     seoDescription:
       "One-piece FRP straight playground slides on mild steel frames, 4 ft, 6 ft, 8 ft and 10 ft. L. K. Equipment, Nagpur. Request a quote.",
     sources: ["playground-slide.html#8-ft-frp-slide", "playground-slide.html#10-ft-frp-standard-slide", "frp-playground-slide.html#6-ft-frp-simple-slide", "playground-slide.html#4-ft-tini-mini-slide"],
@@ -1360,7 +1733,7 @@ export const products: Product[] = [
       { label: "Customisation", value: "Available" },
     ],
     applications: ["Municipal parks", "Housing societies", "Schools and colleges", "Campuses", "Open gyms"],
-    seoTitle: "Open green gym setup for parks",
+    seoTitle: "Open green gym setup for parks and societies",
     seoDescription:
       "Complete outdoor green gym setups for municipal parks, housing societies and campuses, with stations chosen for your site. L. K. Equipment, Nagpur.",
     sources: ["green-outdoor-gym.html#amma-gym-for-parks", "open-green-gym-equipment.html#arogya-outdoor-fitness-equipment", "outdoor-green-gym-equipment.html#outdoor-green-gym-equipment", "outdoor-fitness-and-gym-equipment.html#push-up-bars-outdoor-fitness-equipment"],
@@ -1469,6 +1842,21 @@ export function categoryHref(category: string) {
 
 export function subcategoryHref(category: string, sub: string) {
   return `/products/${category}/${sub}`;
+}
+
+/**
+ * The address search engines should index for a subcategory. A subcategory that
+ * repeats another page is consolidated into it: the only subcategory of a range
+ * (Park furniture > Benches) points to the range, and a subcategory holding one
+ * product (Water park projects, Complete park gyms) points to that product.
+ * Those pages stay in the menus but carry that canonical URL and are left out
+ * of the sitemap.
+ */
+export function subcategoryCanonical(category: Category, sub: Subcategory) {
+  if (category.subcategories.length === 1) return categoryHref(category.slug);
+  const list = productsIn(category.slug, sub.slug);
+  if (list.length === 1) return productHref(list[0]);
+  return subcategoryHref(category.slug, sub.slug);
 }
 
 /** Products from the same subcategory first, then the rest of the category. */

@@ -9,12 +9,19 @@ import { MobileMenu } from "./mobile-menu";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-mist bg-white">
+    // On short screens (phones in landscape, high zoom) the header scrolls away instead of covering the page.
+    // The header gains a shadow as the page scrolls under it (.site-header in globals.css), and stays fixed during page transitions.
+    // The 92% white keeps navy text above 12:1 over any photo scrolling beneath it.
+    <header
+      className="site-header sticky top-0 z-40 border-b border-mist bg-white/[0.92] backdrop-blur-lg backdrop-saturate-150 [@media(max-height:30rem)]:static"
+      style={{ viewTransitionName: "site-header" }}
+    >
       <a href="#main" className="sr-only rounded-full bg-yellow px-4 py-2 font-bold focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50">
         Skip to content
       </a>
-      <div className="container-page relative flex h-[72px] items-center gap-3 sm:gap-4 xl:gap-6">
-        <Link href="/" aria-label="L. K. Equipment home" className="shrink-0">
+      <div className="container-page relative flex min-h-[4.5rem] items-center gap-3 sm:gap-4 xl:gap-5">
+        {/* min-w-0 lets the wordmark wrap under large text or text spacing instead of pushing the menu off screen. */}
+        <Link href="/" aria-label="L. K. Equipment home" className="min-w-0">
           <Logo />
         </Link>
         <HeaderNav productMenu={productMenu} companyLinks={companyLinks} primaryLinks={primaryLinks} />
@@ -23,7 +30,7 @@ export function SiteHeader() {
             <PhoneIcon />
             {site.phone.display}
           </a>
-          <Link href="/request-a-quote" className="btn btn-primary hidden sm:inline-flex">
+          <Link href="/request-a-quote" className="btn btn-primary hidden shrink-0 whitespace-nowrap sm:inline-flex">
             Request a quote
           </Link>
           <MobileMenu productMenu={productMenu} companyLinks={companyLinks} primaryLinks={primaryLinks} phone={site.phone} />

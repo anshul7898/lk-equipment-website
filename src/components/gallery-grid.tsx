@@ -5,16 +5,25 @@ import { useState } from "react";
 
 import type { ImageAsset } from "@/data/images.generated";
 
+import { ExpandIcon } from "./icons";
 import { Lightbox } from "./lightbox";
 
 type Item = { image: ImageAsset; filter: string };
 
+/**
+ * Photo gallery as a masonry of columns: every photo keeps its own shape,
+ * so landscape and portrait shots sit together without cropping. Filtering
+ * fades the returning photos in; selecting a photo opens the lightbox.
+ */
 export function GalleryGrid({
   items,
   filters = [],
   label = "Project photos",
+  eager = 0,
 }: {
   items: Item[];
+  /** How many leading photos load straight away: the first row when the gallery opens the page. */
+  eager?: number;
   /** Filter buttons; none are shown when empty. */
   filters?: { value: string; label: string }[];
   /** Accessible name of the photo viewer. */
@@ -32,37 +41,46 @@ export function GalleryGrid({
           {options.map((o) => {
             const count = o.value === "all" ? items.length : items.filter((i) => i.filter === o.value).length;
             return (
-              <button
-                key={o.value}
-                type="button"
-                aria-pressed={filter === o.value}
-                onClick={() => setFilter(o.value)}
-                className="rounded-full border-2 border-navy px-4 py-2 font-semibold hover:bg-spray aria-pressed:bg-navy aria-pressed:text-white"
-              >
+              <button key={o.value} type="button" aria-pressed={filter === o.value} onClick={() => setFilter(o.value)} className="chip">
                 {o.label} <span className="tabular font-normal">({count})</span>
               </button>
             );
           })}
         </div>
       ) : null}
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-4">
+      {filters.length > 0 ? (
+        <p className="sr-only" aria-live="polite">
+          {filter === "all" ? `Showing all ${items.length} photos` : `Showing ${visible.length} photos: ${options.find((o) => o.value === filter)?.label}`}
+        </p>
+      ) : null}
+      <ul className="columns-2 gap-3 md:columns-3 md:gap-4 xl:columns-4">
         {visible.map((item, i) => (
-          <li key={`${item.image.src}-${item.filter}`}>
+          <li key={`${item.image.src}-${item.filter}`} className="fade-in mb-3 break-inside-avoid md:mb-4">
             <button
               type="button"
               onClick={() => setViewer(i)}
               aria-label={`Enlarge: ${item.image.alt}`}
-              className="relative block aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-card)] bg-spray"
+              className="card-zoom group relative block w-full overflow-hidden rounded-[var(--radius-card)] bg-spray shadow-[var(--shadow-card)]"
             >
               <Image
                 src={item.image.src}
-                alt={item.image.alt}
-                fill
-                sizes="(min-width: 1280px) 300px, (min-width: 768px) 33vw, 50vw"
-                className="object-cover"
+                alt=""
+                width={item.image.width}
+                height={item.image.height}
+                sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
+                loading={i < eager ? "eager" : "lazy"}
+                className="block h-auto w-full"
                 placeholder="blur"
                 blurDataURL={item.image.blurDataURL}
               />
+              {/* Caption and enlarge mark: shown on hover or keyboard focus, on a solid backing. */}
+              <span
+                aria-hidden
+                className="absolute inset-x-0 bottom-0 flex translate-y-full items-end justify-between gap-3 bg-abyss/90 p-3 text-left text-sm font-semibold leading-snug text-white opacity-0 transition-[translate,opacity] duration-300 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+              >
+                <span className="line-clamp-2">{item.image.alt}</span>
+                <ExpandIcon className="mb-0.5 h-4 w-4 shrink-0" />
+              </span>
             </button>
           </li>
         ))}
