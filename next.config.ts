@@ -95,21 +95,30 @@ const legacyRedirects: [string, string][] = [
   ["/park-garden-bench.html", `${benches}/frp-garden-bench`],
 ];
 
-const nextConfig: NextConfig = {
+/**
+ * GitHub Pages build (GITHUB_PAGES=true, see scripts/build-pages.mjs): a static
+ * export served under /<repository>. Static hosting cannot run redirects, custom
+ * headers, the proxy or server actions, so those are left out and the enquiry
+ * form is swapped for a static version.
+ */
+const isPages = process.env.GITHUB_PAGES === "true";
+const pagesBasePath = "/lk-equipment-website";
+
+const cssRules: NonNullable<NextConfig["turbopack"]>["rules"] = {
+  "*.css": {
+    loaders: ["@tailwindcss/turbopack"],
+    as: "*.css",
+  },
+};
+
+const serverConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  turbopack: { rules: cssRules },
   async redirects() {
     return legacyRedirects.map(([source, destination]) => ({ source, destination, permanent: true }));
   },
@@ -117,5 +126,20 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
 };
+
+const pagesConfig: NextConfig = {
+  output: "export",
+  basePath: pagesBasePath,
+  trailingSlash: true,
+  poweredByHeader: false,
+  env: { NEXT_PUBLIC_BASE_PATH: pagesBasePath },
+  images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts" },
+  turbopack: {
+    rules: cssRules,
+    resolveAlias: { "@/app/actions/enquiry": "./src/lib/enquiry-static.ts" },
+  },
+};
+
+const nextConfig: NextConfig = isPages ? pagesConfig : serverConfig;
 
 export default nextConfig;
