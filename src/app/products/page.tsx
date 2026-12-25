@@ -1,4 +1,5 @@
 import { CategoryTile } from "@/components/category-tile";
+import { ClientShowcase } from "@/components/client-section";
 import { ProductFinder, type FinderItem } from "@/components/product-finder";
 import { CtaBand, PageIntro } from "@/components/sections";
 import { categories, getCategory, getSubcategory, productCard, products } from "@/data/catalogue";
@@ -65,6 +66,7 @@ export default function ProductsPage() {
           <ProductFinder items={items} categories={categories.map((c) => ({ value: c.slug, label: c.shortName }))} />
         </div>
       </section>
+      <ClientShowcase />
       <CtaBand title="Cannot find what you need?" text="We also make equipment to custom designs. Describe your requirement and we will tell you what we can build." primary={{ href: "/contact?type=other", label: "Describe your requirement" }} />
     </>
   );

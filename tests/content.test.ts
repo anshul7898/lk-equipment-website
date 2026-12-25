@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { describe, it } from "node:test";
 
 import { categories, productHref, productImages, productOptions, products, relatedProducts } from "../src/data/catalogue.ts";
-import { clientGroups, sectors } from "../src/data/clients.ts";
+import { clientGroups, sectors, showcaseClients } from "../src/data/clients.ts";
 import { designRenders, galleryFilters, galleryItems } from "../src/data/gallery.ts";
 import { imageSets, siteImages, videoThumbnails } from "../src/data/images.generated.ts";
 import { videos } from "../src/data/videos.ts";
@@ -127,5 +127,17 @@ describe("videos and clients", () => {
 
   it("has names in every client group", () => {
     for (const g of clientGroups) assert.ok(g.names.length > 0, g.sector);
+  });
+
+  it("shows only listed clients, each once, with logo files that exist", () => {
+    const listed = new Set(clientGroups.flatMap((g) => g.names));
+    assert.equal(new Set(showcaseClients.map((c) => c.name)).size, showcaseClients.length);
+    for (const c of showcaseClients) {
+      assert.ok(listed.has(c.name), `${c.name} is not in clientGroups`);
+      if (!c.logo) continue;
+      assert.match(c.logo.src, /^\/images\/clients\/[a-z0-9-]+\.(svg|webp)$/, c.name);
+      assert.ok(fileExists(c.logo.src), c.logo.src);
+      assert.ok(c.logo.width > 0 && c.logo.height > 0, c.name);
+    }
   });
 });

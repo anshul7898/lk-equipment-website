@@ -244,7 +244,7 @@ Videos play from youtube-nocookie.com, and only after the visitor presses play.
 
 ## 8. Clients
 
-These organisations are named as customers in the company profile and its "Our reputed customer" image. The Clients page lists the names only, without logos, with a note that the list does not imply an endorsement. Tick each name the owner confirms, and remove any the company would rather not name:
+These organisations are named as customers in the company profile and its "Our reputed customer" image. The Clients page lists them with a note that the list does not imply an endorsement. The 19 customers from the "Our reputed customer" image are also shown as logo cards in a "Trusted by leading organisations" section; fifteen have a logo file, and the rest show the name only (see [client-logos.md](client-logos.md)). Tick each name the owner confirms, and remove any the company would rather not name:
 
 **Government departments and local bodies** (Parks, campuses and public spaces)
 
@@ -319,6 +319,7 @@ The pendulum slide listing says its structure uses "ISI pipes"; that wording is 
 - [ ] Whether the factory address may be published.
 - [ ] Which products are made in-house. The profile also says products are "procured from trusted vendors".
 - [ ] The client names in section 8, and that naming them is acceptable.
+- [ ] Approval to show the fifteen client logos, including written permission from the Brigade of the Guards Regimental Centre and Army Public School, Bhopal for their crests, listed in [client-logos.md](client-logos.md), and official files for the others where wanted. The Bata file is not from an official source.
 - [ ] The video titles in section 7.
 - [ ] The white-background product photos in section 6.
 - [ ] The design renders on the Projects page were made by the company's design team.
@@ -339,7 +340,7 @@ The pendulum slide listing says its structure uses "ISI pipes"; that wording is 
 - Photos of the factory, the team and fabrication work. The site has one workshop photo and one office photo.
 - A sharper thumbnail for the company video, or a new company video.
 - Written testimonials, with the customer's permission, if a testimonials section is wanted.
-- Client logos, only with each organisation's permission.
+- Client logos, only with each organisation's permission: an official file for Sri Bharathi (Arni), and official files from Bata, HAL and Larsen & Toubro to replace the copies in use. See [client-logos.md](client-logos.md).
 
 ## 12. Could not be accessed
 

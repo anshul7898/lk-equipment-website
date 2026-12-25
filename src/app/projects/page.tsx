@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ClientShowcase } from "@/components/client-section";
 import { GalleryGrid } from "@/components/gallery-grid";
 import { ArrowIcon } from "@/components/icons";
 import { CtaBand, PageIntro } from "@/components/sections";
@@ -52,6 +53,8 @@ export default function ProjectsPage() {
           </div>
         </div>
       </section>
+
+      <ClientShowcase />
 
       <CtaBand
         title="Planning a playground or a water park?"

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ClientShowcase } from "@/components/client-section";
 import { ArrowIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { LaneStripe } from "@/components/hero-lanes";
@@ -175,6 +176,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <ClientShowcase />
 
       <CtaBand />
     </>

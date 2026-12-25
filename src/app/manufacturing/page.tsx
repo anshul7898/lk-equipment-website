@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ClientShowcase } from "@/components/client-section";
 import { ArrowIcon } from "@/components/icons";
 import { CtaBand, PageIntro, TableScroll } from "@/components/sections";
 import { siteImages } from "@/data/images.generated";
@@ -204,6 +205,8 @@ export default function ManufacturingPage() {
           </div>
         </div>
       </section>
+
+      <ClientShowcase />
 
       <CtaBand />
     </>

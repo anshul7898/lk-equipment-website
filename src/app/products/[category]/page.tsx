@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { FaqSection, GuideSection } from "@/components/buyer-guide";
+import { ClientShowcase } from "@/components/client-section";
 import { ArrowIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
@@ -102,6 +103,8 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
       <GuideSection id="guide" title={category.guide.title} points={category.guide.points} />
       <FaqSection id="faq" title={`${category.name}: questions buyers ask`} faqs={category.faqs} tone="spray" />
       <JsonLd data={faqJsonLd(category.faqs)} />
+
+      <ClientShowcase />
 
       <CtaBand />
     </>

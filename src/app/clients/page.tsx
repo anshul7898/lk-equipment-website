@@ -1,8 +1,9 @@
 import Link from "next/link";
 
+import { ClientCards } from "@/components/client-showcase";
 import { CtaBand, PageIntro } from "@/components/sections";
 import { categoryHref, getCategory } from "@/data/catalogue";
-import { clientGroups, sectors } from "@/data/clients";
+import { clientGroups, sectors, showcaseClients } from "@/data/clients";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -58,11 +59,15 @@ export default function ClientsPage() {
               Organisations we have supplied
             </h2>
             <p className="max-w-[60ch] text-slate">
-              These organisations are named as customers in our company profile. They are listed for information only, and the list does not imply an
-              endorsement by any of them.
+              These organisations are named as customers in our company profile. Names and logos belong to their owners, are shown for information only
+              and do not imply an endorsement or partnership.
             </p>
           </div>
-          <div className="mt-10 columns-1 gap-5 md:columns-2 lg:columns-3">
+          <ul className="client-grid mt-10" aria-label="Customers shown in our company profile">
+            <ClientCards clients={showcaseClients} />
+          </ul>
+          <p className="mt-14 text-lg font-extrabold">All organisations, by sector</p>
+          <div className="mt-6 columns-1 gap-5 md:columns-2 lg:columns-3">
             {clientGroups.map((g) => (
               <section key={g.sector} className="mb-5 break-inside-avoid rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]" aria-labelledby={`group-${slugify(g.sector)}`}>
                 <h3 id={`group-${slugify(g.sector)}`} className="text-lg font-extrabold">

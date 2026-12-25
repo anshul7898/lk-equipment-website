@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense, type CSSProperties } from "react";
 
 import { CategoryTile } from "@/components/category-tile";
+import { ClientShowcase } from "@/components/client-section";
 import { CountUp } from "@/components/count-up";
 import { ContactFormFromParams, EnquiryForm } from "@/components/enquiry-form";
 import { LaneStripe } from "@/components/hero-lanes";
@@ -384,6 +385,9 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
+
+      {/* Customers */}
+      <ClientShowcase />
 
       {/* Process */}
       <section className="bg-spray" aria-labelledby="process-heading">

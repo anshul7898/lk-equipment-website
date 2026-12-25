@@ -161,13 +161,14 @@ WebKit through Playwright. Those runs are not repeated or confirmed here.
 ## 6. WCAG 2.2 AA checks
 
 Automated (axe-core 4.14.1, tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa and
-best-practice) on the final build: **0 violations** on 84 paths at 390 and 1440 px plus the open states, measured on the resting page (1.5 s after scrolling, so fades have finished). axe left 173 page states "needing review" for contrast, because the text sits on a photo or gradient it cannot measure; those were measured from pixels (next table).
+best-practice) on the final build: **0 violations** on 84 paths at 390 and 1440 px plus the open states, measured on the resting page (1.5 s after scrolling, so fades have finished). axe left 173 page states "needing review" for contrast, because the text sits on a photo or gradient it cannot measure; those were measured from pixels (see the second row of the next table).
 
 Automated checks written for this audit:
 
 | Criterion | Check | Result |
 | --- | --- | --- |
-| 1.4.3 Contrast (minimum) | Every text and background pair on key pages, computed from rendered colours | All pass; lowest 5.48:1 |
+| 1.4.3 Contrast (minimum) | Every text and background pair on key pages, computed from rendered colours | All pass: 28 distinct pairs, lowest 5.48:1 |
+| 1.4.3, text over photos and gradients | Every element axe could not decide: the text and its underline are hidden, the area behind each line of text is captured, and the text colour is compared with every pixel. The result is the 2nd-worst percentile, so a few stray pixels do not decide it | Pass: 978 elements on 84 paths at 390 and 1440 px, 0 below the required ratio; lowest 5.26:1 |
 | 1.4.3, at rest after scrolling | Opacity of every text element fully on screen, at each scroll position after scrolling stops | Pass: 0 faded items at 492 resting positions on 10 templates at 390 and 1440 px (measured 1.1 s after each scroll stops, opacity counted through all parents) |
 | 1.4.4 Resize text | Browser font size at 200% | Pass at 768 and 1280 px (0 failures on 16 templates). Also tried on phones, beyond the AA requirement: every template fits a 390 px phone at 200% text; at 320 px see section 9 |
 | 1.4.10 Reflow | No sideways scroll at 320 px and up; at 280 px too | Pass: 0 failures at all 17 sizes from 280 px to 3840 px on 16 templates |
@@ -221,7 +222,20 @@ How these sound in a real screen reader is unconfirmed.
 Measured as a mid-range phone (390 x 844 at 2x, 4x CPU slowdown) on Chrome's "Fast
 3G" profile (562 ms latency, 1.6 Mbps down) with the cache off:
 
-RESULT_PERF
+| Page | Largest paint | Layout shift | HTML | JS | CSS | Images | Font | Requests |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home | 1.91 s | 0 | 38 KB | 163 KB | 14 KB | 214 KB | 58 KB | 23 |
+| Products | 2.66 s | 0 | 46 KB | 163 KB | 14 KB | 272 KB | 58 KB | 25 |
+| Product page (multilane racer slide) | 1.73 s | 0 | 22 KB | 169 KB | 14 KB | 80 KB | 58 KB | 29 |
+| Projects | 2.29 s | 0 | 38 KB | 154 KB | 14 KB | 1,085 KB | 58 KB | 45 |
+| Contact | 1.56 s | 0 | 17 KB | 165 KB | 14 KB | 0 KB | 58 KB | 17 |
+
+Sizes are bytes transferred (compressed), measured on a local `next start` server,
+so there is no real network distance on top of the emulated latency. Every page is
+under the 2.5 s "good" largest-paint mark except `/products` (2.66 s), and no page
+shifts its layout while loading. Photos below the first screen load lazily (for
+example 66 of 75 on `/projects`). The site also has a Lighthouse study with
+before-and-after figures in `docs/performance-report.md`.
 
 ## 9. Remaining limitations
 

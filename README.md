@@ -87,7 +87,7 @@ The Quality page shows a Certificates section only while at least one entry is w
 
 ### Clients, industries and videos
 
-- `src/data/clients.ts`: organisations named as customers and the industries served. Names only, no logos. Add a logo or a testimonial only with that organisation's written permission.
+- `src/data/clients.ts`: organisations named as customers, the industries served, and `showcaseClients`, the customers shown as logo cards in the "Trusted by leading organisations" section (`src/components/client-section.tsx`). Logo files, their sources and the approvals still needed are listed in [docs/client-logos.md](docs/client-logos.md). Add a logo or a testimonial only with the business owner's approval and, where required, the organisation's permission. Never use emblems that carry the State Emblem of India or military insignia.
 - `src/data/videos.ts`: YouTube id, title, description, upload date and section (company, product or design). Save the thumbnail from `https://i.ytimg.com/vi/<id>/hqdefault.jpg`, convert it with `npm run add-image -- --folder videos --name <id> <file>`, and add it to `videoThumbnails`.
 
 ## Enquiry forms
@@ -204,5 +204,5 @@ Keep to these when editing:
 - No invented specifications, certifications, clients, projects, reviews or prices. Every specification on the site comes from the company's own listings.
 - Products without a confirmed price show "Request a Quote".
 - A certificate appears only after its document has been checked, and only while it is valid.
-- Client names are listed for information only. No logos, testimonials or endorsements without permission.
+- Client names and logos are shown for information only, with a note that they imply no endorsement. No logo, testimonial or endorsement without permission, and no Organization structured data for clients.
 - WhatsApp appears only once the official number is set.
