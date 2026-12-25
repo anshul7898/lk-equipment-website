@@ -96,6 +96,15 @@
     }
   }
 
+  /* A grid with no column template below its first breakpoint (for example
+     "grid sm:grid-cols-2") gets one implicit column, and an implicit column
+     grows to fit its longest word, so on a phone with large text the page
+     scrolls sideways. Give such grids one column that fits the screen instead.
+     Any grid-cols-* utility still wins, since utilities come after base. */
+  :where(.grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   /* Short screens (phones in landscape, high zoom): the header and action bar
      stop following the page, so nothing needs to be kept clear. */
   @media (max-height: 30rem) {
