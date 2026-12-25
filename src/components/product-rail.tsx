@@ -28,7 +28,12 @@ export function ProductRail({ items, categories }: { items: RailItem[]; categori
   useEffect(() => {
     const el = trackRef.current;
     if (!el) return;
-    const measure = () => setEdges({ atStart: el.scrollLeft <= 4, atEnd: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+    // Scroll events fire every frame; the row re-renders only when an arrow actually changes state.
+    const measure = () => {
+      const atStart = el.scrollLeft <= 4;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      setEdges((prev) => (prev.atStart === atStart && prev.atEnd === atEnd ? prev : { atStart, atEnd }));
+    };
     const resize = new ResizeObserver(measure);
     resize.observe(el);
     el.addEventListener("scroll", measure, { passive: true });

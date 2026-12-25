@@ -1,9 +1,17 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 
 import { analyticsEnabled, analyticsIds, trackEvent } from "@/lib/analytics";
+
+/** Field Core Web Vitals: a separate chunk, downloaded only when analytics is on (no cost to pages otherwise). */
+const LazyWebVitals = lazy(() => import("./web-vitals").then((m) => ({ default: m.WebVitals })));
+const WebVitals = () => (
+  <Suspense fallback={null}>
+    <LazyWebVitals />
+  </Suspense>
+);
 
 /**
  * Loads GA4 or GTM after the page is interactive, and reports clicks on phone,
@@ -31,15 +39,19 @@ export function Analytics() {
 
   if (analyticsIds.gtm) {
     return (
-      <Script id="gtm" strategy="afterInteractive">
-        {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${analyticsIds.gtm}');`}
-      </Script>
+      <>
+        <WebVitals />
+        <Script id="gtm" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${analyticsIds.gtm}');`}
+        </Script>
+      </>
     );
   }
 
   if (analyticsIds.ga) {
     return (
       <>
+        <WebVitals />
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${analyticsIds.ga}`} strategy="afterInteractive" />
         <Script id="ga4" strategy="afterInteractive">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${analyticsIds.ga}',{allow_google_signals:false,allow_ad_personalization_signals:false});`}

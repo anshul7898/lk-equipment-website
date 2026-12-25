@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import localFont from "next/font/local";
 
 import { Analytics } from "@/components/analytics";
 import { BackToTop } from "@/components/back-to-top";
@@ -13,11 +13,45 @@ import { site } from "@/lib/site";
 
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
+/**
+ * Archivo (SIL Open Font License), self-hosted. The Google Fonts files carry
+ * the full weight (100-900) and width (62-125%) ranges; the site only uses
+ * weights 400-800 and widths 100-125% (.font-wide and .font-widest in
+ * globals.css), so the files in ./fonts are cut to those ranges, which makes
+ * the preloaded file a third smaller with identical letterforms. To rebuild
+ * them, see "Fonts" in README.md. Keep new styles inside these ranges.
+ */
+const archivo = localFont({
+  src: "./fonts/archivo-latin.woff2",
+  weight: "400 800",
+  declarations: [{ prop: "font-stretch", value: "100% 125%" }],
   variable: "--font-archivo",
   display: "swap",
+  // The automatic fallback would be measured at this file's default instance (SemiBold); "Archivo Fallback" in
+  // globals.css keeps the metrics measured for regular text, so the swap from Arial moves no more text than before.
+  adjustFontFallback: false,
+});
+
+/**
+ * Accented Latin letters beyond Western European ones (for example in a name
+ * typed into a form). Listed before the main face, but its unicode-range means
+ * it downloads only when such a letter is on the page; not preloaded.
+ */
+const archivoExtended = localFont({
+  src: "./fonts/archivo-latin-ext.woff2",
+  weight: "400 800",
+  declarations: [
+    { prop: "font-stretch", value: "100% 125%" },
+    {
+      prop: "unicode-range",
+      value:
+        "U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF",
+    },
+  ],
+  variable: "--font-archivo-ext",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -55,7 +89,7 @@ const legacyStyles = `if(!window.CSSLayerBlockRule){var l=document.createElement
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${archivo.variable} antialiased`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en-IN" className={`${archivo.variable} ${archivoExtended.variable} antialiased`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: legacyStyles }} />
       </head>

@@ -43,9 +43,16 @@ export default function ProductsPage() {
           Product categories
         </h2>
         <ul className="reveal-group grid gap-5 md:grid-cols-2">
-          {categories.map((c) => (
+          {categories.map((c, i) => (
             <li key={c.slug}>
-              <CategoryTile category={c} image={imageSets[covers[c.slug]]?.[0]} sizes="(min-width: 768px) 50vw, 100vw" className="md:min-h-[24rem]" />
+              {/* The first tile is on screen as the page opens on phones, and is then its largest element. */}
+              <CategoryTile
+                category={c}
+                image={imageSets[covers[c.slug]]?.[0]}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="md:min-h-[24rem]"
+                eager={i === 0}
+              />
             </li>
           ))}
         </ul>

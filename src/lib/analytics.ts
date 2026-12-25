@@ -26,7 +26,25 @@ export const analyticsEnabled = Boolean(analyticsIds.ga || analyticsIds.gtm);
  */
 export type AnalyticsEvent =
   | { name: "generate_lead"; params: { form_type: "quote" | "enquiry"; enquiry_type?: string; product?: string } }
-  | { name: "phone_call_click" | "email_click" | "whatsapp_click"; params: { page: string } };
+  | { name: "phone_call_click" | "email_click" | "whatsapp_click"; params: { page: string } }
+  | { name: WebVitalName; params: WebVitalParams };
+
+/**
+ * Core Web Vitals measured in visitors' browsers (src/components/web-vitals.tsx),
+ * one event per metric, named after it. `value` is the change since the last
+ * report of the same metric (CLS times 1000, as GA4 values are whole numbers),
+ * so summing it per metric_id gives the final value; metric_value is the
+ * current value itself. Use the 75th percentile per page, as Google does.
+ */
+export type WebVitalName = "LCP" | "INP" | "CLS" | "FCP" | "TTFB";
+export type WebVitalParams = {
+  value: number;
+  metric_id: string;
+  metric_value: number;
+  metric_delta: number;
+  metric_rating: string;
+  page: string;
+};
 
 type Gtag = (...args: unknown[]) => void;
 

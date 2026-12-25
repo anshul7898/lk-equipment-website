@@ -81,7 +81,7 @@ export default function PrivacyPolicyPage() {
           <p>
             You can ask us to tell you what details we hold about you, to correct them, or to delete them when we no longer need them for an order or our
             records. Call us on{" "}
-            <a href={telHref()} className="tabular">
+            <a href={telHref()} className="link font-extrabold text-navy tabular">
               {site.phone.display}
             </a>
             {site.email ? (

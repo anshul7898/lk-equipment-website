@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Prepares a photo for the website the same way the existing images were made:
- * WebP, longest side at most 1600 px, quality 80, plus a tiny blurred preview.
+ * WebP, longest side at most 1600 px, lightly sharpened, quality 90, plus a tiny blurred preview.
  * It writes public/images/<folder>/<name>.webp and prints the entry to paste
  * into the matching list in src/data/images.generated.ts.
  *
@@ -55,7 +55,9 @@ const base = sharp(input).autoOrient().flatten({ background: "#ffffff" });
 const info = await base
   .clone()
   .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: "inside", withoutEnlargement: true })
-  .webp({ quality: 80, effort: 6 })
+  // The same mild unsharp mask as the existing photos: crisper edges without lifting compression noise in flat areas.
+  .sharpen({ sigma: 0.8, m1: 0.6, m2: 2.4, x1: 2, y2: 10, y3: 16 })
+  .webp({ quality: 90, effort: 6 })
   .toFile(out);
 const blur = await base.clone().resize({ width: 16, height: 16, fit: "inside" }).webp({ quality: 40 }).toBuffer();
 

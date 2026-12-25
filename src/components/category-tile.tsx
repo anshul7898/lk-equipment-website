@@ -19,6 +19,7 @@ export function CategoryTile({
   headingLevel = 3,
   sizes,
   className = "",
+  eager = false,
 }: {
   category: Category;
   image?: ImageAsset;
@@ -27,6 +28,8 @@ export function CategoryTile({
   sizes?: string;
   /** Extra classes for the card, such as a taller minimum height. */
   className?: string;
+  /** Load the photo straight away, at high priority: for a tile that is on screen when the page opens. */
+  eager?: boolean;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const count = productsIn(category.slug).length;
@@ -46,6 +49,8 @@ export function CategoryTile({
           fill
           sizes={sizes ?? (large ? "(min-width: 1024px) 66vw, 100vw" : wide ? "(min-width: 1248px) 1184px, 100vw" : "(min-width: 1024px) 33vw, 100vw")}
           className="-z-10 object-cover"
+          loading={eager ? "eager" : undefined}
+          fetchPriority={eager ? "high" : undefined}
           placeholder="blur"
           blurDataURL={image.blurDataURL}
         />

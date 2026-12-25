@@ -71,6 +71,9 @@ export default function ManufacturingPage() {
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
+              // On screen as the page opens, and its largest element.
+              loading="eager"
+              fetchPriority="high"
               placeholder="blur"
               blurDataURL={workshop.blurDataURL}
             />

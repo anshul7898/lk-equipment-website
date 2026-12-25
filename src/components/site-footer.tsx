@@ -76,7 +76,7 @@ export async function SiteFooter() {
           <h2 className="text-base font-bold text-white">Talk to us</h2>
           <ul className="mt-4 space-y-2">
             <li>
-              <a href={telHref()} className="font-bold text-white tabular hover:underline">
+              <a href={telHref()} className="font-extrabold text-yellow tabular hover:underline">
                 {site.phone.display}
               </a>
             </li>

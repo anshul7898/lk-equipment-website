@@ -177,7 +177,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
             </p>
             <p className="mt-6">
               Prefer to talk? Call{" "}
-              <a href={telHref()} className="link font-semibold tabular">
+              <a href={telHref()} className="link font-extrabold text-navy tabular">
                 {site.phone.display}
               </a>
             </p>

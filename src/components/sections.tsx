@@ -32,18 +32,23 @@ export function PageIntro({
         aria-hidden
         className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_70%_90%_at_88%_0%,rgb(11_90_143/0.6),transparent_70%),linear-gradient(180deg,var(--color-navy-deep),var(--color-abyss))]"
       />
+      {/* A glow rising behind the text, tinted with the range's lane colour (cyan on pages without one). */}
+      <div aria-hidden className="intro-glow absolute inset-0 -z-10" />
       {image ? (
-        <div aria-hidden className="absolute inset-y-0 right-0 -z-10 hidden w-1/2 [mask-image:linear-gradient(to_right,transparent,black_55%)] lg:block">
-          <Image src={image.src} alt="" fill sizes="50vw" className="photo-in object-cover opacity-60" placeholder="blur" blurDataURL={image.blurDataURL} />
-          <span className="absolute inset-0 bg-gradient-to-t from-abyss/70 via-transparent to-abyss/30" />
+        // Shown at full strength so the equipment's colours read clearly; the mask alone fades it out behind the text.
+        <div aria-hidden className="absolute inset-y-0 right-0 -z-10 hidden w-[56%] [mask-image:linear-gradient(to_right,transparent_8%,black_58%)] lg:block">
+          <Image src={image.src} alt="" fill sizes="56vw" className="photo-in object-cover saturate-[1.15]" placeholder="blur" blurDataURL={image.blurDataURL} />
+          <span className="absolute inset-0 bg-gradient-to-t from-abyss/60 via-transparent to-abyss/10" />
         </div>
       ) : null}
       <div className="container-page pb-14 pt-7 md:pb-20 md:pt-9">
-        <Breadcrumbs items={crumbs} tone="light" />
+        <div className="inline-flex rounded-2xl bg-white/10 px-4 py-1 ring-1 ring-white/15 backdrop-blur-md sm:rounded-full">
+          <Breadcrumbs items={crumbs} tone="light" />
+        </div>
         <div className="mt-10 flex gap-5 md:mt-14">
-          {lane ? <span aria-hidden className="lane-bar intro-in w-2 shrink-0 rounded-full" /> : null}
+          {lane ? <span aria-hidden className="lane-bar intro-in w-2 shrink-0 rounded-full shadow-[0_0_28px_-2px_var(--lane)]" /> : null}
           <div className="min-w-0 max-w-[42rem]">
-            <h1 className="intro-in font-widest text-[clamp(2.15rem,3.4vw+1rem,3.9rem)] leading-[1.02]">{title}</h1>
+            <h1 className="intro-in font-widest text-[clamp(2.15rem,3.4vw+1rem,3.9rem)] leading-[1.02] text-balance">{title}</h1>
             {lead ? (
               <p className="intro-in mt-5 max-w-[60ch] text-lg text-foam" style={{ "--step": 1 } as CSSProperties}>
                 {lead}
@@ -170,24 +175,3 @@ export function mapsDirectionsHref() {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.office.mapQuery)}`;
 }
 
-/**
- * Embedded Google map. It is left out of the Tab order: once focus enters the
- * cross-origin frame this page cannot show where it is, and the map's own
- * controls add a dozen stops. Keyboard users get the same map through the
- * "Open in Google Maps" link placed just before it; screen readers can still
- * read into the frame.
- */
-export function MapEmbed() {
-  return (
-    <div className="overflow-hidden rounded-[var(--radius-media)] border border-mist bg-spray shadow-[var(--shadow-card)]">
-      <iframe
-        title="Map showing the L. K. Equipment office on Amravati Road, Nagpur"
-        src={`https://www.google.com/maps?q=${encodeURIComponent(site.office.mapQuery)}&output=embed`}
-        tabIndex={-1}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        className="block h-[340px] w-full md:h-[420px]"
-      />
-    </div>
-  );
-}

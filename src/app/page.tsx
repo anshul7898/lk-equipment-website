@@ -9,6 +9,7 @@ import { LaneStripe } from "@/components/hero-lanes";
 import { ArrowIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { ProductRail, type RailItem } from "@/components/product-rail";
+import { PhoneIcon } from "@/components/site-header";
 import { VideoFacade } from "@/components/video-facade";
 import {
   categories,
@@ -117,58 +118,70 @@ export default function HomePage() {
               preload
               fetchPriority="high"
               sizes="100vw"
-              className="object-cover object-[64%_45%]"
+              className="object-cover object-[64%_45%] saturate-[1.15]"
               placeholder="blur"
               blurDataURL={hero.blurDataURL}
             />
           </div>
-          {/* Phones: an even veil with a deep base for the text. Wider screens: dark on the text side, clear on the photo side. */}
-          <span aria-hidden className="absolute inset-0 bg-abyss/55 md:bg-[linear-gradient(90deg,var(--color-abyss)_0%,rgb(4_21_42/0.88)_30%,rgb(4_21_42/0.3)_60%,rgb(4_21_42/0)_100%)]" />
-          <span aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-abyss via-abyss/80 to-transparent md:h-2/5 md:from-abyss/90 md:via-abyss/30" />
+          {/* Phones: an even veil with a deep base for the text. Wider screens: dark behind the text only, so the slides' gelcoat colours stay vivid. */}
+          <span aria-hidden className="absolute inset-0 bg-abyss/55 md:bg-[linear-gradient(90deg,var(--color-abyss)_0%,rgb(4_21_42/0.82)_28%,rgb(4_21_42/0.18)_56%,rgb(4_21_42/0)_100%)]" />
+          <span aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-abyss via-abyss/80 to-transparent md:h-1/3 md:from-abyss/85 md:via-abyss/20" />
+          {/* A cool, watery glow rising behind the text block. */}
+          <span aria-hidden className="absolute inset-0 bg-[radial-gradient(55%_60%_at_0%_100%,rgb(0_174_239/0.22),transparent_70%)]" />
         </div>
 
-        <div className="container-page relative flex min-h-[min(94svh,56rem)] flex-col justify-end pb-14 pt-20 md:pb-24 md:pt-32 lg:min-h-[min(90svh,58rem)]">
+        <div className="container-page relative flex min-h-[min(94svh,56rem)] flex-col justify-end pb-14 pt-20 md:pb-20 md:pt-24 lg:min-h-[min(90svh,58rem)]">
           {/* The h1 names what the company is; the slogan below it is display text. */}
-          <h1 id="hero-heading" className="hero-fade flex items-center gap-3 font-semibold text-foam" style={{ "--step": -3 } as CSSProperties}>
-            <LaneStripe className="h-1.5 w-12 shrink-0 overflow-hidden rounded-full" />
+          <h1
+            id="hero-heading"
+            className="hero-fade inline-flex items-center gap-3 self-start rounded-full bg-white/10 py-2 pl-3 pr-4 text-sm font-semibold text-white ring-1 ring-white/20 backdrop-blur-md md:text-base"
+            style={{ "--step": -3 } as CSSProperties}
+          >
+            <LaneStripe className="h-1.5 w-10 shrink-0 overflow-hidden rounded-full" />
             Water park and playground equipment manufacturer in Nagpur, India
           </h1>
-          <p className="mt-5 max-w-[17ch] font-widest text-[clamp(2rem,5.4vw+0.6rem,5.1rem)] font-extrabold leading-[0.98] tracking-[-0.015em] text-balance">
-            <span className="hero-line">
+          {/* Two parallel sentences, set as a pair: the first heavy, the second light. Sized by width and height so the buttons stay above the fold on laptops. */}
+          <p className="mt-6 max-w-[17ch] font-widest text-[clamp(2rem,min(5.2vw,7.6svh)+0.6rem,5.1rem)] leading-[0.98] tracking-[-0.015em] text-balance">
+            <span className="hero-line font-extrabold">
               <span>Engineering exciting experiences.</span>
             </span>{" "}
-            <span className="hero-line" style={{ "--line": 1 } as CSSProperties}>
+            <span className="hero-line font-normal text-white/90" style={{ "--line": 1 } as CSSProperties}>
               <span>Building extraordinary play spaces.</span>
             </span>
           </p>
-          <p className="hero-fade mt-6 max-w-[56ch] text-foam md:mt-7 md:text-lg" style={{ "--step": 0 } as CSSProperties}>
+          <p className="hero-fade mt-6 max-w-[54ch] text-foam md:text-lg" style={{ "--step": 0 } as CSSProperties}>
             We design and manufacture FRP water slides, aqua play stations, multiplay systems, outdoor gyms and park furniture for resorts, schools,
             municipal parks and housing societies across India.
           </p>
-          <div className="hero-fade mt-7 flex flex-wrap gap-3 md:mt-9" style={{ "--step": 1 } as CSSProperties}>
-            <Link href="/products" className="btn btn-primary">
+          <div className="hero-fade mt-8 flex flex-wrap items-center gap-x-3 gap-y-4" style={{ "--step": 1 } as CSSProperties}>
+            <Link href="/products" className="btn btn-primary px-6 shadow-[0_14px_30px_-14px_rgb(255_194_26/0.8)]">
               Explore our products
               <ArrowIcon />
             </Link>
-            <Link href="/request-a-quote" className="btn btn-outline-light">
+            <Link href="/request-a-quote" className="btn btn-outline-light bg-white/10 px-6 backdrop-blur-md">
               Request a quote
             </Link>
-          </div>
-          <p className="hero-fade mt-6 text-foam" style={{ "--step": 2 } as CSSProperties}>
-            Or call{" "}
-            <a href={telHref()} className="link-light font-semibold tabular">
-              {site.phone.display}
+            <a href={telHref()} className="group ml-1 inline-flex items-center gap-3 rounded-full py-1 pr-2 sm:ml-3">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-yellow/15 text-yellow ring-1 ring-yellow/40 transition-colors group-hover:bg-yellow group-hover:text-navy">
+                <PhoneIcon />
+              </span>
+              <span className="leading-tight">
+                <span className="block text-sm font-medium text-foam">Or call us</span>
+                <span className="block font-extrabold text-yellow tabular underline decoration-yellow/0 decoration-2 underline-offset-4 transition-colors group-hover:decoration-yellow">
+                  {site.phone.display}
+                </span>
+              </span>
             </a>
-          </p>
+          </div>
 
           {heroProduct && heroThumb ? (
             <Link
               href={productHref(heroProduct)}
-              className="hero-fade group absolute bottom-24 right-5 hidden max-w-xs items-center gap-4 rounded-[1.25rem] bg-abyss/80 p-3 pr-5 ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-abyss lg:flex xl:right-8"
+              className="hero-fade group absolute bottom-20 right-5 hidden max-w-xs items-center gap-4 rounded-[1.25rem] bg-abyss/70 p-3 pr-5 ring-1 ring-white/20 backdrop-blur-md transition-[background-color,translate] duration-300 hover:-translate-y-0.5 hover:bg-abyss/90 lg:flex xl:right-8"
               style={{ "--step": 3 } as CSSProperties}
             >
               <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl">
-                <Image src={heroThumb.src} alt="" fill sizes="80px" className="object-cover" />
+                <Image src={heroThumb.src} alt="" fill sizes="80px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
               </span>
               <span className="min-w-0">
                 <span className="block text-sm text-foam">In the photo</span>

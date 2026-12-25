@@ -61,8 +61,19 @@
   --shadow-lift: 0 2px 6px rgb(10 43 78 / 0.07), 0 26px 50px -22px rgb(10 43 78 / 0.45);
 }
 
+/* Arial sized to match Archivo's regular text while the web font loads (the values next/font computes for Archivo). */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial");
+  ascent-override: 88.96%;
+  descent-override: 21.28%;
+  line-gap-override: 0%;
+  size-adjust: 98.7%;
+}
+
 @theme inline {
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  /* The extended-Latin face comes first: its unicode-range limits it to letters the main face lacks (see layout.tsx). */
+  --font-sans: var(--font-archivo-ext), var(--font-archivo), "Archivo Fallback", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -308,9 +319,11 @@
 
   /* Chips on dark surfaces (page intros). */
   .chip-light {
-    /* Solid edge: 5.7:1 against the abyss intro background. */
+    /* Solid edge: 5.7:1 against the abyss intro background. The frosted fill
+       keeps the label legible where the intro photo shows through. */
     border-color: #7d93a8;
-    background: transparent;
+    background: rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(12px);
     color: #fff;
   }
 
@@ -472,6 +485,16 @@
 
   .lane-bar {
     background: var(--lane);
+  }
+
+  /* Page intros: a soft glow from the lower left in the range's lane colour,
+     cyan where the page has no range. */
+  .intro-glow {
+    background: radial-gradient(
+      55% 70% at 0% 100%,
+      color-mix(in srgb, var(--lane, var(--color-cyan)) 24%, transparent),
+      transparent 70%
+    );
   }
 
   /* Full-height panels. 100vh first for browsers without dynamic viewport

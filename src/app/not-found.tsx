@@ -18,7 +18,7 @@ export default function NotFound() {
         This page has moved or no longer exists. If you followed a link to one of our old product pages, the product is likely in one of the ranges
         below.
       </p>
-      <ul className="mt-10 grid gap-3 sm:grid-cols-2">
+      <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {categories.map((c) => (
           <li key={c.slug} data-lane={c.lane}>
             <Link

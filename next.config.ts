@@ -156,6 +156,9 @@ const serverConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    // One quality for every photo: images without a quality prop resolve to the closest listed value, so all are
+    // served at 90 instead of the default 75, which visibly softened the already-compressed source photos.
+    qualities: [90],
     // Optimised photos are cached for 31 days. There is no purge, so a replaced photo needs a new file name.
     minimumCacheTTL: 2678400,
   },
@@ -175,13 +178,27 @@ const serverConfig: NextConfig = {
   },
 };
 
+/**
+ * Photo widths of the GitHub Pages build. Without an image optimiser there,
+ * scripts/build-pages.mjs writes a copy of every photo at each of these widths
+ * (keep its WIDTHS list the same) and src/lib/image-loader.ts points srcset at
+ * them; 1600 is the original, the longest side photos are saved at.
+ */
+const PAGES_DEVICE_SIZES = [640, 828, 1200, 1600];
+const PAGES_IMAGE_SIZES = [128, 256, 384];
+
 const pagesConfig: NextConfig = {
   output: "export",
   basePath: pagesBasePath,
   trailingSlash: true,
   poweredByHeader: false,
   env: { NEXT_PUBLIC_BASE_PATH: pagesBasePath },
-  images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts" },
+  images: {
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: PAGES_DEVICE_SIZES,
+    imageSizes: PAGES_IMAGE_SIZES,
+  },
   turbopack: {
     rules: cssRules,
     resolveAlias: { "@/app/actions/enquiry": "./src/lib/enquiry-static.ts" },

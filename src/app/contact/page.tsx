@@ -6,7 +6,8 @@ import { ContactFormFromParams, EnquiryForm } from "@/components/enquiry-form";
 import { LaneStripe } from "@/components/hero-lanes";
 import { ArrowIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
-import { MapEmbed, PageIntro, mapsDirectionsHref } from "@/components/sections";
+import { MapEmbed } from "@/components/map-embed";
+import { PageIntro, mapsDirectionsHref } from "@/components/sections";
 import { PhoneIcon } from "@/components/site-header";
 import { organizationJsonLd, pageMetadata } from "@/lib/seo";
 import { site, telHref, whatsappHref } from "@/lib/site";
@@ -31,7 +32,7 @@ export default function ContactPage() {
         lead="Call us or send an enquiry. Tell us about the site, the people who will use it and the equipment you have in mind, and we will reply with suggestions and a quotation."
       />
 
-      <section className="container-page grid gap-12 py-16 md:py-20 lg:grid-cols-[1fr_1.6fr] lg:items-start lg:gap-14">
+      <section className="container-page grid grid-cols-1 gap-12 py-16 md:py-20 lg:grid-cols-[1fr_1.6fr] lg:items-start lg:gap-14">
         <div className="space-y-9">
           <div className="relative isolate overflow-hidden rounded-[var(--radius-media)] bg-navy p-7 text-foam shadow-[var(--shadow-lift)] md:p-8">
             <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_100%_0%,rgb(11_90_143/0.7),transparent_70%)]" />
@@ -94,7 +95,7 @@ export default function ContactPage() {
 
           <div>
             <h2 className="text-xl font-extrabold">Business details</h2>
-            <dl className="mt-2 grid grid-cols-[6rem_1fr] gap-y-1 text-slate">
+            <dl className="mt-2 grid grid-cols-[6rem_minmax(0,1fr)] gap-y-1 text-slate">
               <dt className="font-semibold">GSTIN</dt>
               <dd className="tabular wrap-anywhere">{site.gstin}</dd>
               <dt className="font-semibold">Firm</dt>

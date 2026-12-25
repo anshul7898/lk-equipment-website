@@ -148,13 +148,27 @@ The 49 old `.html` addresses redirect permanently (308) to the matching new page
 
 Security headers, including the Content Security Policy, are set in `next.config.ts`. Google Analytics and Tag Manager domains are added automatically when their IDs are set; a chat widget or another embed means adding its domains there, or the browser will block it.
 
+### GitHub Pages preview
+
+`npm run build:pages` makes a static copy in `out/` for GitHub Pages (`.github/workflows/pages.yml` deploys it on every push to `main`). It has no forms, redirects, custom headers or image optimiser. To make up for the missing optimiser, the script saves a smaller copy of every photo at each width the page asks for (`photo.w640.webp` and so on, see `src/lib/image-loader.ts`), so phones do not download 1600 px originals. The script edits a few source files during the build and puts them back afterwards, so do not edit files while it runs.
+
+## Performance
+
+Measurements and what was changed are in [docs/performance-report.md](docs/performance-report.md). Keep to these when changing the site:
+
+- **Photos** go through `next/image`. A photo that is on screen when a page opens on a phone (usually the page's largest element) needs `loading="eager"` and `fetchPriority="high"`, or `preload` for a hero; everything else stays lazy. Do not hotlink photos.
+- **Fonts.** Archivo is self-hosted in `src/app/fonts/`, cut to the weights (400 to 800) and widths (100 to 125%) the site uses. A style outside those ranges is shown at the nearest one. To rebuild the files from the Google Fonts originals (Python with `pip install fonttools brotli`): `fonttools varLib.instancer Archivo.woff2 wght=400:800 wdth=100:125 -o archivo-latin.woff2` for the latin and latin-ext subsets.
+- **Embeds** (maps, video) load only when needed: videos on play (`VideoFacade`), the map as the visitor scrolls near it (`LazyFrame`).
+- **Client components** (`"use client"`) only where something needs the browser. Import data files into them as types only, so the catalogue is not sent to the browser.
+- **Caching.** Pages are prerendered and revalidate daily. Files in `/_next/static` (scripts, styles, fonts) are cached for a year, since their names change with their content. Photos in `/images` and optimised photos are cached for about a month, so a replaced photo needs a new file name.
+
 ## Search engines and analytics
 
 The full SEO report, keyword map and owner checklist are in [docs/seo/](docs/seo/). In short:
 
 - `NEXT_PUBLIC_SITE_URL` sets canonical addresses, the sitemap and structured data. When it starts with `www.`, the bare domain redirects permanently to it.
 - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION` add the Search Console and Bing verification tags (a DNS record verifies the whole domain instead and needs no code).
-- `NEXT_PUBLIC_GA_MEASUREMENT_ID` (GA4, `G-...`) or `NEXT_PUBLIC_GTM_ID` (`GTM-...`) switches analytics on. Nothing loads without one. The site then reports `generate_lead` when a form is sent, and `phone_call_click`, `email_click` and `whatsapp_click`; no names, numbers or messages are sent to Google.
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` (GA4, `G-...`) or `NEXT_PUBLIC_GTM_ID` (`GTM-...`) switches analytics on. Nothing loads without one. The site then reports `generate_lead` when a form is sent, and `phone_call_click`, `email_click` and `whatsapp_click`; no names, numbers or messages are sent to Google. It also reports the Core Web Vitals of real visits as events named `LCP`, `INP`, `CLS`, `FCP` and `TTFB` (see `src/lib/analytics.ts` for the fields); with GTM, add a GA4 event tag for them in the container. To watch them, build a GA4 exploration of the 75th percentile of `metric_value` per page, or use the Core Web Vitals report in Search Console once there is enough traffic.
 - Preview copies stay out of search results: `SITE_NOINDEX=true`, the GitHub Pages build and Vercel preview deployments all send `noindex`.
 
 All three affect the built pages, so rebuild after changing them.

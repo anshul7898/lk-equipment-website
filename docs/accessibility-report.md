@@ -15,7 +15,7 @@ reveal changes in `src/components/scroll-reveal.tsx`.
 
 ## 1. Pages audited
 
-- **Automated rules (axe):** every page in the sitemap plus the 404 page: RESULT_AXE_PATHS
+- **Automated rules (axe):** every page in the sitemap plus the 404 page: 84
   paths, each at phone (390 x 844) and desktop (1440 x 900) size, plus open states: the
   mobile menu, the products dropdown, the photo viewer, and the contact form showing
   errors.
@@ -161,23 +161,23 @@ WebKit through Playwright. Those runs are not repeated or confirmed here.
 ## 6. WCAG 2.2 AA checks
 
 Automated (axe-core 4.14.1, tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa and
-best-practice) on the final build: RESULT_AXE_SUMMARY
+best-practice) on the final build: **0 violations** on 84 paths at 390 and 1440 px plus the open states, measured on the resting page (1.5 s after scrolling, so fades have finished). axe left 173 page states "needing review" for contrast, because the text sits on a photo or gradient it cannot measure; those were measured from pixels (next table).
 
 Automated checks written for this audit:
 
 | Criterion | Check | Result |
 | --- | --- | --- |
 | 1.4.3 Contrast (minimum) | Every text and background pair on key pages, computed from rendered colours | All pass; lowest 5.48:1 |
-| 1.4.3, at rest after scrolling | Opacity of every text element fully on screen, at each scroll position after scrolling stops | RESULT_REVEAL |
-| 1.4.4 Resize text | Browser font size at 200% | RESULT_TEXT200 |
-| 1.4.10 Reflow | No sideways scroll at 320 px and up; at 280 px too | RESULT_REFLOW |
+| 1.4.3, at rest after scrolling | Opacity of every text element fully on screen, at each scroll position after scrolling stops | Pass: 0 faded items at 492 resting positions on 10 templates at 390 and 1440 px (measured 1.1 s after each scroll stops, opacity counted through all parents) |
+| 1.4.4 Resize text | Browser font size at 200% | Pass at 768 and 1280 px (0 failures on 16 templates). Also tried on phones, beyond the AA requirement: every template fits a 390 px phone at 200% text; at 320 px see section 9 |
+| 1.4.10 Reflow | No sideways scroll at 320 px and up; at 280 px too | Pass: 0 failures at all 17 sizes from 280 px to 3840 px on 16 templates |
 | 1.4.11 Non-text contrast | Focus ring, field borders, selected states | Pass |
-| 1.4.12 Text spacing | WCAG spacing overrides at 320 to 1280 px | RESULT_SPACING |
+| 1.4.12 Text spacing | WCAG spacing overrides at 320 to 1280 px | Pass: 0 failures at 320, 390, 768 and 1280 px on 16 templates |
 | 1.4.13 Content on hover or focus | Dropdowns open on click or Enter (not on hover), close with Escape or when focus leaves | Pass. One open point: see section 9 (gallery hover captions) |
-| 2.1.1 Keyboard, 2.1.2 No keyboard trap | Tab through every stop on 16 templates, in 3 profiles | RESULT_KEYBOARD |
-| 2.4.7 Focus visible, 2.4.11 Focus not obscured | Every stop shows the ring, and none is under the sticky header or bottom bar | RESULT_KEYBOARD |
+| 2.1.1 Keyboard, 2.1.2 No keyboard trap | Tab through every stop on 16 templates, in 3 profiles | Pass: 4,194 focus stops on 16 templates in 3 profiles (390 phone, 1440 desktop, 1920 TV-size), 0 failures |
+| 2.4.7 Focus visible, 2.4.11 Focus not obscured | Every stop shows the ring, and none is under the sticky header or bottom bar | Pass: 4,194 focus stops on 16 templates in 3 profiles (390 phone, 1440 desktop, 1920 TV-size), 0 failures |
 | 2.5.8 Target size (minimum) | Every link, button and field on 14 templates at 390 and 1440 px: at least 24 x 24 px, or spaced so a 24 px circle touches no other target (links in sentences exempt). The check was confirmed to catch planted 10 px buttons | Pass (28 of 28) |
-| 2.3.3 Animation from interactions | Reduced motion: no running animations or transitions | RESULT_MOTION |
+| 2.3.3 Animation from interactions | Reduced motion: no running animations or transitions | Pass: no animations or transitions run, smooth scrolling off |
 | 3.3.1, 3.3.3 Error identification and suggestion | Forms: a summary appears, required fields are flagged, errors are linked to their fields, focus moves to the first invalid field, a wrong mobile number is explained, typed values are kept | Pass (24 of 24 form checks) |
 | 4.1.3 Status messages | Form result and gallery count announced through live regions | Pass |
 | Forced colours | Buttons, focus, selection and fields remain visible | Pass (6 of 6) |
@@ -241,7 +241,15 @@ RESULT_PERF
 - **TV remotes.** Navigation by arrow keys (spatial navigation) was not tested.
   On TVs that do not map arrow keys to focus movement, some controls may be hard
   to reach.
-- **Phones at 320 px with 200% text.** RESULT_LIMIT_320
+- **Phones at 320 px with 200% text.** With the browser text size at 200% on a 320 px
+  screen (the same space as a 160 px screen at normal size), 11 of 16 templates
+  scroll sideways by 5 to 70 px: home, products, a range page, two product pages,
+  about, manufacturing, quality, projects, clients and request a quote. This is
+  stricter than WCAG AA asks (reflow is required at 320 px with normal text, which
+  passes). The usual cause is a phone layout grid without a base column template,
+  so its single column grows to fit the longest word. Adding `grid-cols-1` to
+  those grids is the fix; it was applied on the contact and 404 pages, which now
+  fit. At 390 px every template fits at 200% text.
 - **Tables on narrow screens** scroll sideways inside their own box rather than
   reflowing. WCAG 1.4.10 allows this for data tables.
 - **Gallery hover captions** (projects page). Captions slide over the bottom of a

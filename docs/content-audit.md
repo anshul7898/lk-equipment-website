@@ -193,7 +193,7 @@ The 149 listings repeat many products under different names on different pages. 
 
 ## 6. Images
 
-**Used.** 212 photos in 59 sets (57 products and 2 Projects page sets), plus an office photo, a workshop photo and 12 video thumbnails. All come from the company's own listings, its "Original pics at site" page and its YouTube channels. Each was converted to WebP (longest side 1600 px, quality 80) with black borders trimmed, and is served at smaller sizes by the site.
+**Used.** 212 photos in 59 sets (57 products and 2 Projects page sets), plus an office photo, a workshop photo and 12 video thumbnails. All come from the company's own listings, its "Original pics at site" page and its YouTube channels. Each was converted to WebP (longest side 1600 px) with black borders trimmed, then lightly sharpened and saved at quality 90, and is served at smaller sizes by the site.
 
 The water park layouts on the Projects and Manufacturing pages are design renders; several carry the L. K. Equipment logo. They are labelled as designs, not photographs of finished sites.
 

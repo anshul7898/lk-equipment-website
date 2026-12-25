@@ -371,7 +371,7 @@ function EnquiryFormInner({
         </button>
         <p className="text-slate">
           Or call{" "}
-          <a href={`tel:${phone.tel}`} className="link font-semibold tabular">
+          <a href={`tel:${phone.tel}`} className="link font-extrabold text-navy tabular">
             {phone.display}
           </a>
         </p>
