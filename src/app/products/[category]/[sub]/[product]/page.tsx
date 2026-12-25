@@ -1,3 +1,4 @@
+import { ClientShowcase } from "@/components/client-section";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -214,6 +215,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
           </ul>
         </section>
       ) : null}
+      <ClientShowcase />
     </>
   );
 }

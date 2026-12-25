@@ -1,3 +1,4 @@
+import { ClientShowcase } from "@/components/client-section";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -132,6 +133,7 @@ export default function ContactPage() {
           <MapEmbed />
         </div>
       </section>
+      <ClientShowcase />
     </>
   );
 }

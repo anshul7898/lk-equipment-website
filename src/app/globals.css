@@ -71,6 +71,53 @@
   size-adjust: 98.7%;
 }
 
+/* The wide display face (.font-wide 120%, .font-widest 125%) sets about a
+   quarter wider than Arial, so with the fallback above a heading took one line
+   fewer until Archivo arrived, then grew and pushed the page down (a layout
+   shift of 0.11 on /projects on a slow connection). These fallbacks scale Arial
+   to the measured width of each weight, so headings wrap the same before and
+   after the font loads. The metric overrides keep Archivo's line box; next/font
+   divides them by size-adjust in the same way. */
+@font-face {
+  font-family: "Archivo Wide Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 100 549;
+  size-adjust: 122%;
+  ascent-override: 72%;
+  descent-override: 17.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Archivo Wide Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 550 900;
+  size-adjust: 123.5%;
+  ascent-override: 71.1%;
+  descent-override: 17%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Archivo Widest Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 100 549;
+  size-adjust: 127.5%;
+  ascent-override: 68.9%;
+  descent-override: 16.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Archivo Widest Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 550 900;
+  size-adjust: 128.5%;
+  ascent-override: 68.3%;
+  descent-override: 16.3%;
+  line-gap-override: 0%;
+}
+
 @theme inline {
   /* The extended-Latin face comes first: its unicode-range limits it to letters the main face lacks (see layout.tsx). */
   --font-sans: var(--font-archivo-ext), var(--font-archivo), "Archivo Fallback", ui-sans-serif, system-ui, sans-serif;
@@ -207,11 +254,13 @@
      the minimum width of whatever holds it, so the page still fits a phone at
      200% text size. Words that fit are never split. */
   .font-wide {
+    font-family: var(--font-archivo-ext), var(--font-archivo), "Archivo Wide Fallback", ui-sans-serif, system-ui, sans-serif;
     font-variation-settings: "wdth" 120;
     overflow-wrap: anywhere;
   }
 
   .font-widest {
+    font-family: var(--font-archivo-ext), var(--font-archivo), "Archivo Widest Fallback", ui-sans-serif, system-ui, sans-serif;
     font-variation-settings: "wdth" 125;
     overflow-wrap: anywhere;
   }

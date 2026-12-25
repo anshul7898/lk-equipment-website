@@ -1,3 +1,4 @@
+import { ClientShowcase } from "@/components/client-section";
 import { JsonLd } from "@/components/json-ld";
 import { CtaBand, PageIntro } from "@/components/sections";
 import { VideoFacade } from "@/components/video-facade";
@@ -117,6 +118,7 @@ export default function VideosPage() {
         </div>
       </section>
 
+      <ClientShowcase />
       <CtaBand />
     </>
   );

@@ -1,3 +1,4 @@
+import { ClientShowcase } from "@/components/client-section";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -78,6 +79,7 @@ export default function RequestAQuotePage() {
           </div>
         </aside>
       </section>
+      <ClientShowcase />
     </>
   );
 }

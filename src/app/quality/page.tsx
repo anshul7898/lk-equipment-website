@@ -1,3 +1,4 @@
+import { ClientShowcase } from "@/components/client-section";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 
@@ -179,6 +180,7 @@ export default async function QualityPage() {
         </div>
       </section>
 
+      <ClientShowcase />
       <CtaBand />
     </>
   );

@@ -1,3 +1,4 @@
+import { ClientShowcase } from "@/components/client-section";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -116,6 +117,7 @@ export default async function SubcategoryPage({ params }: PageProps<"/products/[
           </div>
         </section>
       ) : null}
+      <ClientShowcase />
       <CtaBand />
     </>
   );

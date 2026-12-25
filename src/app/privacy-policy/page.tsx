@@ -1,3 +1,4 @@
+import { ClientShowcase } from "@/components/client-section";
 import Link from "next/link";
 
 import { PageIntro } from "@/components/sections";
@@ -97,6 +98,7 @@ export default function PrivacyPolicyPage() {
           <p>If we change this policy, we will update it on this page and change the date at the top.</p>
         </div>
       </section>
+      <ClientShowcase />
     </>
   );
 }
