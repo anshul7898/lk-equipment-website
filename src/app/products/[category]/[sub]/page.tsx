@@ -78,7 +78,7 @@ export default async function SubcategoryPage({ params }: PageProps<"/products/[
         </div>
       </PageIntro>
       <section className="container-page py-14 md:py-20" aria-label={`${sub.name} products`}>
-        {/* The page's main content, at the top: shown at once, without the scroll reveal (which would leave the first row faded at the screen's edge). */}
+        {/* The page's main content: shown at once, without the scroll reveal. */}
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {list.map((p, i) => (
             <li key={p.slug}>

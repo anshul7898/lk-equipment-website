@@ -270,22 +270,22 @@ All blocks parse as JSON. The crawler fails the build check if any block contain
 
 ## 13. Performance results
 
-Lighthouse 13.9.1, mobile (Moto G Power emulation, simulated slow 4G and 4x CPU slowdown) and desktop presets, against a local production server. The image optimiser cache was warmed first, as it would be on a live site after the first visit. Lab results vary by a few points between runs.
+Lighthouse 13.9.1, mobile (Moto G Power emulation, simulated slow 4G and 4x CPU slowdown) and desktop presets, against a local production server. The "after" run was made on 25 December 2026 on the final code, including the later change of the scroll animations to JavaScript. The image optimiser cache was warmed first, as it would be on a live site after the first visit. Lab results vary by a few points between runs.
 
 | Page | Device | LCP before | LCP after | CLS before / after | TBT before / after |
 | --- | --- | --- | --- | --- | --- |
-| `/` | mobile | 1.8 s | **1.5 s** | 0 / 0 | 40 ms / 110 ms |
-| `/products/water-park-equipment` | mobile | 1.0 s | **0.9 s** | 0 / 0 | 110 ms / 30 ms |
-| `…/frp-water-slides` | mobile | 3.0 s | **0.9 s** | 0 / 0 | 40 ms / 50 ms |
-| `…/multilane-racer-slide` | mobile | 3.1 s | **1.5 s** | 0 / 0 | 40 ms / 30 ms |
+| `/` | mobile | 1.8 s | **1.5 s** | 0 / 0 | 40 ms / 50 ms |
+| `/products/water-park-equipment` | mobile | 1.0 s | **0.9 s** | 0 / 0 | 110 ms / 20 ms |
+| `…/frp-water-slides` | mobile | 3.0 s | **0.9 s** | 0 / 0 | 40 ms / 30 ms |
+| `…/multilane-racer-slide` | mobile | 3.1 s | **1.5 s** | 0 / 0 | 40 ms / 20 ms |
 | `/contact` | mobile | 0.9 s | **0.9 s** | 0 / 0 | 20 ms / 30 ms |
 | `/` | desktop | 0.7 s | **0.5 s** | 0 / 0 | 250 ms / 0 ms |
 | `/products/water-park-equipment` | desktop | 0.3 s | **0.6 s** | 0 / 0 | 0 ms / 0 ms |
 | `…/frp-water-slides` | desktop | 0.7 s | **0.5 s** | 0 / 0 | 0 ms / 0 ms |
 | `…/multilane-racer-slide` | desktop | 0.5 s | **0.4 s** | 0 / 0 | 0 ms / 0 ms |
-| `/contact` | desktop | 0.2 s | **0.2 s** | 0 / 0 | 0 ms / 0 ms |
+| `/contact` | desktop | 0.2 s | **0.3 s** | 0 / 0 | 0 ms / 0 ms |
 
-Every result is within Google's "good" thresholds: LCP up to 2.5 s, CLS up to 0.1. Two figures rose slightly and stay well inside them: home mobile TBT (40 to 110 ms) and desktop category LCP (0.3 to 0.6 s). The "before" run predates the visual redesign that was made at the same time, so the "after" figures include its effects as well as this work.
+Every result is within Google's "good" thresholds: LCP up to 2.5 s, CLS up to 0.1. Two figures rose slightly and stay well inside them: home mobile TBT (40 to 50 ms) and desktop category LCP (0.3 to 0.6 s). The "before" run predates the visual redesign that was made at the same time, so the "after" figures include its effects as well as this work.
 
 INP cannot be measured in a lab test. Total Blocking Time (TBT) stands in for it, and it is low everywhere, under 200 ms. Real INP comes from the Core Web Vitals report in Search Console once there is traffic.
 
@@ -303,7 +303,7 @@ What changed the numbers:
 
 | Page | Device | Performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- | --- | --- |
-| `/` | mobile | 98 → **99** | 100 → **100** | 96 → **100** | 100 → **100** |
+| `/` | mobile | 98 → **100** | 100 → **100** | 96 → **100** | 100 → **100** |
 | `/products/water-park-equipment` | mobile | 99 → **100** | 100 → **100** | 100 → **100** | 100 → **100** |
 | `…/frp-water-slides` | mobile | 94 → **100** | 100 → **100** | 100 → **100** | 100 → **100** |
 | `…/multilane-racer-slide` | mobile | 94 → **100** | 100 → **100** | 96 → **100** | 100 → **100** |
@@ -335,7 +335,7 @@ What changed the numbers:
 5. **FRP boats, garden equipment and mobile toilet vans** are not on the site. Pages need real product details and photos first.
 6. **No opening hours or map coordinates** in the structured data, until confirmed.
 7. **The existing GitHub Pages preview** was deployed before this work and is still indexable. The next deployment carries `noindex`: a local `npm run build:pages` with the final code marks every exported page that way.
-8. **Scroll animations:** cards fade in as they enter the screen. When a card sits at the screen's edge during a Lighthouse test, the audit can flag its text contrast while it is half-faded. The main product grid on range pages no longer animates. Grids lower on the page still do, and are fully shown once on screen.
+8. **Scroll animations:** sections below the fold fade in once they are scrolled to. Their text is in the HTML from the start, so search engines read it either way. Content on screen when the page opens is never hidden, and the main product grid on range pages does not animate at all.
 9. **One 67 KB stylesheet** blocks rendering for about 150 ms on slow connections. Splitting it is not worth the complexity at the current scores.
 
 ## 17. Recommendations that need the client

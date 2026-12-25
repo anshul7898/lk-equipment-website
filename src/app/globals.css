@@ -496,10 +496,9 @@
   2. Content further down fades up the first time it scrolls into view. The
      trigger is scrolling (src/components/scroll-reveal.tsx) but the fade runs
      on a clock, so it always finishes and text on screen is never left part
-     faded. Only elements the script has marked can be hidden, so without
-     JavaScript nothing is. Photo frames, parallax and the decorative lanes
-     follow the scroll position directly (CSS scroll timelines); browsers
-     without those show them still.
+     faded; without JavaScript nothing is hidden. Photo frames, parallax and
+     the decorative lanes follow the scroll position directly (CSS scroll
+     timelines); browsers without those show them still.
   3. Controls respond to the pointer and to presses (buttons, cards, chips).
 
   Only opacity, transform and clip-path are animated, so nothing reflows.
@@ -576,45 +575,9 @@
     animation-delay: calc(var(--step, 0) * 0.08s);
   }
 
-  /* 2. Scroll reveals. Waiting elements are hidden; once any part of one is
-     in view it fades up over 0.7s, whether or not scrolling continues. */
-  .reveal-pending {
-    opacity: 0;
-    translate: 0 1.5rem;
-  }
-
-  @media print {
-    .reveal-pending {
-      opacity: 1;
-      translate: none;
-    }
-  }
-
-  .reveal-in {
-    animation: fade-up 0.7s var(--ease-out-expo) both;
-    animation-delay: var(--reveal-delay, 0ms);
-  }
-
-  /* Items in the same row arrive one after another. */
-  .reveal-group > :nth-child(4n + 2) {
-    --reveal-delay: 70ms;
-  }
-
-  .reveal-group > :nth-child(4n + 3) {
-    --reveal-delay: 140ms;
-  }
-
-  .reveal-group > :nth-child(4n + 4) {
-    --reveal-delay: 210ms;
-  }
-
-  /* Anything holding focus is shown at once. */
-  :is(.reveal-pending, .reveal-in):is(:focus-visible, :focus-within) {
-    opacity: 1;
-    translate: none;
-    animation: none;
-  }
-
+  /* 2. Scroll reveals of .reveal, .reveal-group items and section headings
+     run from src/components/scroll-reveal.tsx (Web Animations), not CSS.
+     Photo frames, parallax and the lanes below follow the scroll position. */
   @supports (animation-timeline: view()) {
     /* Photos open out from a slightly inset frame while the picture inside
        settles from a small zoom. */
