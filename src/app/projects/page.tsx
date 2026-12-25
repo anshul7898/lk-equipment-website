@@ -5,6 +5,7 @@ import { GalleryGrid } from "@/components/gallery-grid";
 import { ArrowIcon } from "@/components/icons";
 import { CtaBand, PageIntro } from "@/components/sections";
 import { designRenders, galleryFilters, galleryItems } from "@/data/gallery";
+import { galleryProps } from "@/lib/gallery-plan";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -14,6 +15,9 @@ export const metadata = pageMetadata({
   path: "/projects",
   image: galleryItems[0]?.image,
 });
+
+/** Leading photos that load with the page; the tops of the other columns load with them. */
+const PHOTOS_EAGER = 4;
 
 export default function ProjectsPage() {
   return (
@@ -29,7 +33,7 @@ export default function ProjectsPage() {
         <h2 id="photos-heading" className="sr-only">
           Photographs
         </h2>
-        <GalleryGrid items={galleryItems} filters={galleryFilters} label="Project photos" eager={4} />
+        <GalleryGrid items={galleryProps(galleryItems, PHOTOS_EAGER)} filters={galleryFilters} label="Project photos" eager={PHOTOS_EAGER} />
       </section>
 
       <section id="design-renders" className="scroll-mt-24 bg-spray" aria-labelledby="renders-heading">
@@ -49,7 +53,7 @@ export default function ProjectsPage() {
             </Link>
           </div>
           <div className="mt-8">
-            <GalleryGrid items={designRenders.map((image) => ({ image, filter: "design" }))} label="Design renders" />
+            <GalleryGrid items={galleryProps(designRenders.map((image) => ({ image, filter: "design" })), 0)} label="Design renders" />
           </div>
         </div>
       </section>

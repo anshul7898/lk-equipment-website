@@ -7,7 +7,7 @@ import { videos } from "@/data/videos";
 import { absoluteUrl } from "@/lib/site";
 
 /** Update when the content changes. A fixed date keeps the sitemap stable between builds. */
-const LAST_MODIFIED = "2026-12-24";
+const LAST_MODIFIED = "2026-12-25";
 
 /**
  * Every indexable page, by its canonical URL. Subcategory pages that are

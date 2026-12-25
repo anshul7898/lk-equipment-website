@@ -8,7 +8,8 @@ import type { ImageAsset } from "@/data/images.generated";
 import { ArrowIcon } from "./icons";
 
 type Props = {
-  images: ImageAsset[];
+  /** The viewer shows no blurred preview, so photos may come without one. */
+  images: Omit<ImageAsset, "blurDataURL">[];
   /** Index of the photo to show, or null when closed. */
   index: number | null;
   onChange: (index: number | null) => void;

@@ -4,6 +4,8 @@ This document records what the new website takes from the current L. K. Equipmen
 
 Sections 10 and 11 are the owner's to-do list.
 
+The counts below are from the old site. The printed product catalogue later added 15 product pages, 3 subcategories and 167 model pictures; that work, and the questions it raises, are in [catalogue-audit.md](catalogue-audit.md).
+
 ## At a glance
 
 | Item | Count |
@@ -324,8 +326,8 @@ The pendulum slide listing says its structure uses "ISI pipes"; that wording is 
 - [ ] The white-background product photos in section 6.
 - [ ] The design renders on the Projects page were made by the company's design team.
 - [ ] The specifications marked "listed" on product pages are still current.
-- [ ] Whether L. K. Equipment owns the brochures watermarked www.spectrumwaterrides.com. If it does, they can be reconsidered.
-- [ ] FRP paddle boats and mobile toilet vans: still offered? If so, send details and photos.
+- [ ] Whether L. K. Equipment owns the brochures watermarked www.spectrumwaterrides.com. If it does, they can be reconsidered. The printed catalogue and the Managing Director's business card both name Spectrum Water Rides Pvt. Ltd. as a unit of LK Equipment; the company name question is in [catalogue-audit.md](catalogue-audit.md), section D1.
+- [ ] FRP paddle boats and mobile toilet vans: still offered? If so, send details and photos. The printed catalogue lists four mobile toilet vans, which now have a product page ([catalogue-audit.md](catalogue-audit.md), section B2).
 - [ ] The rental rain dance setups "within city": still offered?
 - [ ] Whether to name the mentor, Mr. Ashfaque Khan, on the About page.
 - [ ] Warranty terms, typical delivery time and business hours, if they should be published.

@@ -3,64 +3,10 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import type { ImageAsset } from "@/data/images.generated";
+import { loadingPlan, type GalleryEntry } from "@/lib/gallery-plan";
 
 import { ExpandIcon } from "./icons";
 import { Lightbox } from "./lightbox";
-
-type Item = { image: ImageAsset; filter: string };
-
-/** Space under each photo (mb-3 / md:mb-4), as a share of the column width. */
-const GAP = 0.065;
-
-/**
- * The photos that open each column of the masonry when it has `columns`
- * columns. CSS columns fill top to bottom, so the photos at the top of the
- * second, third and fourth columns are far down the list, yet on screen as
- * soon as the page opens. Columns are balanced: the browser picks the lowest
- * column height that fits every photo without splitting one, and the photo
- * shapes are known, so the same search finds where each column starts.
- */
-function columnStarts(items: Item[], columns: number): number[] {
-  const heights = items.map((i) => i.image.height / i.image.width + GAP);
-  const pack = (limit: number) => {
-    const starts = [0];
-    let used = 0;
-    heights.forEach((h, i) => {
-      if (used > 0 && used + h > limit) {
-        starts.push(i);
-        used = 0;
-      }
-      used += h;
-    });
-    return starts;
-  };
-  let low = Math.max(0, ...heights);
-  let high = heights.reduce((a, b) => a + b, 0);
-  for (let step = 0; step < 30; step++) {
-    const mid = (low + high) / 2;
-    if (pack(mid).length <= columns) high = mid;
-    else low = mid;
-  }
-  return pack(high);
-}
-
-/**
- * How the photos load when the gallery opens the page. Eager: the first `lead`
- * photos and the photo at the top of every column at two, three and four
- * columns. High priority: the tops of the two phone columns, where a slow
- * connection matters most. Everything else loads lazily. (If the browser ever
- * splits the columns differently, a column top simply loads lazily, as before.)
- */
-function loadingPlan(items: Item[], lead: number) {
-  const eager = new Set<number>();
-  const urgent = new Set<number>();
-  if (lead <= 0) return { eager, urgent };
-  for (let i = 0; i < Math.min(lead, items.length); i++) eager.add(i);
-  for (const columns of [2, 3, 4]) for (const start of columnStarts(items, columns)) eager.add(start);
-  for (const start of columnStarts(items, 2)) urgent.add(start);
-  return { eager, urgent };
-}
 
 /**
  * Photo gallery as a masonry of columns: every photo keeps its own shape,
@@ -73,7 +19,8 @@ export function GalleryGrid({
   label = "Project photos",
   eager = 0,
 }: {
-  items: Item[];
+  /** From galleryProps, on the server. */
+  items: GalleryEntry[];
   /** When the gallery opens the page: how many leading photos load straight away (the tops of the other columns load with them). */
   eager?: number;
   /** Filter buttons; none are shown when empty. */
@@ -125,7 +72,7 @@ export function GalleryGrid({
                 loading={plan.eager.has(i) ? "eager" : "lazy"}
                 fetchPriority={plan.urgent.has(i) ? "high" : undefined}
                 className="block h-auto w-full"
-                placeholder="blur"
+                placeholder={item.image.blurDataURL ? "blur" : "empty"}
                 blurDataURL={item.image.blurDataURL}
               />
               {/* Caption and enlarge mark: shown on hover or keyboard focus, on a solid backing. */}

@@ -1,10 +1,10 @@
 # L. K. Equipment website
 
-The website of L. K. Equipment, Nagpur: water park equipment, playground equipment, outdoor gyms and park benches. It replaces the IndiaMART storefront at www.lkequipment.in. Visitors browse the range and send quotation requests and enquiries. There is no checkout and no prices.
+The website of L. K. Equipment, Nagpur: water park equipment, playground equipment, outdoor gyms, and park furniture and amenities. It replaces the IndiaMART storefront at www.lkequipment.in. Visitors browse the range and send quotation requests and enquiries. There is no checkout and no prices.
 
 Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4. Pages are generated at build time; the enquiry forms run as Server Actions on the server.
 
-Before launch, go through [docs/content-audit.md](docs/content-audit.md): it records what was taken from the old site, what was left out and why, and the details the owner still has to confirm.
+Before launch, go through [docs/content-audit.md](docs/content-audit.md): it records what was taken from the old site, what was left out and why, and the details the owner still has to confirm. [docs/catalogue-audit.md](docs/catalogue-audit.md) does the same for the printed product catalogue; its section D lists what the owner has to confirm from it.
 
 ## Quick start
 
@@ -23,12 +23,13 @@ Every variable is optional for local work. Without delivery settings the forms s
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Development server with hot reload |
-| `npm run build` | Production build (118 pages; every product page is static) |
+| `npm run build` | Production build (139 pages; every product page is static) |
 | `npm start` | Serves the production build on port 3000 (`PORT` changes it) |
 | `npm run lint` | ESLint |
 | `npm test` | Content, form validation and rate limit tests |
 | `npm run check:site -- <url>` | Crawls a running copy of the site and checks every page (see Testing) |
 | `npm run add-image -- ...` | Converts a photo for the site (see Photos) |
+| `npm run catalogue-images` | Rebuilds the catalogue model pictures from `assets/catalogue/enhanced/` (see Photos) |
 
 ## Where things are
 
@@ -36,14 +37,16 @@ Every variable is optional for local work. Without delivery settings the forms s
 src/app/               One folder per page, plus sitemap.ts, robots.ts and not-found.tsx
 src/app/actions/       enquiry.ts, the Server Action behind both enquiry forms
 src/components/        Header, footer, forms, gallery, lightbox, video player and page sections
-src/data/              Content: products, clients, videos, certificates, gallery and the image list
+src/data/              Content: products, catalogue models, clients, videos, certificates, gallery and the image lists
 src/lib/               Business details (site.ts), SEO helpers, form validation, delivery, rate limit
 src/proxy.ts           Returns a real 404 status for product addresses that do not exist
 next.config.ts         Security headers, image formats and redirects from the old .html pages
 public/images/         Every photo, as WebP, served by this site (nothing is hotlinked)
-scripts/               check-site.mjs (site crawler) and add-image.mjs (photo converter)
+scripts/               check-site.mjs (site crawler), add-image.mjs (photo converter) and catalogue-images.mjs (catalogue pictures)
+assets/catalogue/      Original and enhanced catalogue pictures, kept out of git (see its README.md)
 tests/                 Tests run by npm test
 docs/content-audit.md  Audit of the old site and the owner's confirmation list
+docs/catalogue-audit.md  Audit of the printed catalogue, the picture mapping and its confirmation list
 docs/seo/              SEO report, keyword map, content plan and the owner's SEO tasks
 ```
 
@@ -77,7 +80,13 @@ Add only specifications the company has confirmed, and never add prices: every p
 
 Use only the company's own photos. Describe what the photo shows in the alt text. Leave out photos in which children can be recognised. Name a client or site in a caption only with that client's agreement.
 
-The Projects page takes its photos from `src/data/gallery.ts`, which picks photos from the product sets and the two gallery sets.
+The Projects page takes its photos from `src/data/gallery.ts`, which picks photos from the product sets, the two gallery sets and the catalogue site photos.
+
+#### Catalogue models
+
+`src/data/catalogue-models.ts` lists every model in the printed catalogue: code, name, printed size, page, and the product and range it belongs to. Range pages show the models as a picture grid, and product pages as a table. Copy codes and sizes exactly as printed; leave out anything the catalogue does not print.
+
+The pictures are cut out of the catalogue page photos as described in [docs/catalogue-audit.md](docs/catalogue-audit.md), section C. To add or replace one, save a PNG in `assets/catalogue/enhanced/` under the model's file name (code and name, as in `sr-gb-143-frp-strip-ci-bench.png`), mark the model `picture: true`, and run `npm run catalogue-images`. It writes the WebP copies to `public/images/catalogue/` and updates `src/data/catalogue-images.generated.ts`. Then run `npm test`.
 
 ### Certificates
 

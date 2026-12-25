@@ -11,8 +11,11 @@ tablet, TV, other browser engine or screen reader was used. Section 9 lists what
 still needs a real device.
 
 Test date: 24 and 25 December 2026. The final run of every check in this report
-was on the code as of commit `358bbcd` (25 December), which includes the customer
-logo row added by the performance session.
+was on commit `6a76374` (25 December) plus two fixes from this audit (the hero
+width in `em` and wrapping phone numbers, see section 2). That code includes the
+customer logo row added by the performance session. The printed-catalogue pages
+being added at the same time (new models and `/products/park-furniture/*` pages)
+were not part of this run; see section 9.
 
 ## 1. Pages audited
 
@@ -43,6 +46,18 @@ Layout and responsiveness
   column, so large text wraps inside the screen. Any `grid-cols-*` class still
   takes precedence, so normal layouts do not change.
 - The logo wordmark can wrap instead of pushing the menu button off screen.
+- The large phone numbers (home, contact, request a quote) may wrap again. At
+  normal text size they still fit on one line from 320 px up, at the smaller
+  phone sizes set on 25 December. With `nowrap`, at 200% text they ran off the
+  screen.
+- Headings no longer jump when the web font arrives. The wide display face is
+  about a quarter wider than Arial, so with the old fallback a heading took one
+  line fewer until Archivo loaded, then grew and pushed the page down (layout
+  shift 0.109 on `/projects` on slow 3G). New fallbacks scale Arial to the
+  measured width of each weight. The hero box is now in `em` instead of `ch`,
+  because `ch` changes with the font. Now 279 of 280 wide headings keep their
+  height when the font loads (the one exception is a card that stretches to the
+  height of its neighbours in the home product rail).
 - All three data tables (specifications, variants, materials) sit in one shared
   scroll box (`TableScroll`). It is a named region, can take keyboard focus, and
   scrolls sideways inside itself when the table is wider than the screen.
@@ -174,6 +189,8 @@ WebKit through Playwright. Those runs are not repeated or confirmed here.
 | Text faded at rest after scroll reveals (down to opacity 0) | 1.4.3 | Reveal replaced with a time-based fade started on entry |
 | Old-browser fallback showed large menu photos above every page | Usability | Hidden in `legacy.css`, motion off |
 | Gallery filter changes not announced | 4.1.3 | Polite live status with the photo count |
+| Large phone numbers could not wrap, so at 200% text they ran off phone screens | 1.4.4 | `nowrap` removed; still one line at normal size from 320 px |
+| Headings grew when the web font arrived, moving the page (0.109 layout shift on `/projects`) | Not WCAG (Core Web Vitals) | Width-matched fallback fonts for the wide face; hero box in `em` |
 
 ## 6. WCAG 2.2 AA checks
 
@@ -186,21 +203,22 @@ Automated checks written for this audit:
 | --- | --- | --- |
 | 1.4.3 Contrast (minimum) | Every text and background pair on key pages, computed from rendered colours | All pass: 28 distinct pairs, lowest 5.48:1 |
 | 1.4.3, text over photos and gradients | Every element axe could not decide: the text and its underline are hidden, the area behind each line of text is captured, and the text colour is compared with every pixel. The result is the 2nd-worst percentile, so a few stray pixels do not decide it | Pass: 978 elements on 84 paths at 390 and 1440 px, 0 below the required ratio; lowest 5.26:1 |
-| 1.4.3, at rest after scrolling | Opacity of every text element fully on screen, at each scroll position after scrolling stops | Pass: 0 faded items at 492 resting positions on 10 templates at 390 and 1440 px (measured 1.1 s after each scroll stops, opacity counted through all parents) |
+| 1.4.3, at rest after scrolling | Opacity of every text element fully on screen, at each scroll position after scrolling stops | Pass: 0 faded items at 545 resting positions on 10 templates at 390 and 1440 px (measured 1.1 s after each scroll stops, opacity counted through all parents) |
 | 1.4.4 Resize text | Browser font size at 200% | Pass at 768 and 1280 px (0 failures on 16 templates). Also tried on phones, beyond the AA requirement: every template fits a 390 px phone at 200% text; at 320 px see section 9 |
-| 1.4.10 Reflow | No sideways scroll at 320 px and up; at 280 px too | Pass: 0 failures at all 17 sizes from 280 px to 3840 px on 16 templates |
+| 1.4.10 Reflow | No sideways scroll at 320 px and up; at 280 px too | Pass: 0 failures at all 17 sizes from 280 px to 3840 px on 16 templates (customer-row captions excluded, see section 3) |
 | 1.4.11 Non-text contrast | Focus ring, field borders, selected states | Pass |
 | 1.4.12 Text spacing | WCAG spacing overrides at 320 to 1280 px | Pass: 0 failures at 320, 390, 768 and 1280 px on 16 templates |
 | 1.4.13 Content on hover or focus | Dropdowns open on click or Enter (not on hover), close with Escape or when focus leaves | Pass. One open point: see section 9 (gallery hover captions) |
-| 2.1.1 Keyboard, 2.1.2 No keyboard trap | Tab through every stop on 16 templates, in 3 profiles | Pass: 4,194 focus stops on 16 templates in 3 profiles (390 phone, 1440 desktop, 1920 TV-size), 0 failures |
-| 2.4.7 Focus visible, 2.4.11 Focus not obscured | Every stop shows the ring, and none is under the sticky header or bottom bar | Pass: 4,194 focus stops on 16 templates in 3 profiles (390 phone, 1440 desktop, 1920 TV-size), 0 failures |
+| 2.1.1 Keyboard, 2.1.2 No keyboard trap | Tab through every stop on 16 templates, in 3 profiles | Pass: 4,263 focus stops on 16 templates in 3 profiles (390 phone, 1440 desktop, 1920 TV-size), 0 failures |
+| 2.4.7 Focus visible, 2.4.11 Focus not obscured | Every stop shows the ring, and none is under the sticky header or bottom bar | Pass: 4,263 focus stops on 16 templates in 3 profiles (390 phone, 1440 desktop, 1920 TV-size), 0 failures |
 | 2.5.8 Target size (minimum) | Every link, button and field on 14 templates at 390 and 1440 px: at least 24 x 24 px, or spaced so a 24 px circle touches no other target (links in sentences exempt). The check was confirmed to catch planted 10 px buttons | Pass (28 of 28) |
+| 2.2.2 Pause, stop, hide | The moving customer row: the pause button is visible, named and 44 px tall; Enter pauses and Space resumes; the duplicate copy is hidden and has no focus stops; reduced motion shows a still row | Pass (13 of 13, at 390 and 1440 px) |
 | 2.3.3 Animation from interactions | Reduced motion: no running animations or transitions | Pass: no animations or transitions run, smooth scrolling off |
 | 3.3.1, 3.3.3 Error identification and suggestion | Forms: a summary appears, required fields are flagged, errors are linked to their fields, focus moves to the first invalid field, a wrong mobile number is explained, typed values are kept | Pass (24 of 24 form checks) |
 | 4.1.3 Status messages | Form result and gallery count announced through live regions | Pass |
 | Forced colours | Buttons, focus, selection and fields remain visible | Pass (6 of 6) |
 
-Interaction checks: 39 of 39 pass:
+Interaction checks: 40 of 40 pass:
 - mobile menu;
 - dropdowns by mouse and keyboard;
 - skip link;
@@ -208,6 +226,7 @@ Interaction checks: 39 of 39 pass:
 - projects filter;
 - video player loading;
 - product search;
+- the contact map frame loads as it nears the screen, stays out of the Tab order and is not blocked by the content security policy;
 - no console errors.
 
 Not automatable, and not covered by the above:
@@ -241,17 +260,21 @@ Measured as a mid-range phone (390 x 844 at 2x, 4x CPU slowdown) on Chrome's "Fa
 
 | Page | Largest paint | Layout shift | HTML | JS | CSS | Images | Font | Requests |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Home | 1.91 s | 0 | 38 KB | 163 KB | 14 KB | 214 KB | 58 KB | 23 |
-| Products | 2.66 s | 0 | 46 KB | 163 KB | 14 KB | 272 KB | 58 KB | 25 |
-| Product page (multilane racer slide) | 1.73 s | 0 | 22 KB | 169 KB | 14 KB | 80 KB | 58 KB | 29 |
-| Projects | 2.29 s | 0 | 38 KB | 154 KB | 14 KB | 1,085 KB | 58 KB | 45 |
-| Contact | 1.56 s | 0 | 17 KB | 165 KB | 14 KB | 0 KB | 58 KB | 17 |
+| Home | 1.76 s | 0 | 41 KB | 165 KB | 15 KB | 214 KB | 58 KB | 23 |
+| Products | 1.65 s | 0 | 49 KB | 166 KB | 15 KB | 272 KB | 58 KB | 26 |
+| Product page (multilane racer slide) | 1.72 s | 0 | 25 KB | 172 KB | 15 KB | 80 KB | 58 KB | 30 |
+| Projects | 2.28 s | 0.058 | 41 KB | 154 KB | 15 KB | 1,151 KB | 58 KB | 46 |
+| Contact | 1.56 s | 0 | 21 KB | 166 KB | 15 KB | 0 KB | 58 KB | 17 |
 
 Sizes are bytes transferred (compressed), measured on a local `next start` server,
 so there is no real network distance on top of the emulated latency. Every page is
-under the 2.5 s "good" largest-paint mark except `/products` (2.66 s), and no page
-shifts its layout while loading. Photos below the first screen load lazily (for
-example 66 of 75 on `/projects`). The site also has a Lighthouse study with
+under the 2.5 s "good" largest-paint mark. Four pages do not shift at all. On
+`/projects` the filter buttons move down one row when the web font arrives
+(0.058, inside the 0.1 "good" mark; it was 0.109 before the font fix in section 2).
+The cause: the body-text fallback has no bold face, so bold labels are wider in
+the fallback and wrap differently. A bold fallback face sized to Archivo's bold
+widths would remove it; that is left to the owner of the font setup. Photos below
+the first screen load lazily (for example 96 of 105 on `/projects`). The site also has a Lighthouse study with
 before-and-after figures in `docs/performance-report.md`.
 
 ## 9. Remaining limitations
@@ -275,11 +298,12 @@ before-and-after figures in `docs/performance-report.md`.
 - **Phones at 320 px with 200% text.** With the browser text size at 200% on a 320 px
   screen (the same space as a 160 px screen at normal size), 6 of 16 templates
   scroll sideways by 5 to 70 px: home, about, manufacturing, quality, projects and
-  clients. On products and contact, nothing scrolls, but one button or phone link
-  runs past the screen edge. This is stricter than WCAG AA asks (reflow is required
+  clients. On products, nothing scrolls, but one button runs past the screen
+  edge. The contact page's phone number now wraps; at 280 px with 200% text it is
+  still 10 px too wide. This is stricter than WCAG AA asks (reflow is required
   at 320 px with normal text, which passes). Before the grid fix above, 11
   templates scrolled. The rest come from a single long word, such as
-  "manufacturing" or a phone number kept on one line, inside a button with padding:
+  "manufacturing", inside a button with padding:
   at 32 px bold it is wider than the 256 px of usable width. The only remaining
   fix would be to break words in the middle inside buttons, which reads worse than
   the overflow, so it was left. At 390 px every template fits at 200% text.
@@ -300,6 +324,14 @@ before-and-after figures in `docs/performance-report.md`.
   normal build.
 - **Third-party content.** The YouTube player and the Google map are outside this
   site's control. Their own accessibility was not audited.
+- **Printed-catalogue pages, added after this run.** The printed catalogue was
+  being added while the final run went on: new models and grids on sub-range and
+  product pages, and new `/products/park-furniture/*` pages. Those changes were not
+  in the tested code, so they need the same checks once they are finished.
+- **Customer logos.** The logo row shows third-party trade marks taken from public
+  sources (see `docs/client-logos.md`). The business owner must confirm each
+  customer and, where required, get permission to show the logo before launch.
+  That includes written permission for the Brigade of the Guards badge.
 
 ## 10. What needs real devices
 
