@@ -87,7 +87,7 @@ The Quality page shows a Certificates section only while at least one entry is w
 
 ### Clients, industries and videos
 
-- `src/data/clients.ts`: organisations named as customers, the industries served, and `showcaseClients`, the customers shown as logo cards in the "Trusted by leading organisations" section (`src/components/client-section.tsx`). Logo files, their sources and the approvals still needed are listed in [docs/client-logos.md](docs/client-logos.md). Add a logo or a testimonial only with the business owner's approval and, where required, the organisation's permission. Never use emblems that carry the State Emblem of India or military insignia.
+- `src/data/clients.ts`: organisations named as customers, the industries served, and `showcaseClients`, the customers shown as logo cards in the "Trusted by leading organisations" section (`src/components/client-section.tsx`). Logo files, their sources and the approvals still needed are listed in [docs/client-logos.md](docs/client-logos.md). Add a logo or a testimonial only with the business owner's approval and, where required, the organisation's permission. Never use emblems that carry the State Emblem of India. Military and school crests (Brigade of the Guards, Army Public School) need written permission from the unit or school before launch.
 - `src/data/videos.ts`: YouTube id, title, description, upload date and section (company, product or design). Save the thumbnail from `https://i.ytimg.com/vi/<id>/hqdefault.jpg`, convert it with `npm run add-image -- --folder videos --name <id> <file>`, and add it to `videoThumbnails`.
 
 ## Enquiry forms

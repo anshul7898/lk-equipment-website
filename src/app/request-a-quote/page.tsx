@@ -65,7 +65,7 @@ export default function RequestAQuotePage() {
             <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_100%_0%,rgb(11_90_143/0.7),transparent_70%)]" />
             <LaneStripe className="mb-5 h-1.5 w-14 overflow-hidden rounded-full" />
             <h2 className="text-xl font-extrabold text-white">Prefer to talk?</h2>
-            <a href={telHref()} className="mt-2 block text-[1.6rem] font-extrabold leading-tight text-white tabular hover:underline">
+            <a href={telHref()} className="mt-2 block whitespace-nowrap text-[1.3rem] font-extrabold min-[400px]:text-[1.5rem] sm:text-[1.6rem] leading-tight text-white tabular hover:underline">
               {site.phone.display}
             </a>
             <p className="mt-5 border-t border-[#ffffff26] pt-5">

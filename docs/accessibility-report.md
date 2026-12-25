@@ -10,8 +10,9 @@ browsers and user settings were **emulated** in that browser. No physical phone,
 tablet, TV, other browser engine or screen reader was used. Section 9 lists what
 still needs a real device.
 
-Test date: 24 and 25 December 2026, on the code as of commit `e730a5e` plus the
-reveal changes in `src/components/scroll-reveal.tsx`.
+Test date: 24 and 25 December 2026. The final run of every check in this report
+was on the code as of commit `358bbcd` (25 December), which includes the customer
+logo row added by the performance session.
 
 ## 1. Pages audited
 
@@ -36,6 +37,11 @@ Layout and responsiveness
 - Long words can break when there is no room: `overflow-wrap: break-word` on the
   page, and `anywhere` on headings and the wide display face, so a single word
   such as a phone-number group cannot push the page sideways.
+- Grids with no column template below their first breakpoint (for example
+  `grid sm:grid-cols-2`) used to get one implicit column, and that column grows to
+  fit its longest word. A base rule now gives every such grid one `minmax(0, 1fr)`
+  column, so large text wraps inside the screen. Any `grid-cols-*` class still
+  takes precedence, so normal layouts do not change.
 - The logo wordmark can wrap instead of pushing the menu button off screen.
 - All three data tables (specifications, variants, materials) sit in one shared
   scroll box (`TableScroll`). It is a named region, can take keyboard focus, and
@@ -82,6 +88,10 @@ Touch
 Motion
 - Under `prefers-reduced-motion` every animation and transition is reduced to an
   instant change, and smooth scrolling is off.
+- The moving row of customer logos (built by the performance session, checked
+  here) has a visible "Pause moving logos" button (WCAG 2.2.2), works by keyboard,
+  and becomes a still row with no button under reduced motion. The duplicate copy
+  needed for the loop is hidden from screen readers and cannot take focus.
 
 Older browsers and smart TVs
 - Browsers without CSS cascade layers cannot read the main stylesheet. A small
@@ -107,6 +117,12 @@ every template was checked for:
 - how much of a short screen the fixed header and bar cover.
 
 Screenshots were reviewed at 280, 667 landscape, 820, 1920, 3440 and 3840.
+
+The customer logo row scrolls sideways inside its own clipped box, so the names
+of cards that have not yet scrolled into view sit past the screen edge. The
+checks flag these as "text off screen". They were reviewed one by one and
+excluded: the page itself never scrolls sideways, the row can be paused, and the
+full list is on `/clients`. Every other result below is counted as measured.
 
 Also tested:
 - **Browser zoom:** zooming to 200% halves the CSS viewport, so 1280 px at 200%
@@ -151,6 +167,7 @@ WebKit through Playwright. Those runs are not repeated or confirmed here.
 | Page scrolled sideways at 280 px (header, materials table, "Manufacturing" heading) | 1.4.10 | Narrow padding, no table minimum width, words may break |
 | Menu button pushed off screen under text spacing | 1.4.12 | Logo wordmark may wrap |
 | Page scrolled sideways at 200% text on phones (display-face words, phone numbers, GSTIN, tables) | 1.4.4, 1.4.10 | `overflow-wrap: anywhere` where needed; tables scroll in their own box |
+| Phone layout grids grew to their longest word, so large text pushed pages sideways | 1.4.4, 1.4.10 | One `minmax(0, 1fr)` default column for every grid without a template |
 | Focus entered the Google map with no visible indicator | 2.4.7 | Map out of Tab order; same map through the link before it |
 | Dropdown stayed open after tabbing away; Escape did not return focus | 2.4.3, 2.1.2 | Close on focus leaving; Escape refocuses the button |
 | Sticky header and bar covered a third of landscape phone screens | 2.4.11 | Both turn static on short screens; `scroll-padding` added |
@@ -256,14 +273,16 @@ before-and-after figures in `docs/performance-report.md`.
   On TVs that do not map arrow keys to focus movement, some controls may be hard
   to reach.
 - **Phones at 320 px with 200% text.** With the browser text size at 200% on a 320 px
-  screen (the same space as a 160 px screen at normal size), 11 of 16 templates
-  scroll sideways by 5 to 70 px: home, products, a range page, two product pages,
-  about, manufacturing, quality, projects, clients and request a quote. This is
-  stricter than WCAG AA asks (reflow is required at 320 px with normal text, which
-  passes). The usual cause is a phone layout grid without a base column template,
-  so its single column grows to fit the longest word. Adding `grid-cols-1` to
-  those grids is the fix; it was applied on the contact and 404 pages, which now
-  fit. At 390 px every template fits at 200% text.
+  screen (the same space as a 160 px screen at normal size), 6 of 16 templates
+  scroll sideways by 5 to 70 px: home, about, manufacturing, quality, projects and
+  clients. On products and contact, nothing scrolls, but one button or phone link
+  runs past the screen edge. This is stricter than WCAG AA asks (reflow is required
+  at 320 px with normal text, which passes). Before the grid fix above, 11
+  templates scrolled. The rest come from a single long word, such as
+  "manufacturing" or a phone number kept on one line, inside a button with padding:
+  at 32 px bold it is wider than the 256 px of usable width. The only remaining
+  fix would be to break words in the middle inside buttons, which reads worse than
+  the overflow, so it was left. At 390 px every template fits at 200% text.
 - **Tables on narrow screens** scroll sideways inside their own box rather than
   reflowing. WCAG 1.4.10 allows this for data tables.
 - **Gallery hover captions** (projects page). Captions slide over the bottom of a

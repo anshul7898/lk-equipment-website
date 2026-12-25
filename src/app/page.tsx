@@ -457,7 +457,7 @@ export default function HomePage() {
             <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_100%_0%,rgb(11_90_143/0.7),transparent_70%)]" />
             <LaneStripe className="mb-7 h-1.5 w-16 overflow-hidden rounded-full" />
             <h3 className="text-xl font-extrabold text-white">Prefer to talk?</h3>
-            <a href={telHref()} className="mt-3 block text-[1.7rem] font-extrabold leading-tight text-white tabular hover:underline">
+            <a href={telHref()} className="mt-3 block whitespace-nowrap text-[1.3rem] font-extrabold min-[400px]:text-[1.5rem] sm:text-[1.7rem] leading-tight text-white tabular hover:underline">
               {site.phone.display}
             </a>
             <h3 className="mt-7 font-bold text-white">{site.office.label}</h3>
