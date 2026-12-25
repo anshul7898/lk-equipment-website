@@ -3,20 +3,24 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { FaqSection } from "@/components/buyer-guide";
+import { CatalogueModelGrid, type ModelTile } from "@/components/catalogue-model-grid";
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
-import { CtaBand, PageIntro } from "@/components/sections";
+import { CtaBand, PageIntro, VariantsTable } from "@/components/sections";
 import {
   categories,
   categoryHref,
   getCategory,
+  getProduct,
   getSubcategory,
   productCard,
+  productHref,
   productImages,
   productsIn,
   subcategoryCanonical,
   subcategoryHref,
 } from "@/data/catalogue";
+import { catalogueSizeNote, modelImage, modelKey, modelRows, modelsIn } from "@/data/catalogue-models";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 /**
@@ -58,6 +62,15 @@ export default async function SubcategoryPage({ params }: PageProps<"/products/[
   const { category, sub } = found;
   const list = productsIn(category.slug, sub.slug);
   const siblings = category.subcategories.filter((x) => x.slug !== sub.slug);
+  // Models from the printed catalogue: pictured ones as a grid, the rest in a table.
+  const models = modelsIn(category.slug, sub.slug);
+  const tiles: ModelTile[] = models.flatMap((m) => {
+    const image = modelImage(m);
+    if (!image) return [];
+    const product = m.product ? getProduct(m.product) : undefined;
+    return [{ key: modelKey(m), code: m.code, name: m.name, size: m.size, image, href: product ? productHref(product) : undefined, productName: product?.name }];
+  });
+  const unpictured = models.filter((m) => !modelImage(m));
 
   return (
     <>
@@ -88,6 +101,32 @@ export default async function SubcategoryPage({ params }: PageProps<"/products/[
           ))}
         </ul>
       </section>
+      {models.length ? (
+        <section className="border-t border-mist bg-spray" aria-labelledby="catalogue-heading">
+          <div className="container-page py-14 md:py-20">
+            <h2 id="catalogue-heading" className="font-wide text-[1.75rem] leading-tight md:text-[2.1rem]">
+              {sub.name}: models in our printed catalogue
+            </h2>
+            <p className="mt-3 max-w-[64ch] text-lg text-slate">
+              Each model with its code and size as printed. Quote the model code in your enquiry. Select a picture to enlarge it.
+            </p>
+            {tiles.length ? (
+              <div className="mt-8">
+                <CatalogueModelGrid models={tiles} label={`${sub.name}: catalogue pictures`} />
+              </div>
+            ) : null}
+            {unpictured.length ? (
+              <>
+                <h3 className="mb-3 mt-10 text-lg font-extrabold">Also in the catalogue, without a published picture</h3>
+                <VariantsTable
+                  table={{ caption: `${sub.name}: catalogue models without a published picture`, columns: ["Model code", "Model", "Size as printed"], rows: modelRows(unpictured) }}
+                />
+              </>
+            ) : null}
+            <p className="mt-6 max-w-[80ch] text-sm text-slate">{catalogueSizeNote}</p>
+          </div>
+        </section>
+      ) : null}
       {sub.faqs?.length ? (
         <>
           <FaqSection id="faq" title={`${sub.name}: questions buyers ask`} faqs={sub.faqs} />

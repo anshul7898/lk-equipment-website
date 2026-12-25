@@ -8,6 +8,8 @@ import { join } from "node:path";
 import { describe, it } from "node:test";
 
 import { categories, productHref, productImages, productOptions, products, relatedProducts } from "../src/data/catalogue.ts";
+import { catalogueImages } from "../src/data/catalogue-images.generated.ts";
+import { catalogueModels, modelImage, modelKey } from "../src/data/catalogue-models.ts";
 import { clientGroups, sectors, showcaseClients } from "../src/data/clients.ts";
 import { designRenders, galleryFilters, galleryItems } from "../src/data/gallery.ts";
 import { imageSets, siteImages, videoThumbnails } from "../src/data/images.generated.ts";
@@ -86,7 +88,7 @@ describe("catalogue", () => {
 
 describe("images", () => {
   it("stores every image locally, with alt text", () => {
-    const all = [...Object.values(imageSets).flat(), ...Object.values(siteImages)];
+    const all = [...Object.values(imageSets).flat(), ...Object.values(siteImages), ...Object.values(catalogueImages)];
     assert.ok(all.length > 100);
     for (const img of all) {
       assert.ok(img.src.startsWith("/images/"), img.src);
@@ -112,6 +114,50 @@ describe("images", () => {
     }
     for (const r of designRenders) assert.ok(fileExists(r.src), r.src);
     for (const f of galleryFilters) assert.ok(galleryItems.some((i) => i.filter === f.value), `no photos for ${f.value}`);
+  });
+});
+
+describe("printed catalogue models", () => {
+  it("lists each model once", () => {
+    const keys = catalogueModels.map(modelKey);
+    assert.equal(new Set(keys).size, keys.length);
+  });
+
+  it("places every model in an existing subcategory, and on a product of that subcategory", () => {
+    for (const m of catalogueModels) {
+      const c = categories.find((x) => x.slug === m.category);
+      assert.ok(c?.subcategories.some((s) => s.slug === m.sub), `${modelKey(m)}: unknown subcategory ${m.category}/${m.sub}`);
+      if (!m.product) continue;
+      const p = products.find((x) => x.slug === m.product);
+      assert.ok(p, `${modelKey(m)}: unknown product ${m.product}`);
+      assert.equal(`${p.category}/${p.sub}`, `${m.category}/${m.sub}`, modelKey(m));
+    }
+  });
+
+  it("has a picture file with alt text for every pictured model, and none for the others", () => {
+    for (const m of catalogueModels) {
+      const img = modelImage(m);
+      if (!m.picture) {
+        assert.equal(img, undefined, `${modelKey(m)} has no published picture`);
+        assert.equal(catalogueImages[modelKey(m)], undefined, `${modelKey(m)} picture is generated but withheld`);
+        continue;
+      }
+      assert.ok(img, `no picture for ${modelKey(m)}: run npm run catalogue-images`);
+      assert.ok(fileExists(img.src), `missing file ${img.src}`);
+      assert.ok(img.alt.includes(m.name), `alt text for ${modelKey(m)}`);
+    }
+  });
+
+  it("gives every catalogue-only product its models as specifications", () => {
+    for (const p of products.filter((x) => x.origin === "catalogue")) {
+      assert.ok(catalogueModels.some((m) => m.product === p.slug), `${p.slug} has no catalogue models`);
+      assert.ok(p.specs.length > 0, p.slug);
+    }
+  });
+
+  it("does not print prices in model names or sizes", () => {
+    const price = /(₹|\bRs\.?\s?\d|\bINR\b|\/\s?piece|per piece)/i;
+    for (const m of catalogueModels) assert.doesNotMatch(`${m.name} ${m.size ?? ""}`, price, modelKey(m));
   });
 });
 

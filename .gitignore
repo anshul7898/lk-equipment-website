@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# catalogue photos: the untouched page photos (they show handwritten prices and
+# children) and the full-size cleaned-up masters (about 160 MB) stay on this
+# computer; the web copies in public/images/catalogue are committed.
+/assets/catalogue/original/
+/assets/catalogue/enhanced/

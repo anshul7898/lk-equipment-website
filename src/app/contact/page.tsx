@@ -39,7 +39,7 @@ export default function ContactPage() {
             <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_100%_0%,rgb(11_90_143/0.7),transparent_70%)]" />
             <LaneStripe className="mb-6 h-1.5 w-16 overflow-hidden rounded-full" />
             <h2 className="text-xl font-extrabold text-white">Call us</h2>
-            <a href={telHref()} className="mt-2 inline-flex items-center gap-3 whitespace-nowrap text-[1.3rem] font-extrabold min-[400px]:text-[1.5rem] sm:text-[1.7rem] leading-tight text-white tabular hover:underline">
+            <a href={telHref()} className="mt-2 inline-flex items-center gap-3 text-[1.3rem] font-extrabold min-[400px]:text-[1.5rem] sm:text-[1.7rem] leading-tight text-white tabular hover:underline">
               <PhoneIcon className="h-6 w-6 shrink-0 text-cyan" />
               {site.phone.display}
             </a>

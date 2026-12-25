@@ -91,8 +91,11 @@ describe("range and subcategory content", () => {
 
 describe("canonical addresses", () => {
   it("points a range's only subcategory to the range", () => {
+    // No range has a single subcategory at the moment, so the rule is checked on a one-subcategory copy of one.
     const furniture = categories.find((c) => c.slug === "park-furniture")!;
-    assert.equal(subcategoryCanonical(furniture, furniture.subcategories[0]), categoryHref("park-furniture"));
+    const single = { ...furniture, subcategories: [furniture.subcategories[0]] };
+    assert.equal(subcategoryCanonical(single, single.subcategories[0]), categoryHref("park-furniture"));
+    for (const c of categories) if (c.subcategories.length === 1) assert.equal(subcategoryCanonical(c, c.subcategories[0]), categoryHref(c.slug));
   });
 
   it("points a one-product subcategory to that product", () => {

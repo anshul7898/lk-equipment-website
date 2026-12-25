@@ -6,7 +6,12 @@
  * quantities, brand fields, certification claims and values that contradict
  * each other have been left out. See docs/content-audit.md for the source of
  * each product and the details that still need the owner's confirmation.
+ *
+ * Products marked `origin: "catalogue"` group models from the printed product
+ * catalogue (see catalogue-models.ts and docs/catalogue-audit.md); their
+ * specifications are the model codes and sizes as printed.
  */
+import { modelImagesFor, modelSpecs } from "./catalogue-models.ts";
 import { imageSets, type ImageAsset } from "./images.generated.ts";
 
 export type Lane = "cyan" | "yellow" | "red" | "green";
@@ -30,6 +35,8 @@ export type Product = {
   seoDescription?: string;
   /** Old listing pages this product was built from. */
   sources: string[];
+  /** Built from the printed catalogue alone: its specifications are the catalogue models. */
+  origin?: "catalogue";
 };
 
 /** A question buyers ask, answered only with facts from the listings and the company profile. */
@@ -289,7 +296,7 @@ export const categories: Category[] = [
       {
         slug: "slides",
         name: "Slides",
-        summary: "Straight, spiral, wave, canopy and nursery slides.",
+        summary: "Straight, spiral, wave, canopy, nursery, multi-lane and tube slides.",
         heading: "Playground slides",
         seoTitle: "FRP playground slides: straight, spiral and wave",
         seoDescription:
@@ -302,7 +309,7 @@ export const categories: Category[] = [
       {
         slug: "swings",
         name: "Swings",
-        summary: "Two-seater, arch, circular, party and canopy bench swings.",
+        summary: "Two-seater, arch, circular, party, canopy bench and multi-seat swings.",
         heading: "Playground swings",
         seoTitle: "Playground swing manufacturer: 2 to 6 seater swings",
         seoDescription:
@@ -315,7 +322,7 @@ export const categories: Category[] = [
       {
         slug: "see-saws-and-rockers",
         name: "See-saws and rockers",
-        summary: "Two-seater, multi-seater and double see-saws and rocking boats.",
+        summary: "Two-seater, multi-seater and double see-saws, rocking boats and spring riders.",
         heading: "See-saws and rocking boats",
         seoTitle: "Playground see-saws and rocking boats",
         seoDescription:
@@ -328,7 +335,7 @@ export const categories: Category[] = [
       {
         slug: "merry-go-rounds",
         name: "Merry-go-rounds",
-        summary: "Rotary chair, star, duck, horse, standing and seating models.",
+        summary: "Rotary chair, star, duck, horse, standing, seating and platform models.",
         heading: "Merry-go-rounds",
         seoTitle: "Playground merry-go-rounds: 4 and 6 seater",
         seoDescription:
@@ -341,7 +348,7 @@ export const categories: Category[] = [
       {
         slug: "climbers",
         name: "Climbers",
-        summary: "Rainbow, ring, letter, globe, spider, dome and net climbers.",
+        summary: "Rainbow, ring, letter, globe, spider, dome and net climbers, and activity climbing frames.",
         heading: "Playground climbers",
         seoTitle: "Playground climbers: rainbow, dome, net and ring",
         seoDescription:
@@ -418,7 +425,7 @@ export const categories: Category[] = [
       {
         slug: "walkers-and-trainers",
         name: "Walkers and cross trainers",
-        summary: "Single and double air walkers and cross trainers.",
+        summary: "Air walkers, cross trainers, a sky walker, a roller treadmill and an exo cycle.",
         heading: "Air walkers and cross trainers",
         seoTitle: "Outdoor air walkers and cross trainers",
         seoDescription:
@@ -431,7 +438,7 @@ export const categories: Category[] = [
       {
         slug: "strength-and-mobility",
         name: "Strength and mobility stations",
-        summary: "Twisters, surf boards, rowers, riders and multi-station units.",
+        summary: "Twisters, surf boards, rowers, riders, press stations, wheels, bars and multi-station units.",
         heading: "Strength and mobility stations",
         seoTitle: "Outdoor gym strength and mobility stations",
         seoDescription:
@@ -456,17 +463,18 @@ export const categories: Category[] = [
   },
   {
     slug: "park-furniture",
-    name: "Park furniture",
+    name: "Park furniture and amenities",
     shortName: "Park furniture",
     lane: "green",
-    summary: "Cast iron, FRP strip and FRP garden benches for parks and campuses.",
-    heading: "Park and garden bench manufacturer",
+    summary: "Park benches, dustbins, gazebos, FRP cabins and urinals, and mobile toilet vans.",
+    heading: "Park benches, dustbins, gazebos and FRP toilets",
     intro: [
       "Three-seater benches for parks, gardens, campuses, railway stations, hospitals and bus stands, in cast iron with slatted seats or in moulded FRP, supplied from Nagpur to sites across India.",
+      "Our printed catalogue adds more bench models, picnic and desk benches, dustbins in animal and novelty shapes, gazebos, FRP cabins and urinals, and mobile toilet vans. Each is listed below with its model code and size as printed.",
     ],
-    seoTitle: "Park bench manufacturer: cast iron and FRP benches",
+    seoTitle: "Park benches, dustbins, gazebos and FRP toilets",
     seoDescription:
-      "Cast iron park benches, FRP strip benches on cast iron frames and FRP garden benches for parks, campuses and public places. L. K. Equipment, Nagpur.",
+      "Cast iron, FRP and MS park benches, novelty dustbins, gazebos, FRP cabins and urinals, and mobile toilet vans for parks and public places. L. K. Equipment.",
     guide: {
       title: "Which bench to choose",
       points: [
@@ -500,17 +508,53 @@ export const categories: Category[] = [
       {
         slug: "benches",
         name: "Benches",
-        summary: "Cast iron, FRP strip and FRP garden benches.",
+        summary: "Cast iron, FRP strip, FRP, MS, picnic and desk benches.",
         heading: "Park benches",
-        seoTitle: "Park benches: cast iron and FRP benches",
-        seoDescription: "Three-seater cast iron, FRP strip and FRP garden benches for parks, gardens, campuses and public places, from L. K. Equipment, Nagpur.",
-        intro: ["Our three-seater benches come in cast iron with slatted seats, FRP strips on a cast iron frame, or moulded FRP."],
+        seoTitle: "Park benches: cast iron, FRP and MS benches",
+        seoDescription: "Cast iron, FRP strip, FRP and MS park benches, picnic benches and desk benches for parks, gardens, campuses and public places, from L. K. Equipment.",
+        intro: [
+          "Our three-seater benches come in cast iron with slatted seats, FRP strips on a cast iron frame, or moulded FRP.",
+          "Our printed catalogue lists fifteen bench models from 3 ft to 7 ft long, including MS benches, a perforated bench, a backless sleek bench, a picnic bench with its table and a desk bench.",
+        ],
+      },
+      {
+        slug: "dustbins",
+        name: "Dustbins",
+        summary: "Dustbins shaped as animals, an ice cream cone and a pencil, and a hanging bin.",
+        heading: "Animal and novelty dustbins",
+        seoTitle: "Park dustbins in animal and novelty shapes",
+        seoDescription: "Dustbins for parks and schools shaped as an ice cream cone, a monkey, rabbits, an elephant, a penguin and a pencil, from the L. K. Equipment catalogue.",
+        intro: ["Dustbins from our printed catalogue, most of them moulded figures. Heights are printed for each model."],
+      },
+      {
+        slug: "gazebos",
+        name: "Gazebos",
+        summary: "A gazebo, a square gazebo and a hexagonal gazebo.",
+        seoTitle: "Gazebos for parks, resorts and townships",
+        seoDescription: "Gazebos for parks, resorts and townships: two 10 x 10 models, one of them square, and a hexagonal gazebo, from the L. K. Equipment catalogue.",
+        intro: ["Three gazebo models from our printed catalogue, with the sizes as printed."],
+      },
+      {
+        slug: "toilets-and-cabins",
+        name: "FRP toilets and cabins",
+        summary: "FRP cabins and urinals, and mobile toilet vans with 4 to 10 seats.",
+        heading: "FRP cabins, urinals and mobile toilet vans",
+        seoTitle: "FRP cabins, urinals and mobile toilet vans",
+        seoDescription: "FRP cabins, multi-urinals, single and double FRP urinals, and mobile toilet vans with 4, 6, 8 and 10 seats, from the L. K. Equipment catalogue.",
+        intro: [
+          "FRP cabins and urinals, and mobile toilet vans built on wheeled trailers, from our printed catalogue. Model codes and sizes are as printed; the catalogue prints no sizes for the vans.",
+        ],
       },
     ],
   },
 ];
 
 const AGE = "Age group (listed)";
+
+/** Who the printed catalogue says the company supplies (About us page). */
+const CATALOGUE_CUSTOMERS = ["Public and international schools", "Builders' townships", "Hotels and resorts", "Government and public sector", "Private and corporate sector", "NGOs"];
+const CATALOGUE_QUOTE = "The model codes and sizes below are as printed in the catalogue. Quote the model code in your enquiry; your quotation confirms the size, materials and colours.";
+const CATALOGUE_GYM = "The catalogue prints model codes but no sizes for its green gym equipment, so sizes are given in your quotation.";
 
 export const products: Product[] = [
   // ---------------------------------------------------------------- Water park
@@ -1808,6 +1852,258 @@ export const products: Product[] = [
     seoDescription: "5 ft moulded FRP garden bench with backrest, in-ground mounting, for parks and public places. L. K. Equipment, Nagpur.",
     sources: ["park-garden-bench.html#frp-garden-bench"],
   },
+  // ------------------------------------------------------ From the printed catalogue
+  // Grouped catalogue models with no matching product above. Text uses only what the
+  // catalogue prints; the specifications are the models' codes and printed sizes.
+  {
+    slug: "combination-slides",
+    name: "Multi-lane, tube and combination slides",
+    category: "playground-equipment",
+    sub: "slides",
+    summary: "Elephant, wide, double, triple, tube, roller and net loop slides, and slides with a swing or a climber.",
+    description: [
+      "These slides from our printed catalogue go beyond a single straight chute: an FRP elephant slide, a wide slide, a double slide, a 14 ft tri-wave slide, 12 ft triple slides with plain or wave lanes, a turbo tube slide and a 10 ft roller slide.",
+      "Three models combine a slide with something else: a slide with a swing, a slide with a climber, and a 6 ft net loop slide.",
+      CATALOGUE_QUOTE,
+    ],
+    specs: modelSpecs("combination-slides"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "Multi-lane, tube and combination playground slides",
+    seoDescription: "Elephant, wide, double, tri-wave, triple, tube, roller and net loop slides, and slides with a swing or climber, from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, pages 25 to 28"],
+    origin: "catalogue",
+  },
+  {
+    slug: "multi-seat-swings",
+    name: "Multi-seat and family swings",
+    category: "playground-equipment",
+    sub: "swings",
+    summary: "A six-seater multi-lane swing, a 2 in 1 swing and a family swing with a bench seat.",
+    description: [
+      "Swings with more seats on one frame: the multi-lane swing carries six seats along a 30 ft frame, the 2 in 1 swing hangs single seats and a bench seat from one 16 ft frame, and the family swing hangs a bench seat.",
+      CATALOGUE_QUOTE,
+    ],
+    specs: modelSpecs("multi-seat-swings"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "Multi-seat and family playground swings",
+    seoDescription: "Six-seater multi-lane swing, 2 in 1 swing and family bench swing for parks, schools and townships, with sizes from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, pages 29 and 30"],
+    origin: "catalogue",
+  },
+  {
+    slug: "spring-riders-and-rockers",
+    name: "Spring riders and rockers",
+    category: "playground-equipment",
+    sub: "see-saws-and-rockers",
+    summary: "A multi-seater spring see-saw, a cradle see-saw, a rocking duck, a double horse rocker and a duck spring rider.",
+    description: [
+      "Small rides from our printed catalogue: a multi-seater see-saw on springs, a cradle see-saw, a rocking duck, a horse double with two horse seats on one rocker, and a duck spring rider.",
+      CATALOGUE_QUOTE,
+    ],
+    specs: modelSpecs("spring-riders-and-rockers"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "Spring riders and rockers for playgrounds",
+    seoDescription: "Multi-seater spring see-saw, cradle see-saw, rocking duck, double horse rocker and duck spring rider, with sizes from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, pages 34 and 35"],
+    origin: "catalogue",
+  },
+  {
+    slug: "platform-merry-go-rounds",
+    name: "Platform and seated merry-go-rounds",
+    category: "playground-equipment",
+    sub: "merry-go-rounds",
+    summary: "FRP platform, standard, circular, twister, saucer and six-seater merry-go-rounds, and a six-seater rotator.",
+    description: [
+      "Merry-go-rounds from our printed catalogue built around a round platform: an FRP platform model, a standard model, circular and twister models, a saucer, a six-seater and a six-seater rotator.",
+      "Sizes are printed as the diameter (DIA) and height (H or Ht); the catalogue does not print units for most of these models, so your quotation confirms them.",
+    ],
+    specs: modelSpecs("platform-merry-go-rounds"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "Platform and seated merry-go-rounds",
+    seoDescription: "FRP platform, standard, circular, twister, saucer and six-seater merry-go-rounds for parks and schools, with sizes from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, pages 31 and 33"],
+    origin: "catalogue",
+  },
+  {
+    slug: "activity-climbers",
+    name: "Climbing frames and activity climbers",
+    category: "playground-equipment",
+    sub: "climbers",
+    summary: "A climbing wall, a rock net climber, dome and crystal frames, a loop ring, a Burma bridge and multi-activity climbers.",
+    description: [
+      "Thirteen climbing models from our printed catalogue: a climbing wall 20 ft high, a rock net climber, the Skipden and semi crystal dome frames, the snake router, the 'n' climber, a walking cylinder, a loop ring, a Burma bridge and a spring vehicle.",
+      "The Semisildo, the multi activity climber and the cube adventure put several activities on one frame, up to 25 ft long.",
+      CATALOGUE_QUOTE,
+    ],
+    specs: modelSpecs("activity-climbers"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "Climbing frames and activity climbers",
+    seoDescription: "Climbing wall, rock net climber, dome frames, loop ring, Burma bridge, cube adventure and multi-activity climbers, with sizes from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, pages 39 to 43"],
+    origin: "catalogue",
+  },
+  {
+    slug: "outdoor-cardio-stations",
+    name: "Sky walker, roller treadmill and exo cycle",
+    category: "outdoor-gym-equipment",
+    sub: "walkers-and-trainers",
+    summary: "Three more cardio stations from the green gym pages of our catalogue.",
+    description: ["Cardio stations from the green gym pages of our printed catalogue: a sky walker, a roller tread mill and an exo cycle.", CATALOGUE_GYM],
+    specs: modelSpecs("outdoor-cardio-stations"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "Outdoor sky walker, roller treadmill and exo cycle",
+    seoDescription: "Outdoor sky walker, roller treadmill and exo cycle stations for open green gyms in parks and societies, from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, pages 51 to 53"],
+    origin: "catalogue",
+  },
+  {
+    slug: "shoulder-and-tai-chi-wheels",
+    name: "Shoulder wheel and tai chi wheel",
+    category: "outdoor-gym-equipment",
+    sub: "strength-and-mobility",
+    summary: "Two wheel stations, turned by hand, from the green gym pages of our catalogue.",
+    description: ["The shoulder wheel and the tai chi wheel are wheel stations turned by hand, from the green gym pages of our printed catalogue.", CATALOGUE_GYM],
+    specs: modelSpecs("shoulder-and-tai-chi-wheels"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "Outdoor shoulder wheel and tai chi wheel",
+    seoDescription: "Outdoor shoulder wheel and tai chi wheel stations for open green gyms in parks, societies and schools, from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, pages 51 and 52"],
+    origin: "catalogue",
+  },
+  {
+    slug: "press-stations",
+    name: "Press and leg stations",
+    category: "outdoor-gym-equipment",
+    sub: "strength-and-mobility",
+    summary: "Chest press and shoulder press stations, single and double, with a leg extension and a leg press.",
+    description: [
+      "Strength stations from the green gym pages of our printed catalogue: chest press and shoulder press, each in single and double versions, a leg extension and a leg press.",
+      CATALOGUE_GYM,
+    ],
+    specs: modelSpecs("press-stations"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "Outdoor chest press, shoulder press and leg stations",
+    seoDescription: "Outdoor chest press, shoulder press, leg extension and leg press stations, single and double, for open green gyms, from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, pages 53 and 54"],
+    origin: "catalogue",
+  },
+  {
+    slug: "bars-and-body-weight-stations",
+    name: "Bars and body-weight stations",
+    category: "outdoor-gym-equipment",
+    sub: "strength-and-mobility",
+    summary: "Push-up bar, ABS board, pommel horse, warm up bar, uneven, horizontal and double bars, leg lift post and pull up station.",
+    description: [
+      "Fixed stations from the green gym pages of our printed catalogue: a push-up bar, an ABS board, a pommel horse, a warm up bar, an uneven bar, a leg lift post, a pull up station, a horizontal bar and a double bar.",
+      CATALOGUE_GYM,
+    ],
+    specs: modelSpecs("bars-and-body-weight-stations"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "Outdoor pull-up, push-up and parallel bar stations",
+    seoDescription: "Outdoor push-up bar, ABS board, pommel horse, pull-up station, uneven, horizontal and double bars for open green gyms, from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, pages 52 to 55"],
+    origin: "catalogue",
+  },
+  {
+    slug: "slatted-park-benches",
+    name: "Slatted and perforated park benches",
+    category: "park-furniture",
+    sub: "benches",
+    summary: "Heavy MS, MS deluxe, royal, standard, sleek and perforated benches, 4 to 6 ft long.",
+    description: [
+      "Six more bench models from our printed catalogue: the heavy MS bench and the MS deluxe bench, the royal and standard benches, a backless sleek bench and a perforated bench.",
+      "Lengths run from 4 ft to 6 ft, as printed for each model below.",
+      CATALOGUE_QUOTE,
+    ],
+    specs: modelSpecs("slatted-park-benches"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "MS, slatted and perforated park benches",
+    seoDescription: "Heavy MS, MS deluxe, royal, standard, sleek and perforated park benches, 4 to 6 ft long, with sizes from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, pages 45 to 47"],
+    origin: "catalogue",
+  },
+  {
+    slug: "picnic-and-desk-benches",
+    name: "Picnic, work and desk benches",
+    category: "park-furniture",
+    sub: "benches",
+    summary: "A picnic bench with its table, 7 ft long, a work bench and a desk bench.",
+    description: ["A picnic bench with its table, 7 ft long and 5 ft wide, a work bench and a desk bench, from our printed catalogue.", CATALOGUE_QUOTE],
+    specs: modelSpecs("picnic-and-desk-benches"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "Picnic, work and desk benches",
+    seoDescription: "Picnic bench with table, work bench and desk bench for parks, schools and campuses, with sizes from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, page 46"],
+    origin: "catalogue",
+  },
+  {
+    slug: "park-dustbins",
+    name: "Animal and novelty dustbins",
+    category: "park-furniture",
+    sub: "dustbins",
+    summary: "Dustbins shaped as an ice cream cone, a monkey, rabbits, an elephant, a penguin and a pencil, and a small hanging bin.",
+    description: [
+      "Eight dustbin models from our printed catalogue. Most are moulded figures: FRP rabbits in two sizes, the FRP Jumbo elephant and the FRP Jr. penguin, with an ice cream cone, a monkey and a pencil. A small hanging bin completes the range.",
+      "Heights are printed for each model below, from 2 ft to 4 ft. The pencil's size is confirmed in your quotation.",
+    ],
+    specs: modelSpecs("park-dustbins"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "Animal and novelty dustbins for parks and schools",
+    seoDescription: "Ice cream cone, monkey, rabbit, elephant, penguin, pencil and hanging dustbins, 2 to 4 ft high, from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, page 44"],
+    origin: "catalogue",
+  },
+  {
+    slug: "gazebos",
+    name: "Gazebos",
+    category: "park-furniture",
+    sub: "gazebos",
+    summary: "A gazebo and a square gazebo, both 10 x 10 x 12 ft, and a hexagonal gazebo.",
+    description: [
+      "Three gazebo models from our printed catalogue: a gazebo printed as 10' x 10' x 12', a square gazebo printed as 10 x 10 x 12 HT, and a hexa gazebo printed as DIA 12' / H 12.",
+      CATALOGUE_QUOTE,
+    ],
+    specs: modelSpecs("gazebos"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "Square and hexagonal gazebos",
+    seoDescription: "Square and hexagonal gazebos, 10 x 10 ft and 12 ft across and 12 ft high, for parks, resorts and townships, from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, page 50"],
+    origin: "catalogue",
+  },
+  {
+    slug: "frp-cabins-and-urinals",
+    name: "FRP cabins and urinals",
+    category: "park-furniture",
+    sub: "toilets-and-cabins",
+    summary: "An FRP cabin, a multi-urinal, single and double FRP urinals, and single urinals for gents and ladies.",
+    description: [
+      "FRP cabins and urinals from our printed catalogue: an FRP cabin, a multi-urinal, FRP single and double urinals, and single urinals marked for gents (HE) and ladies (SHE).",
+      "Sizes are printed for each model below. Only the FRP single urinal is printed with units (feet), so your quotation confirms the others.",
+    ],
+    specs: modelSpecs("frp-cabins-and-urinals"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "FRP cabins and urinals",
+    seoDescription: "FRP cabin, multi-urinal, single and double FRP urinals and gents and ladies urinals for public places, from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, page 48"],
+    origin: "catalogue",
+  },
+  {
+    slug: "mobile-toilet-vans",
+    name: "Mobile toilet vans",
+    category: "park-furniture",
+    sub: "toilets-and-cabins",
+    summary: "Mobile toilet vans with 4, 6, 8 and 10 seats, built on wheeled trailers.",
+    description: [
+      "Mobile toilet vans in four sizes, with 4, 6, 8 and 10 seats. The photographs in our catalogue show them built on wheeled trailers.",
+      "The catalogue prints no sizes for the vans, so sizes and fittings are given in your quotation.",
+    ],
+    specs: modelSpecs("mobile-toilet-vans"),
+    applications: CATALOGUE_CUSTOMERS,
+    seoTitle: "Mobile toilet vans: 4 to 10 seater",
+    seoDescription: "Mobile toilet vans with 4, 6, 8 and 10 seats, built on wheeled trailers, for government and public sector use, from the L. K. Equipment catalogue.",
+    sources: ["Printed catalogue, page 49"],
+    origin: "catalogue",
+  },
 ];
 
 // ------------------------------------------------------------------- Helpers
@@ -1828,8 +2124,9 @@ export function productsIn(category: string, sub?: string) {
   return products.filter((p) => p.category === category && (!sub || p.sub === sub));
 }
 
+/** The product's own photos, then the pictures of its models from the printed catalogue. */
 export function productImages(slug: string): ImageAsset[] {
-  return imageSets[slug] ?? [];
+  return [...(imageSets[slug] ?? []), ...modelImagesFor(slug)];
 }
 
 export function productHref(p: Pick<Product, "category" | "sub" | "slug">) {

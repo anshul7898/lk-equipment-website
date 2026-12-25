@@ -23,6 +23,7 @@ import {
   subcategoryCanonical,
   subcategoryHref,
 } from "@/data/catalogue";
+import { catalogueSizeNote, modelRows, modelsFor } from "@/data/catalogue-models";
 import { pageMetadata, productJsonLd } from "@/lib/seo";
 import { absoluteUrl, site, telHref, whatsappHref } from "@/lib/site";
 
@@ -70,6 +71,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
   const related = relatedProducts(product);
   // Where the range label above the name leads: nowhere when the range page is this product's own page.
   const rangeHref = subcategoryCanonical(category, sub);
+  // Models of this product in the printed catalogue. Products built from the catalogue already list them as their specifications.
+  const models = modelsFor(product.slug);
+  const fromCatalogue = product.origin === "catalogue";
 
   return (
     <>
@@ -150,9 +154,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
             </ul>
           </div>
           <div className="min-w-0">
-            <h2 className="font-wide text-[1.75rem] leading-tight md:text-[2.1rem]">Specifications</h2>
+            <h2 className="font-wide text-[1.75rem] leading-tight md:text-[2.1rem]">{fromCatalogue ? "Models and sizes" : "Specifications"}</h2>
             <div className="mt-4">
-              <SpecTable specs={product.specs} caption={`Specifications of ${product.name}`} />
+              <SpecTable specs={product.specs} caption={fromCatalogue ? `${product.name}: models in our printed catalogue` : `Specifications of ${product.name}`} />
             </div>
             {product.variants ? (
               <>
@@ -160,8 +164,20 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
                 <VariantsTable table={product.variants} />
               </>
             ) : null}
+            {models.length && !fromCatalogue ? (
+              <>
+                <h3 className="mb-3 mt-9 text-lg font-extrabold">Models in our printed catalogue</h3>
+                <VariantsTable
+                  table={{ caption: `${product.name}: models in our printed catalogue`, columns: ["Model code", "Model", "Size as printed"], rows: modelRows(models) }}
+                />
+              </>
+            ) : null}
             <p className="mt-5 text-sm text-slate">
-              These are the specifications in our current product listing. Final sizes, materials and finishes are confirmed in your quotation.
+              {fromCatalogue
+                ? catalogueSizeNote
+                : models.length
+                  ? `The specifications above are from our current product listing; the model table is from our printed catalogue. ${catalogueSizeNote}`
+                  : "These are the specifications in our current product listing. Final sizes, materials and finishes are confirmed in your quotation."}
             </p>
           </div>
         </div>

@@ -34,7 +34,7 @@ const facts = [
 const offers = [
   {
     title: "One supplier for the whole site",
-    text: "Water park equipment, playground equipment, outdoor gym stations and park benches, so a park, school or resort can order everything together.",
+    text: "Water park equipment, playground equipment, outdoor gym stations, park benches and amenities such as dustbins, gazebos and FRP toilets, so a park, school or resort can order everything together.",
   },
   {
     title: "Customised equipment",
@@ -80,7 +80,7 @@ export default function AboutPage() {
             <p>
               L. K. Equipment was established in Nagpur in {site.founded}. We make and supply slides, swings, see-saws, merry-go-rounds, climbers and
               multiplay systems for playgrounds; FRP water slides, aqua play stations and rain dance setups for water parks; outdoor gym stations; and
-              benches for parks and campuses.
+              benches, dustbins, gazebos, FRP cabins and mobile toilet vans for parks and public places.
             </p>
             <p>
               Orders range from a single slide for a play school to complete play areas and water parks. Each one is planned around the site and the
@@ -89,6 +89,11 @@ export default function AboutPage() {
             <p>
               Our customers include schools, municipal bodies and government departments, defence and police campuses, industrial townships, resorts and
               housing projects across India. <Link href="/clients">See the sectors we supply</Link>.
+            </p>
+            <p>
+              Our printed catalogue lists who we supply: the government and public sector, private and corporate organisations, NGOs, hotels and
+              resorts, water parks, builders&rsquo; townships, and public and international schools. It sums up how we work in one line: safety first,
+              always in our mind.
             </p>
           </div>
         </div>
@@ -109,7 +114,8 @@ export default function AboutPage() {
       </section>
 
       <figure className="container-page">
-        <div className="parallax reveal-media relative aspect-[2/1] overflow-hidden rounded-[var(--radius-media)] bg-spray md:aspect-[5/2]">
+        {/* Framed at the photo's own proportions (1600 x 738) with no parallax zoom, so the whole office front shows. */}
+        <div className="reveal-media relative overflow-hidden rounded-[var(--radius-media)] bg-spray" style={{ aspectRatio: `${office.width} / ${office.height}` }}>
           <Image
             src={office.src}
             alt={office.alt}

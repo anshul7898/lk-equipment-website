@@ -10,7 +10,8 @@
     "lint": "eslint",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/*.test.ts",
     "check:site": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-site.mjs",
-    "add-image": "node scripts/add-image.mjs"
+    "add-image": "node scripts/add-image.mjs",
+    "catalogue-images": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/catalogue-images.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
