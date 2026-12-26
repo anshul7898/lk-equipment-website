@@ -103,8 +103,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
                 </Link>
               )}
             </p>
-            <h1 className="intro-in mt-3 font-widest text-[2.1rem] leading-[1.04] md:text-[2.9rem]">{product.name}</h1>
-            <p className="mt-4 text-lg text-slate">{product.summary}</p>
+            <h1 className="intro-in mt-3 h-product">{product.name}</h1>
+            <p className="mt-4 lead text-slate">{product.summary}</p>
             <dl className="mt-7 grid grid-cols-2 gap-3">
               {keySpecs.map((x) => (
                 <div key={x.label} className="rounded-[var(--radius-card)] bg-spray px-4 py-3.5">
@@ -138,35 +138,35 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
       <section className="border-t border-mist" aria-label="Product details">
         <div className="container-page grid grid-cols-1 gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
           <div className="min-w-0">
-            <h2 className="font-wide text-[1.75rem] leading-tight md:text-[2.1rem]">About this product</h2>
-            <div className="prose-lk mt-5 text-lg">
+            <h2 className="h-sub">About this product</h2>
+            <div className="prose-lk mt-5">
               {product.description.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <h3 className="mt-10 text-lg font-extrabold">Where it is used</h3>
+            <h3 className="mt-10 h-card">Where it is used</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {product.applications.map((a) => (
-                <li key={a} className="rounded-full border border-mist bg-white px-3.5 py-1.5 text-[0.95rem] font-semibold">
+                <li key={a} className="rounded-full border border-mist bg-white px-3.5 py-1.5 text-base font-medium">
                   {a}
                 </li>
               ))}
             </ul>
           </div>
           <div className="min-w-0">
-            <h2 className="font-wide text-[1.75rem] leading-tight md:text-[2.1rem]">{fromCatalogue ? "Models and sizes" : "Specifications"}</h2>
+            <h2 className="h-sub">{fromCatalogue ? "Models and sizes" : "Specifications"}</h2>
             <div className="mt-4">
               <SpecTable specs={product.specs} caption={fromCatalogue ? `${product.name}: models in our printed catalogue` : `Specifications of ${product.name}`} />
             </div>
             {product.variants ? (
               <>
-                <h3 className="mb-3 mt-9 text-lg font-extrabold">{product.variants.caption}</h3>
+                <h3 className="mb-3 mt-9 h-card">{product.variants.caption}</h3>
                 <VariantsTable table={product.variants} />
               </>
             ) : null}
             {models.length && !fromCatalogue ? (
               <>
-                <h3 className="mb-3 mt-9 text-lg font-extrabold">Models in our printed catalogue</h3>
+                <h3 className="mb-3 mt-9 h-card">Models in our printed catalogue</h3>
                 <VariantsTable
                   table={{ caption: `${product.name}: models in our printed catalogue`, columns: ["Model code", "Model", "Size as printed"], rows: modelRows(models) }}
                 />
@@ -186,19 +186,19 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
       <section id="quote" className="scroll-mt-24 bg-spray" aria-labelledby="quote-heading">
         <div className="container-page grid gap-10 py-14 md:py-20 lg:grid-cols-[1fr_1.7fr] lg:gap-14">
           <div>
-            <h2 id="quote-heading" className="font-wide text-[1.75rem] leading-tight md:text-[2.1rem]">
+            <h2 id="quote-heading" className="h-sub">
               Request a quote for this product
             </h2>
-            <p className="mt-4 text-lg text-slate">
+            <p className="mt-4 lead text-slate">
               Tell us the quantity, the site and any changes you need. We will contact you with a quotation.
             </p>
             <p className="mt-6">
               Prefer to talk? Call{" "}
-              <a href={telHref()} className="link font-extrabold text-navy tabular">
+              <a href={telHref()} className="link font-bold text-navy tabular">
                 {site.phone.display}
               </a>
             </p>
-            <h3 className="mt-9 text-lg font-extrabold">How ordering works</h3>
+            <h3 className="mt-9 h-card">How ordering works</h3>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-slate marker:text-cyan-ink">
               <li>Your quotation lists the specifications of each item, with sizes and colours adapted to your site where needed.</li>
               <li>Equipment is packed for the journey and sent from Nagpur by road or cargo, to sites across India.</li>
@@ -214,10 +214,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
       {related.length ? (
         <section className="container-page py-14 md:py-20" aria-labelledby="related-heading">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <h2 id="related-heading" className="font-wide text-[1.75rem] leading-tight md:text-[2.1rem]">
+            <h2 id="related-heading" className="h-sub">
               Related products
             </h2>
-            <Link href={categoryHref(category.slug)} className="group inline-flex items-center gap-2 font-bold text-cyan-ink hover:underline">
+            <Link href={categoryHref(category.slug)} className="group inline-flex items-center gap-2 font-semibold text-cyan-ink hover:underline">
               All {category.name.toLowerCase()}
               <ArrowIcon className="h-4 w-4" />
             </Link>

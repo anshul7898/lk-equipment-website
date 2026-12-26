@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useActionState, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useActionState, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 import { submitEnquiry } from "@/app/actions/enquiry";
 import { indianStates } from "@/data/indian-states";
 import { trackEvent } from "@/lib/analytics";
-import { enquiryTypes, initialEnquiryState, type EnquiryField } from "@/lib/enquiry-options";
+import { enquiryFieldNames, enquiryTypes, initialEnquiryState, type EnquiryField, type EnquiryValues } from "@/lib/enquiry-options";
+import { fieldError, maxLength, validateEnquiry } from "@/lib/enquiry-rules";
 
 export type ProductOptionGroup = { label: string; items: { value: string; label: string }[] };
 
@@ -47,6 +48,7 @@ function Field({
   id,
   label,
   optional,
+  hint,
   error,
   className = "",
   children,
@@ -54,6 +56,7 @@ function Field({
   id: string;
   label: string;
   optional?: boolean;
+  hint?: string;
   error?: string;
   className?: string;
   children: ReactNode;
@@ -67,6 +70,10 @@ function Field({
       {error ? (
         <p id={`${id}-error`} className="field-error">
           {error}
+        </p>
+      ) : hint ? (
+        <p id={`${id}-hint`} className="field-hint mt-1.5">
+          {hint}
         </p>
       ) : null}
     </div>
@@ -92,6 +99,57 @@ function EnquiryFormInner({
   // What the last submission was about, for the analytics event (no personal details).
   const submitted = useRef<{ product?: string; enquiryType?: string }>({});
   const tracked = useRef("");
+
+  // Errors on screen: the server's answer, then kept up to date as fields are corrected.
+  const [errors, setErrors] = useState<Partial<Record<EnquiryField, string>>>({});
+  const [seenState, setSeenState] = useState(state);
+  if (state !== seenState) {
+    setSeenState(state);
+    setErrors(state.status === "invalid" ? state.errors : {});
+  }
+
+  /** The control an event came from, if it is one of the checked fields. */
+  const checkedField = (target: EventTarget) => {
+    const el = target as HTMLInputElement;
+    return (enquiryFieldNames as readonly string[]).includes(el.name) ? { el, name: el.name as EnquiryField } : null;
+  };
+
+  const check = (name: EnquiryField, value: string) => {
+    const message = fieldError(name, value, kind);
+    setErrors((current) => (current[name] === message ? current : { ...current, [name]: message }));
+  };
+
+  // While typing, only update a field that already shows an error.
+  const onChange = (event: FormEvent) => {
+    const field = checkedField(event.target);
+    if (!field) return;
+    // Keep letters and symbols out of the phone number.
+    if (field.name === "mobile") {
+      const allowed = field.el.value.replace(/[^\d+\s\-().]/g, "");
+      if (allowed !== field.el.value) field.el.value = allowed;
+    }
+    if (errors[field.name]) check(field.name, field.el.value);
+  };
+
+  // On leaving a filled field, say straight away if it is wrong.
+  const onBlur = (event: FormEvent) => {
+    const field = checkedField(event.target);
+    if (field && !field.el.readOnly && field.el.value.trim()) check(field.name, field.el.value);
+  };
+
+  // Check everything before sending; the server checks again.
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const entered: EnquiryValues = {};
+    for (const name of enquiryFieldNames) entered[name] = String(data.get(name) ?? "");
+    const found = validateEnquiry(entered, kind);
+    setErrors(found);
+    if (Object.keys(found).length === 0) return;
+    event.preventDefault();
+    const first = Array.from(form.elements).find((el) => found[(el as HTMLInputElement).name as EnquiryField]);
+    requestAnimationFrame(() => (first as HTMLElement | undefined)?.focus());
+  };
 
   const action = (data: FormData) => {
     const field = (name: string) => {
@@ -132,7 +190,7 @@ function EnquiryFormInner({
   if (state.status === "sent") {
     return (
       <div ref={statusRef} tabIndex={-1} role="status" className="rounded-[var(--radius-card)] border-2 border-green-ink bg-[#eef8f1] p-6 outline-none md:p-8">
-        <h3 className="text-xl font-extrabold">{kind === "product" ? "Quotation request sent" : "Enquiry sent"}</h3>
+        <h3 className="h-panel">{kind === "product" ? "Quotation request sent" : "Enquiry sent"}</h3>
         <p className="mt-3">{state.message}</p>
         <p className="mt-2 text-sm">
           Your reference: <strong className="tabular">{state.reference}</strong>
@@ -145,14 +203,25 @@ function EnquiryFormInner({
   }
 
   const values = state.status === "idle" ? {} : state.values;
-  const errors: Partial<Record<EnquiryField, string>> = state.status === "invalid" ? state.errors : {};
+  const hasErrors = Object.values(errors).some(Boolean);
+  const failed = state.status === "error" || state.status === "not-configured" ? state : null;
   const id = (f: string) => `${uid}-${f}`;
   const invalid = (f: EnquiryField) => (errors[f] ? true : undefined);
-  const describedBy = (f: EnquiryField) => (errors[f] ? `${id(f)}-error` : undefined);
+  const describedBy = (f: EnquiryField, hint?: string) => (errors[f] ? `${id(f)}-error` : hint ? `${id(f)}-hint` : undefined);
+  const mobileHint = "10 digits. Outside India, start with + and your country code.";
+  const detailsHint = kind === "general" ? "At least 10 characters." : undefined;
   const submitLabel = kind === "product" ? "Send quotation request" : "Send enquiry";
 
   return (
-    <form ref={formRef} action={action} noValidate className="grid gap-5 sm:grid-cols-2">
+    <form
+      ref={formRef}
+      action={action}
+      onSubmit={onSubmit}
+      onChange={onChange}
+      onBlur={onBlur}
+      noValidate
+      className="grid gap-5 sm:grid-cols-2"
+    >
       <input type="hidden" name="kind" value={kind} />
       <input type="hidden" name="page" value={pathname} />
       <input ref={startedRef} type="hidden" name="startedAt" defaultValue="" />
@@ -161,17 +230,17 @@ function EnquiryFormInner({
         <input id={id("website")} name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
 
-      {state.status === "invalid" || state.status === "error" || state.status === "not-configured" ? (
+      {hasErrors || failed ? (
         <div
           ref={statusRef}
           tabIndex={-1}
           role="alert"
           className={`rounded-[var(--radius-card)] border-2 p-4 outline-none sm:col-span-2 ${
-            state.status === "invalid" ? "border-red-ink bg-[#fdf0ef]" : "border-yellow-deep bg-[#fff8e1]"
+            hasErrors ? "border-red-ink bg-[#fdf0ef]" : "border-yellow-deep bg-[#fff8e1]"
           }`}
         >
-          <p className="font-semibold">{state.message}</p>
-          {state.status !== "invalid" ? (
+          <p className="font-semibold">{hasErrors ? "Check the highlighted fields and send the form again." : failed?.message}</p>
+          {!hasErrors ? (
             <a href={`tel:${phone.tel}`} className="btn btn-navy mt-3 min-h-11">
               Call {phone.display}
             </a>
@@ -189,6 +258,8 @@ function EnquiryFormInner({
       {kind === "product" && !product && productOptions ? (
         <Field id={id("product")} label="Product" error={errors.product} className="sm:col-span-2">
           <select
+            // React resets the form after sending, and a select only takes a new default when remounted.
+            key={values.product}
             id={id("product")}
             name="product"
             required
@@ -217,6 +288,7 @@ function EnquiryFormInner({
       {kind === "general" ? (
         <Field id={id("enquiryType")} label="What is your enquiry about?" error={errors.enquiryType} className="sm:col-span-2">
           <select
+            key={values.enquiryType}
             id={id("enquiryType")}
             name="enquiryType"
             required
@@ -241,6 +313,7 @@ function EnquiryFormInner({
         <input
           id={id("name")}
           name="name"
+          maxLength={maxLength.name}
           required
           autoComplete="name"
           className="field-input"
@@ -253,6 +326,7 @@ function EnquiryFormInner({
         <input
           id={id("company")}
           name="company"
+          maxLength={maxLength.company}
           autoComplete="organization"
           className="field-input"
           defaultValue={values.company}
@@ -260,10 +334,11 @@ function EnquiryFormInner({
           aria-describedby={describedBy("company")}
         />
       </Field>
-      <Field id={id("mobile")} label="Mobile number" error={errors.mobile}>
+      <Field id={id("mobile")} label="Mobile number" hint={mobileHint} error={errors.mobile}>
         <input
           id={id("mobile")}
           name="mobile"
+          maxLength={maxLength.mobile}
           type="tel"
           required
           inputMode="tel"
@@ -271,13 +346,14 @@ function EnquiryFormInner({
           className="field-input"
           defaultValue={values.mobile}
           aria-invalid={invalid("mobile")}
-          aria-describedby={describedBy("mobile")}
+          aria-describedby={describedBy("mobile", mobileHint)}
         />
       </Field>
       <Field id={id("email")} label="Email" optional error={errors.email}>
         <input
           id={id("email")}
           name="email"
+          maxLength={maxLength.email}
           type="email"
           autoComplete="email"
           className="field-input"
@@ -290,6 +366,7 @@ function EnquiryFormInner({
         <input
           id={id("city")}
           name="city"
+          maxLength={maxLength.city}
           required
           autoComplete="address-level2"
           className="field-input"
@@ -300,6 +377,7 @@ function EnquiryFormInner({
       </Field>
       <Field id={id("state")} label="State" error={errors.state}>
         <select
+          key={values.state}
           id={id("state")}
           name="state"
           required
@@ -324,6 +402,7 @@ function EnquiryFormInner({
           <input
             id={id("quantity")}
             name="quantity"
+          maxLength={maxLength.quantity}
             className="field-input sm:max-w-xs"
             defaultValue={values.quantity}
             aria-invalid={invalid("quantity")}
@@ -336,18 +415,20 @@ function EnquiryFormInner({
         id={id("details")}
         label={kind === "product" ? "Project details" : "Tell us about your project"}
         optional={kind === "product"}
+        hint={detailsHint}
         error={errors.details}
         className="sm:col-span-2"
       >
         <textarea
           id={id("details")}
           name="details"
+          maxLength={maxLength.details}
           rows={5}
           required={kind === "general"}
           className="field-input"
           defaultValue={values.details}
           aria-invalid={invalid("details")}
-          aria-describedby={describedBy("details")}
+          aria-describedby={describedBy("details", detailsHint)}
         />
       </Field>
 
@@ -356,6 +437,7 @@ function EnquiryFormInner({
           <textarea
             id={id("requirements")}
             name="requirements"
+            maxLength={maxLength.requirements}
             rows={3}
             className="field-input"
             defaultValue={values.requirements}
@@ -371,7 +453,7 @@ function EnquiryFormInner({
         </button>
         <p className="text-slate">
           Or call{" "}
-          <a href={`tel:${phone.tel}`} className="link font-extrabold text-navy tabular">
+          <a href={`tel:${phone.tel}`} className="link font-bold text-navy tabular">
             {phone.display}
           </a>
         </p>

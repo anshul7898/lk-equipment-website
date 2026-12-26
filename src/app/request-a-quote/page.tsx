@@ -46,7 +46,7 @@ export default function RequestAQuotePage() {
 
         <aside className="h-fit space-y-6 lg:[@media(min-height:44rem)]:sticky lg:[@media(min-height:44rem)]:top-28" aria-labelledby="helpful-heading">
           <div className="rounded-[var(--radius-card)] border border-mist bg-white p-6 shadow-[var(--shadow-card)] md:p-7">
-            <h2 id="helpful-heading" className="text-xl font-extrabold">
+            <h2 id="helpful-heading" className="h-panel">
               What helps us quote
             </h2>
             <ul className="mt-4 space-y-2.5">
@@ -65,8 +65,8 @@ export default function RequestAQuotePage() {
           <div className="relative isolate overflow-hidden rounded-[var(--radius-card)] bg-navy p-6 text-foam shadow-[var(--shadow-lift)] md:p-7">
             <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_100%_0%,rgb(11_90_143/0.7),transparent_70%)]" />
             <LaneStripe className="mb-5 h-1.5 w-14 overflow-hidden rounded-full" />
-            <h2 className="text-xl font-extrabold text-white">Prefer to talk?</h2>
-            <a href={telHref()} className="mt-2 block text-[1.3rem] font-extrabold min-[400px]:text-[1.5rem] sm:text-[1.6rem] leading-tight text-white tabular hover:underline">
+            <h2 className="h-panel text-white">Prefer to talk?</h2>
+            <a href={telHref()} className="mt-2 block font-display text-[1.3rem] font-bold tracking-tight min-[400px]:text-[1.5rem] sm:text-[1.6rem] leading-tight text-white tabular hover:underline">
               {site.phone.display}
             </a>
             <p className="mt-5 border-t border-[#ffffff26] pt-5">

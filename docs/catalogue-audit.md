@@ -523,9 +523,9 @@ Run on 25 December 2026, on a production build of the working copy.
 ### E2. In the browser
 
 - **All 100 sitemap pages** were opened at phone size: no console errors, failed requests or broken images.
-- **Sideways scrolling** was checked on every new and changed page at widths from 280 to 3840 px, and with text at 200% at 320 and 390 px. None scrolls sideways. Two problems at 200% text were found on pages this work did not change, and they are on the last commit too. Both were passed to the accessibility review:
-  - /projects at 320 px: the "Playgrounds (49)" filter button is 61 px too wide.
-  - The home page hero: 70 px too wide at 320 px, 8 px at 390 px.
+- **Sideways scrolling** was checked on every new and changed page at widths from 280 to 3840 px, and with text at 200% at 320 and 390 px. None scrolls sideways. This check doubled the page's base font size, which does not move the layout breakpoints the way Chrome's own font size setting does, so it is stricter than a real browser. The accessibility review repeats it with Chrome's setting (see [accessibility-report.md](accessibility-report.md)). Two pages this work did not change also scroll sideways in that check, on the last commit too:
+  - /projects at 320 px: the "Playgrounds (49)" filter button is 61 px too wide. The accessibility report already lists this as a known limitation.
+  - The home page hero at 320 px: 70 px too wide, also documented there. The 8 px found at 390 px came from the stricter check and does not occur with Chrome's setting.
 - **Keyboard and lightbox:** on the Dustbins page, a model picture opens the lightbox at "Photo 1 of 8" with focus on Close. The arrow keys move between pictures, and Escape closes it.
 - **Projects page:**
   - The "Park furniture and amenities" filter shows 9 photos and announces "Showing 9 photos".

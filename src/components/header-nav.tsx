@@ -23,7 +23,7 @@ function Chevron({ open }: { open: boolean }) {
  * the current page also keeps the tinted pill (WCAG 1.4.11 via the pill).
  */
 const itemClass =
-  "relative inline-flex h-11 items-center gap-1.5 rounded-full px-2.5 font-semibold text-[0.95rem] text-navy transition-colors after:absolute after:inset-x-2.5 after:bottom-1 after:h-[3px] after:origin-left after:scale-x-0 after:rounded-full after:bg-cyan after:transition-transform after:duration-300 after:ease-out-expo after:content-[''] hover:after:scale-x-100 aria-[current=page]:bg-spray aria-[current=page]:after:scale-x-100 xl:px-3 xl:text-[0.975rem] xl:after:inset-x-3";
+  "relative inline-flex h-11 items-center gap-1.5 rounded-full px-2.5 font-semibold text-[0.9375rem] text-navy transition-colors after:absolute after:inset-x-2.5 after:bottom-1 after:h-[3px] after:origin-left after:scale-x-0 after:rounded-full after:bg-cyan after:transition-transform after:duration-300 after:ease-out-expo after:content-[''] hover:after:scale-x-100 aria-[current=page]:bg-spray aria-[current=page]:after:scale-x-100 xl:px-3 xl:text-base xl:after:inset-x-3";
 
 export function HeaderNav({ productMenu, companyLinks, primaryLinks }: { productMenu: ProductMenu; companyLinks: NavLink[]; primaryLinks: NavLink[] }) {
   const [open, setOpen] = useState<"products" | "company" | null>(null);
@@ -96,7 +96,7 @@ export function HeaderNav({ productMenu, companyLinks, primaryLinks }: { product
                     ) : (
                       <span aria-hidden className="lane-bar mb-3 block h-1.5 w-12 rounded-full" />
                     )}
-                    <span className="font-wide text-lg font-extrabold leading-tight group-hover:underline">{c.label}</span>
+                    <span className="h-card group-hover:underline">{c.label}</span>
                   </Link>
                   <ul className="mt-3 space-y-1.5">
                     {c.links.map((l) => (

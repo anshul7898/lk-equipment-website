@@ -60,7 +60,7 @@ export default function ProductsPage() {
       </section>
       <section className="border-t border-mist bg-white" aria-labelledby="all-heading">
         <div className="container-page py-14 md:py-20">
-          <h2 id="all-heading" className="mb-8 font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+          <h2 id="all-heading" className="mb-8 h-section">
             All products
           </h2>
           <ProductFinder items={items} categories={categories.map((c) => ({ value: c.slug, label: c.shortName }))} />

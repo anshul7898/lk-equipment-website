@@ -24,7 +24,7 @@ export async function SiteFooter() {
       <div className="container-page grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:py-20">
         <div>
           <Logo tone="light" />
-          <p className="mt-5 max-w-sm text-lg">{site.tagline}.</p>
+          <p className="lead mt-5 max-w-sm">{site.tagline}.</p>
           <address className="mt-5 not-italic">
             {site.office.lines.map((l) => (
               <span key={l} className="block">
@@ -76,7 +76,7 @@ export async function SiteFooter() {
           <h2 className="text-base font-bold text-white">Talk to us</h2>
           <ul className="mt-4 space-y-2">
             <li>
-              <a href={telHref()} className="font-extrabold text-yellow tabular hover:underline">
+              <a href={telHref()} className="font-bold text-yellow tabular hover:underline">
                 {site.phone.display}
               </a>
             </li>

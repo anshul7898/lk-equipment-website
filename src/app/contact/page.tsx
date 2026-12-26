@@ -38,8 +38,8 @@ export default function ContactPage() {
           <div className="relative isolate overflow-hidden rounded-[var(--radius-media)] bg-navy p-7 text-foam shadow-[var(--shadow-lift)] md:p-8">
             <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_100%_0%,rgb(11_90_143/0.7),transparent_70%)]" />
             <LaneStripe className="mb-6 h-1.5 w-16 overflow-hidden rounded-full" />
-            <h2 className="text-xl font-extrabold text-white">Call us</h2>
-            <a href={telHref()} className="mt-2 inline-flex items-center gap-3 text-[1.3rem] font-extrabold min-[400px]:text-[1.5rem] sm:text-[1.7rem] leading-tight text-white tabular hover:underline">
+            <h2 className="h-panel text-white">Call us</h2>
+            <a href={telHref()} className="mt-2 inline-flex items-center gap-3 font-display text-[1.3rem] font-bold tracking-tight min-[400px]:text-[1.5rem] sm:text-[1.7rem] leading-tight text-white tabular hover:underline">
               <PhoneIcon className="h-6 w-6 shrink-0 text-cyan" />
               {site.phone.display}
             </a>
@@ -68,7 +68,7 @@ export default function ContactPage() {
           ) : null}
 
           <div>
-            <h2 className="text-xl font-extrabold">{site.office.label}</h2>
+            <h2 className="h-panel">{site.office.label}</h2>
             <address className="mt-2 not-italic text-slate">
               <span className="block">{site.name}</span>
               {site.office.lines.map((l) => (
@@ -77,14 +77,14 @@ export default function ContactPage() {
                 </span>
               ))}
             </address>
-            <a href={mapsDirectionsHref()} className="group mt-2 inline-flex items-center gap-2 font-bold text-cyan-ink hover:underline" target="_blank" rel="noopener noreferrer">
+            <a href={mapsDirectionsHref()} className="group mt-2 inline-flex items-center gap-2 font-semibold text-cyan-ink hover:underline" target="_blank" rel="noopener noreferrer">
               Get directions<span className="sr-only"> on Google Maps (opens in a new tab)</span>
               <ArrowIcon className="h-4 w-4" />
             </a>
           </div>
 
           <div>
-            <h2 className="text-xl font-extrabold">{site.works.label}</h2>
+            <h2 className="h-panel">{site.works.label}</h2>
             <address className="mt-2 not-italic text-slate">
               {site.works.lines.map((l) => (
                 <span key={l} className="block">
@@ -95,7 +95,7 @@ export default function ContactPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-extrabold">Business details</h2>
+            <h2 className="h-panel">Business details</h2>
             <dl className="mt-2 grid grid-cols-[6rem_minmax(0,1fr)] gap-y-1 text-slate">
               <dt className="font-semibold">GSTIN</dt>
               <dd className="tabular wrap-anywhere">{site.gstin}</dd>
@@ -106,8 +106,8 @@ export default function ContactPage() {
         </div>
 
         <div id="enquiry" className="scroll-mt-24 rounded-[var(--radius-media)] border border-mist bg-white p-5 shadow-[var(--shadow-lift)] sm:p-7 md:p-10">
-          <h2 className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">Send an enquiry</h2>
-          <p className="mb-8 mt-3 max-w-[58ch] text-lg text-slate">
+          <h2 className="h-section">Send an enquiry</h2>
+          <p className="mb-8 mt-3 max-w-[58ch] lead text-slate">
             For a quotation on a specific product, use the{" "}
             <Link href="/request-a-quote" className="link">
               quotation form
@@ -123,7 +123,7 @@ export default function ContactPage() {
       <section className="border-t border-mist bg-spray" aria-labelledby="map-heading">
         <div className="container-page py-14 md:py-16">
           <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <h2 id="map-heading" className="font-wide text-[1.6rem] leading-tight md:text-[2rem]">
+            <h2 id="map-heading" className="h-sub">
               Find our office
             </h2>
             <a href={mapsDirectionsHref()} className="link inline-block py-1 font-semibold" target="_blank" rel="noopener noreferrer">

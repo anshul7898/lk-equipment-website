@@ -16,7 +16,7 @@ export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
     <span className="flex items-center gap-2.5">
       <Monogram className="h-8 w-auto shrink-0 md:h-9 lg:h-8 xl:h-9" />
       <span
-        className={`font-wide text-[1.15rem] font-extrabold leading-none tracking-tight max-[359px]:text-[1rem] md:text-xl lg:text-[1.2rem] xl:text-xl ${tone === "light" ? "text-white" : "text-navy"}`}
+        className={`font-display text-[1.15rem] font-extrabold leading-none tracking-[-0.02em] max-[359px]:text-[1rem] md:text-xl lg:text-[1.2rem] xl:text-xl ${tone === "light" ? "text-white" : "text-navy"}`}
       >
         L. K. Equipment
       </span>

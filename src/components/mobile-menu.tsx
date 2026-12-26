@@ -76,7 +76,7 @@ export function MobileMenu({
           <ul className="mt-3 space-y-5">
             {productMenu.map((c) => (
               <li key={c.href} data-lane={c.lane} className="border-l-4 border-[var(--lane)] pl-4">
-                <Link href={c.href} onClick={close} className="flex items-center gap-3 font-wide text-xl font-extrabold">
+                <Link href={c.href} onClick={close} className="flex items-center gap-3 h-panel">
                   {c.image ? (
                     <span className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-spray">
                       <Image src={c.image.src} alt="" fill sizes="4rem" className="object-cover" placeholder="blur" blurDataURL={c.image.blurDataURL} />
@@ -101,7 +101,7 @@ export function MobileMenu({
               </Link>
             </li>
           </ul>
-          <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-mist pt-6 text-lg font-semibold">
+          <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-mist pt-6 text-lg font-medium">
             {[...primaryLinks, ...companyLinks, { href: "/contact", label: "Contact" }].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} onClick={close}>

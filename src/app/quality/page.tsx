@@ -62,17 +62,17 @@ export default async function QualityPage() {
       />
 
       <section className="container-page py-16 md:py-20" aria-labelledby="checks-heading">
-        <h2 id="checks-heading" className="max-w-2xl font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+        <h2 id="checks-heading" className="h-accent max-w-2xl h-section">
           What we check
         </h2>
-        <p className="mt-4 max-w-[60ch] text-lg text-slate">
+        <p className="mt-4 max-w-[60ch] lead text-slate">
           Products are checked in the quality checking unit at our works on four parameters.
         </p>
         <ul className="reveal-group mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {checks.map((c) => (
             <li key={c.name} className="rounded-[var(--radius-card)] border border-mist bg-white p-6 shadow-[var(--shadow-card)]">
               <span aria-hidden className="block h-1.5 w-10 rounded-full bg-cyan" />
-              <h3 className="mt-4 font-wide text-xl font-extrabold">{c.name}</h3>
+              <h3 className="mt-4 h-panel">{c.name}</h3>
               <p className="mt-2 text-slate">{c.text}</p>
             </li>
           ))}
@@ -82,14 +82,14 @@ export default async function QualityPage() {
       <section className="bg-spray" aria-labelledby="finishes-heading">
         <div className="container-page grid gap-10 py-16 md:py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
-            <h2 id="finishes-heading" className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+            <h2 id="finishes-heading" className="h-section">
               Materials and finishes
             </h2>
-            <p className="mt-5 max-w-[52ch] text-lg text-slate">
+            <p className="mt-5 max-w-[52ch] lead text-slate">
               Each product page lists the materials and finish of that item. If your site or tender needs a particular material or finish, tell us in
               your enquiry.
             </p>
-            <Link href="/manufacturing#materials-heading" className="group mt-5 inline-flex items-center gap-2 font-bold text-cyan-ink hover:underline">
+            <Link href="/manufacturing#materials-heading" className="group mt-5 inline-flex items-center gap-2 font-semibold text-cyan-ink hover:underline">
               Materials we work with
               <ArrowIcon className="h-4 w-4" />
             </Link>
@@ -97,7 +97,7 @@ export default async function QualityPage() {
           <dl className="reveal divide-y divide-mist overflow-hidden rounded-[var(--radius-card)] border border-mist bg-white shadow-[var(--shadow-card)]">
             {finishes.map((f) => (
               <div key={f.name} className="grid gap-1 px-5 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
-                <dt className="font-extrabold">{f.name}</dt>
+                <dt className="font-bold">{f.name}</dt>
                 <dd className="text-slate">{f.where}</dd>
               </div>
             ))}
@@ -106,7 +106,7 @@ export default async function QualityPage() {
       </section>
 
       <section className="container-page py-16 md:py-24" aria-labelledby="order-heading">
-        <h2 id="order-heading" className="max-w-2xl font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+        <h2 id="order-heading" className="max-w-2xl h-section">
           Quality through the order
         </h2>
         <div aria-hidden className="mt-10 hidden h-1 overflow-hidden rounded-full bg-mist lg:block">
@@ -117,12 +117,12 @@ export default async function QualityPage() {
             <li key={s.title} className="flex gap-4">
               <span
                 aria-hidden
-                className="font-widest tabular inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-cyan-ink text-xl font-extrabold text-cyan-ink"
+                className="font-display tabular inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-cyan-ink text-lg font-bold text-cyan-ink"
               >
                 {i + 1}
               </span>
               <div>
-                <h3 className="text-lg font-extrabold">{s.title}</h3>
+                <h3 className="h-card">{s.title}</h3>
                 <p className="mt-2 text-slate">{s.text}</p>
               </div>
             </li>
@@ -133,13 +133,13 @@ export default async function QualityPage() {
       {certs.length > 0 ? (
         <section className="border-t border-mist" aria-labelledby="certificates-heading">
           <div className="container-page py-16 md:py-20">
-            <h2 id="certificates-heading" className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+            <h2 id="certificates-heading" className="h-section">
               Certificates
             </h2>
             <ul className="reveal-group mt-8 grid gap-5 md:grid-cols-2">
               {certs.map((c) => (
                 <li key={c.number} className="rounded-[var(--radius-card)] border border-mist bg-white p-6 shadow-[var(--shadow-card)]">
-                  <h3 className="text-xl font-extrabold">{c.name}</h3>
+                  <h3 className="h-panel">{c.name}</h3>
                   {c.scope ? <p className="mt-2 text-slate">{c.scope}</p> : null}
                   <dl className="mt-4 grid grid-cols-[8rem_1fr] gap-x-4 gap-y-1.5">
                     <dt className="font-semibold text-slate">Issued by</dt>
@@ -164,10 +164,10 @@ export default async function QualityPage() {
       <section className="bg-spray" aria-labelledby="tender-heading">
         <div className="container-page grid gap-6 py-14 md:grid-cols-[1.5fr_1fr] md:items-center md:py-16">
           <div>
-            <h2 id="tender-heading" className="font-wide text-[1.6rem] leading-tight md:text-[2rem]">
+            <h2 id="tender-heading" className="h-sub">
               Buying for a tender or a large order?
             </h2>
-            <p className="mt-3 max-w-[60ch] text-lg text-slate">
+            <p className="mt-3 max-w-[60ch] lead text-slate">
               Send us the specification, standards and documents your tender asks for, and we will tell you what we can supply against each one.
             </p>
           </div>

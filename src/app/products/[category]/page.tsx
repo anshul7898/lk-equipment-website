@@ -49,7 +49,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
         lane={category.lane}
         image={imageSets[categoryCovers[category.slug]]?.[0]}
       >
-        <div className="mt-5 max-w-[64ch] space-y-4 text-lg text-foam">
+        <div className="mt-5 max-w-[64ch] space-y-4 lead text-foam">
           {category.intro.map((p) => (
             <p key={p}>{p}</p>
           ))}
@@ -76,13 +76,13 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
             <div className="container-page py-14 md:py-20">
               <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <h2 id={`${s.slug}-heading`} className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+                  <h2 id={`${s.slug}-heading`} className="h-section">
                     {s.name}
                   </h2>
-                  <p className="reveal mt-2 max-w-[60ch] text-lg text-slate">{s.summary}</p>
+                  <p className="reveal mt-2 max-w-[60ch] lead text-slate">{s.summary}</p>
                 </div>
                 {ownPage ? (
-                  <Link href={subcategoryHref(category.slug, s.slug)} className="group reveal inline-flex shrink-0 items-center gap-2 font-bold text-cyan-ink hover:underline">
+                  <Link href={subcategoryHref(category.slug, s.slug)} className="group reveal inline-flex shrink-0 items-center gap-2 font-semibold text-cyan-ink hover:underline">
                     {s.name}: {list.length} {list.length === 1 ? "product" : "products"}
                     <ArrowIcon className="h-4 w-4" />
                   </Link>

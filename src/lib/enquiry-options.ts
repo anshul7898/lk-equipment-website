@@ -1,7 +1,7 @@
 /**
  * Enquiry form options, field names and result states. Kept apart from the
  * Zod schema in enquiry-schema.ts so the browser bundle of the forms does not
- * include the validation library: validation runs on the server only.
+ * include the validation library. The field rules are in enquiry-rules.ts.
  */
 
 export const enquiryTypes = [

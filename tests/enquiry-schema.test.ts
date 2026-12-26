@@ -95,3 +95,29 @@ describe("enquirySchema", () => {
     assert.deepEqual(errorsOf({ ...base, company: "x".repeat(121) }), ["company"]);
   });
 });
+
+describe("field rules", () => {
+  it("rejects letters in a mobile number", () => {
+    assert.deepEqual(errorsOf({ ...base, mobile: "+917304185953FGFGHFGH" }), ["mobile"]);
+    assert.deepEqual(errorsOf({ ...base, mobile: "98765abc43210" }), ["mobile"]);
+  });
+
+  it("accepts names and cities in any script and rejects digits or symbols", () => {
+    for (const name of ["A. K. Patil", "Mary-Jane O'Neil", "आशा पाटील"]) {
+      assert.ok(enquirySchema.safeParse({ ...base, name }).success, name);
+    }
+    for (const name of ["12345", "@@@@", "Asha99", "-."]) assert.deepEqual(errorsOf({ ...base, name }), ["name"], name);
+    for (const city of ["Navi Mumbai", "Sector 62, Noida"]) assert.ok(enquirySchema.safeParse({ ...base, city }).success, city);
+    for (const city of ["440033", "!!"]) assert.deepEqual(errorsOf({ ...base, city }), ["city"], city);
+  });
+
+  it("rejects incomplete email addresses", () => {
+    for (const email of ["asha@example", "asha..p@example.com", "asha p@example.com"]) {
+      assert.deepEqual(errorsOf({ ...base, email }), ["email"], email);
+    }
+  });
+
+  it("counts a posted line break as one character", () => {
+    assert.ok(enquirySchema.safeParse({ ...base, details: `${"x".repeat(1000)}\r\n${"x".repeat(999)}` }).success);
+  });
+});

@@ -40,14 +40,14 @@ export default function ProjectsPage() {
         <div className="container-page py-16 md:py-20">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <h2 id="renders-heading" className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+              <h2 id="renders-heading" className="h-section">
                 Design renders
               </h2>
-              <p className="reveal mt-4 max-w-[62ch] text-lg text-slate">
+              <p className="reveal mt-4 max-w-[62ch] lead text-slate">
                 Layouts and 3D renders prepared by our design team for water park projects. These are designs, not photographs of finished sites.
               </p>
             </div>
-            <Link href="/videos#design-walkthroughs" className="group reveal inline-flex shrink-0 items-center gap-2 font-bold text-cyan-ink hover:underline">
+            <Link href="/videos#design-walkthroughs" className="group reveal inline-flex shrink-0 items-center gap-2 font-semibold text-cyan-ink hover:underline">
               Watch the 3D walkthroughs
               <ArrowIcon className="h-4 w-4" />
             </Link>

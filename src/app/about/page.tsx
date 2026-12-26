@@ -73,10 +73,10 @@ export default function AboutPage() {
 
       <section className="container-page grid gap-12 py-16 md:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-16" aria-labelledby="story-heading">
         <div>
-          <h2 id="story-heading" className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+          <h2 id="story-heading" className="h-accent h-section">
             Who we are
           </h2>
-          <div className="prose-lk mt-6 text-lg">
+          <div className="prose-lk mt-6">
             <p>
               L. K. Equipment was established in Nagpur in {site.founded}. We make and supply slides, swings, see-saws, merry-go-rounds, climbers and
               multiplay systems for playgrounds; FRP water slides, aqua play stations and rain dance setups for water parks; outdoor gym stations; and
@@ -99,7 +99,7 @@ export default function AboutPage() {
         </div>
         <aside aria-labelledby="facts-heading" className="reveal h-fit overflow-hidden rounded-[var(--radius-card)] border border-mist bg-white shadow-[var(--shadow-card)]">
           <LaneStripe className="h-1.5" />
-          <h2 id="facts-heading" className="no-reveal border-b border-mist px-6 py-4 text-xl font-extrabold">
+          <h2 id="facts-heading" className="no-reveal border-b border-mist px-6 py-4 h-panel">
             Company facts
           </h2>
           <dl className="divide-y divide-mist">
@@ -130,13 +130,13 @@ export default function AboutPage() {
       </figure>
 
       <section className="container-page py-16 md:py-24" aria-labelledby="offer-heading">
-        <h2 id="offer-heading" className="max-w-2xl font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+        <h2 id="offer-heading" className="max-w-2xl h-section">
           What we offer
         </h2>
         <ul className="reveal-group mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
           {offers.map((o) => (
             <li key={o.title} className="border-t-2 border-navy pt-5">
-              <h3 className="text-lg font-extrabold">{o.title}</h3>
+              <h3 className="h-card">{o.title}</h3>
               <p className="mt-2 text-slate">{o.text}</p>
             </li>
           ))}
@@ -146,10 +146,10 @@ export default function AboutPage() {
       <section className="bg-spray" aria-labelledby="team-heading">
         <div className="container-page grid gap-12 py-16 md:py-20 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 id="team-heading" className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+            <h2 id="team-heading" className="h-section">
               Our team
             </h2>
-            <p className="mt-5 max-w-[58ch] text-lg text-slate">
+            <p className="mt-5 max-w-[58ch] lead text-slate">
               The firm is led by {leader.name}, {leader.role}. Our team includes architects, designers, quality controllers and R&amp;D staff, with
               skilled and semi-skilled workers at our works.
             </p>
@@ -164,13 +164,13 @@ export default function AboutPage() {
             </div>
           </div>
           <div>
-            <h2 className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">Our product ranges</h2>
+            <h2 className="h-section">Our product ranges</h2>
             <ul className="reveal-group mt-6 divide-y divide-mist border-y border-mist">
               {categories.map((c) => (
                 <li key={c.slug} data-lane={c.lane} className="group relative flex items-center gap-4 py-4">
                   <span aria-hidden className="lane-bar h-8 w-1.5 shrink-0 rounded-full transition-[height] duration-300 ease-out-expo group-hover:h-12" />
                   <div className="min-w-0 flex-1">
-                    <Link href={categoryHref(c.slug)} className="text-lg font-extrabold after:absolute after:inset-0 after:content-[''] group-hover:underline">
+                    <Link href={categoryHref(c.slug)} className="h-card after:absolute after:inset-0 after:content-[''] group-hover:underline">
                       {c.name}
                     </Link>
                     <p className="text-slate">{c.summary}</p>

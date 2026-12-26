@@ -81,17 +81,17 @@ export default function ManufacturingPage() {
           </div>
         </div>
         <div>
-          <h2 id="works-heading" className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+          <h2 id="works-heading" className="h-accent h-section">
             Our premises
           </h2>
-          <p className="mt-5 max-w-[58ch] text-lg text-slate">
+          <p className="mt-5 max-w-[58ch] lead text-slate">
             The premises is divided into four units, each with its own job. It is connected to the highway, which helps us dispatch equipment on
             schedule by road or by cargo.
           </p>
           <ul className="reveal-group mt-8 grid gap-4 sm:grid-cols-2">
             {units.map((u) => (
               <li key={u.name} className="rounded-[var(--radius-card)] border border-mist bg-white p-5 shadow-[var(--shadow-card)]">
-                <h3 className="font-extrabold">{u.name}</h3>
+                <h3 className="font-bold">{u.name}</h3>
                 <p className="mt-1 text-slate">{u.text}</p>
               </li>
             ))}
@@ -111,10 +111,10 @@ export default function ManufacturingPage() {
 
       <section className="bg-spray" aria-labelledby="materials-heading">
         <div className="container-page py-16 md:py-20">
-          <h2 id="materials-heading" className="max-w-2xl font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+          <h2 id="materials-heading" className="max-w-2xl h-section">
             Materials we work with
           </h2>
-          <p className="mt-4 max-w-[60ch] text-lg text-slate">
+          <p className="mt-4 max-w-[60ch] lead text-slate">
             Each product page lists the materials of that item. Across the range, these are the main ones.
           </p>
           <TableScroll label="Materials used across the L. K. Equipment range" className="reveal mt-10 bg-white shadow-[var(--shadow-card)]">
@@ -148,10 +148,10 @@ export default function ManufacturingPage() {
       <section className="container-page py-16 md:py-24" aria-labelledby="design-heading">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:items-end">
           <div>
-            <h2 id="design-heading" className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+            <h2 id="design-heading" className="h-section">
               Design before fabrication
             </h2>
-            <p className="mt-5 max-w-[56ch] text-lg text-slate">
+            <p className="mt-5 max-w-[56ch] lead text-slate">
               Our team includes architects, designers and R&amp;D staff. For water parks and larger play areas they prepare layouts, drawings and 3D
               renders, so you can review the design before fabrication starts.
             </p>
@@ -183,8 +183,8 @@ export default function ManufacturingPage() {
       <section className="border-t border-mist" aria-label="Custom work, packing and support">
         <div className="container-page grid gap-12 py-16 md:grid-cols-2 md:py-20 md:gap-16">
           <div>
-            <h2 className="font-wide text-[1.6rem] leading-tight md:text-[2rem]">Custom and contract manufacturing</h2>
-            <p className="mt-4 max-w-[54ch] text-lg text-slate">
+            <h2 className="h-sub">Custom and contract manufacturing</h2>
+            <p className="mt-4 max-w-[54ch] lead text-slate">
               Sizes, colours and layouts can be adapted for each order. We also manufacture equipment to a design and specification that you
               supply.
             </p>
@@ -194,8 +194,8 @@ export default function ManufacturingPage() {
             </Link>
           </div>
           <div>
-            <h2 className="font-wide text-[1.6rem] leading-tight md:text-[2rem]">Packing, dispatch and support</h2>
-            <p className="mt-4 max-w-[54ch] text-lg text-slate">
+            <h2 className="h-sub">Packing, dispatch and support</h2>
+            <p className="mt-4 max-w-[54ch] lead text-slate">
               Packing is chosen to suit each item and the journey, and equipment is sent by road or by cargo. Our team supports installation on site,
               and after-sales support continues once the equipment is in use.
             </p>

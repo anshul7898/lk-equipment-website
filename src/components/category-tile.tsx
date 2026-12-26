@@ -65,12 +65,12 @@ export function CategoryTile({
         />
         <div>
           <span aria-hidden className="lane-bar block h-1.5 w-14 origin-left rounded-full transition-transform duration-500 ease-out-expo group-hover:scale-x-[1.8]" />
-          <Heading className={`mt-4 font-wide font-extrabold leading-tight ${large ? "text-[2rem] md:text-[2.75rem]" : "text-[1.6rem]"}`}>
+          <Heading className={`mt-4 ${large ? "h-section" : "h-sub"}`}>
             <Link href={categoryHref(category.slug)} className="after:absolute after:inset-0 after:content-['']">
               {category.name}
             </Link>
           </Heading>
-          <p className={`mt-2 text-foam ${large ? "max-w-[44ch] text-lg" : "max-w-[40ch]"}`}>{category.summary}</p>
+          <p className={`mt-2 text-foam ${large ? "lead max-w-[44ch]" : "max-w-[40ch]"}`}>{category.summary}</p>
         </div>
         <p className={`mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 ${wide ? "md:mt-0 md:shrink-0" : ""}`}>
           <span className="text-sm font-semibold text-foam">{count} products</span>

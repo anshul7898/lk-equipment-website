@@ -104,10 +104,10 @@ export default async function SubcategoryPage({ params }: PageProps<"/products/[
       {models.length ? (
         <section className="border-t border-mist bg-spray" aria-labelledby="catalogue-heading">
           <div className="container-page py-14 md:py-20">
-            <h2 id="catalogue-heading" className="font-wide text-[1.75rem] leading-tight md:text-[2.1rem]">
+            <h2 id="catalogue-heading" className="h-sub">
               {sub.name}: models in our printed catalogue
             </h2>
-            <p className="mt-3 max-w-[64ch] text-lg text-slate">
+            <p className="mt-3 max-w-[64ch] lead text-slate">
               Each model with its code and size as printed. Quote the model code in your enquiry. Select a picture to enlarge it.
             </p>
             {tiles.length ? (
@@ -117,7 +117,7 @@ export default async function SubcategoryPage({ params }: PageProps<"/products/[
             ) : null}
             {unpictured.length ? (
               <>
-                <h3 className="mb-3 mt-10 text-lg font-extrabold">Also in the catalogue, without a published picture</h3>
+                <h3 className="mb-3 mt-10 h-card">Also in the catalogue, without a published picture</h3>
                 <VariantsTable
                   table={{ caption: `${sub.name}: catalogue models without a published picture`, columns: ["Model code", "Model", "Size as printed"], rows: modelRows(unpictured) }}
                 />
@@ -136,7 +136,7 @@ export default async function SubcategoryPage({ params }: PageProps<"/products/[
       {siblings.length ? (
         <section className="border-t border-mist bg-spray" aria-labelledby="more-heading">
           <div className="container-page py-12 md:py-14">
-            <h2 id="more-heading" className="text-xl font-extrabold">
+            <h2 id="more-heading" className="h-panel">
               More {category.name.toLowerCase()}
             </h2>
             <ul className="mt-5 flex flex-wrap gap-2">

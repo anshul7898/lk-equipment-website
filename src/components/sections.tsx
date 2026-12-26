@@ -48,9 +48,9 @@ export function PageIntro({
         <div className="mt-10 flex gap-5 md:mt-14">
           {lane ? <span aria-hidden className="lane-bar intro-in w-2 shrink-0 rounded-full shadow-[0_0_28px_-2px_var(--lane)]" /> : null}
           <div className="min-w-0 max-w-[42rem]">
-            <h1 className="intro-in font-widest text-[clamp(2.15rem,3.4vw+1rem,3.9rem)] leading-[1.02] text-balance">{title}</h1>
+            <h1 className="intro-in h-page">{title}</h1>
             {lead ? (
-              <p className="intro-in mt-5 max-w-[60ch] text-lg text-foam" style={{ "--step": 1 } as CSSProperties}>
+              <p className="intro-in mt-5 max-w-[60ch] lead text-foam" style={{ "--step": 1 } as CSSProperties}>
                 {lead}
               </p>
             ) : null}
@@ -81,8 +81,8 @@ export function CtaBand({
       <LanePaths className="absolute inset-y-0 right-0 -z-10 hidden h-full w-[42%] md:block" />
       <div className="container-page py-16 md:py-24">
         <div className="max-w-[40rem] md:max-w-[54%]">
-          <h2 className="font-widest text-[clamp(1.9rem,2.6vw+1rem,3.1rem)] leading-[1.04]">{title}</h2>
-          <p className="mt-5 max-w-[56ch] text-lg text-foam">{text}</p>
+          <h2 className="h-cta">{title}</h2>
+          <p className="mt-5 max-w-[56ch] lead text-foam">{text}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href={primary.href} className="btn btn-primary">
               {primary.label}

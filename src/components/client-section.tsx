@@ -22,7 +22,7 @@ export function ClientShowcase({
     <section className="border-t border-mist bg-white" aria-labelledby="customers-heading">
       <div className="container-page py-16 md:py-24">
         <div className="grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end">
-          <h2 id="customers-heading" className="max-w-2xl font-wide text-[2rem] leading-tight md:text-[2.75rem]">
+          <h2 id="customers-heading" className="h-accent max-w-2xl h-section">
             Trusted by leading organisations
           </h2>
           <p className="max-w-[56ch] text-slate">{lead}</p>
@@ -36,7 +36,7 @@ export function ClientShowcase({
           <p className="max-w-[70ch] text-sm text-slate">
             Names and logos belong to their owners and are shown only to identify our customers. They do not imply an endorsement or partnership.
           </p>
-          <Link href="/clients" className="group inline-flex shrink-0 items-center gap-2 font-bold text-cyan-ink hover:underline">
+          <Link href="/clients" className="group inline-flex shrink-0 items-center gap-2 font-semibold text-cyan-ink hover:underline">
             All clients
             <ArrowIcon className="h-4 w-4" />
           </Link>

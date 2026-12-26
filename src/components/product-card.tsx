@@ -67,15 +67,15 @@ export function ProductCard({
       )}
       <span aria-hidden className="lane-bar h-1.5" />
       <div className="flex flex-1 flex-col p-5">
-        {product.categoryName ? <p className="mb-1 text-sm text-slate">{product.categoryName}</p> : null}
-        <Heading className="text-[1.15rem] font-extrabold leading-snug">
+        {product.categoryName ? <p className="mb-1.5 text-sm font-medium text-slate">{product.categoryName}</p> : null}
+        <Heading className="h-card">
           {/* The link covers the whole card; the visible arrow row below is part of its target area. */}
           <Link href={product.href} className="after:absolute after:inset-0 after:content-[''] group-hover:underline">
             {product.name}
           </Link>
         </Heading>
         <p className="mt-2 text-base text-slate">{product.summary}</p>
-        <span aria-hidden className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[0.95rem] font-bold text-cyan-ink">
+        <span aria-hidden className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[0.9375rem] font-semibold text-cyan-ink">
           View details
           <ArrowIcon className="h-4 w-4" />
         </span>

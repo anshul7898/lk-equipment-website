@@ -142,15 +142,15 @@ export default function HomePage() {
             Water park and playground equipment manufacturer in Nagpur, India
           </h1>
           {/* Two parallel sentences, set as a pair: the first heavy, the second light. Sized by width and height so the buttons stay above the fold on laptops. */}
-          <p className="mt-6 max-w-[12.58em] font-widest text-[clamp(2rem,min(5.2vw,7.6svh)+0.6rem,5.1rem)] leading-[0.98] tracking-[-0.015em] text-balance">
+          <p className="mt-6 max-w-[12.58em] h-display">
             <span className="hero-line font-extrabold">
               <span>Engineering exciting experiences.</span>
             </span>{" "}
-            <span className="hero-line font-normal text-white/90" style={{ "--line": 1 } as CSSProperties}>
-              <span>Building extraordinary play spaces.</span>
+            <span className="hero-line font-normal" style={{ "--line": 1 } as CSSProperties}>
+              <span className="text-water">Building extraordinary play spaces.</span>
             </span>
           </p>
-          <p className="hero-fade mt-6 max-w-[54ch] text-foam md:text-lg" style={{ "--step": 0 } as CSSProperties}>
+          <p className="hero-fade lead mt-6 max-w-[54ch] text-foam" style={{ "--step": 0 } as CSSProperties}>
             We design and manufacture FRP water slides, aqua play stations, multiplay systems, outdoor gyms and park furniture for resorts, schools,
             municipal parks and housing societies across India.
           </p>
@@ -168,7 +168,7 @@ export default function HomePage() {
               </span>
               <span className="leading-tight">
                 <span className="block text-sm font-medium text-foam">Or call us</span>
-                <span className="block font-extrabold text-yellow tabular underline decoration-yellow/0 decoration-2 underline-offset-4 transition-colors group-hover:decoration-yellow">
+                <span className="block font-bold text-yellow tabular underline decoration-yellow/0 decoration-2 underline-offset-4 transition-colors group-hover:decoration-yellow">
                   {site.phone.display}
                 </span>
               </span>
@@ -199,15 +199,15 @@ export default function HomePage() {
       <section className="container-page py-16 md:py-24" aria-labelledby="range-heading">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
-            <h2 id="range-heading" className="font-wide text-[2rem] leading-tight md:text-[2.75rem]">
+            <h2 id="range-heading" className="h-accent h-section">
               Much more than water slides
             </h2>
-            <p className="reveal mt-4 text-lg text-slate">
+            <p className="reveal mt-4 lead text-slate">
               Four product ranges, from single pieces to complete installations: equipment for water parks, children&apos;s playgrounds, open-air gyms
               and public seating.
             </p>
           </div>
-          <Link href="/products" className="group reveal inline-flex shrink-0 items-center gap-2 font-bold text-cyan-ink hover:underline">
+          <Link href="/products" className="group reveal inline-flex shrink-0 items-center gap-2 font-semibold text-cyan-ink hover:underline">
             See all {products.length} products
             <ArrowIcon className="h-4 w-4" />
           </Link>
@@ -226,7 +226,7 @@ export default function HomePage() {
           </li>
         </ul>
         <nav aria-labelledby="types-heading" className="reveal mt-12">
-          <h3 id="types-heading" className="text-lg font-extrabold">
+          <h3 id="types-heading" className="h-card">
             Find equipment by type
           </h3>
           <ul className="mt-4 flex flex-wrap gap-2.5">
@@ -246,10 +246,10 @@ export default function HomePage() {
       <section className="overflow-hidden bg-spray" aria-labelledby="featured-heading">
         <div className="container-page py-16 md:py-24">
           <div className="max-w-3xl">
-            <h2 id="featured-heading" className="font-wide text-[2rem] leading-tight md:text-[2.75rem]">
+            <h2 id="featured-heading" className="h-accent h-section">
               Featured equipment
             </h2>
-            <p className="reveal mt-4 text-lg text-slate">
+            <p className="reveal mt-4 lead text-slate">
               A selection from each range. Choose a range to narrow the list, then swipe or use the arrows to browse.
             </p>
           </div>
@@ -265,10 +265,10 @@ export default function HomePage() {
         <div className="container-page grid gap-12 py-16 md:py-24 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div>
             <span aria-hidden className="lane-bar block h-1.5 w-16 rounded-full" />
-            <h2 id="water-heading" className="mt-5 font-wide text-[2rem] leading-tight md:text-[2.75rem]">
+            <h2 id="water-heading" className="mt-5 h-section">
               From a single slide to a complete water park
             </h2>
-            <p className="reveal mt-5 max-w-[56ch] text-lg text-foam">
+            <p className="reveal mt-5 max-w-[56ch] lead text-foam">
               We design and build FRP water slides, aqua play stations and rain dance areas, and take on complete water parks as design only, design
               and build, or turnkey projects.
             </p>
@@ -313,24 +313,24 @@ export default function HomePage() {
             <Image src={workshop.src} alt={workshop.alt} fill sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" placeholder="blur" blurDataURL={workshop.blurDataURL} />
           </div>
           <div>
-            <h2 id="works-heading" className="font-wide text-[2rem] leading-tight md:text-[2.75rem]">
+            <h2 id="works-heading" className="h-accent h-section">
               Made at our works in Nagpur
             </h2>
-            <p className="reveal mt-5 max-w-[58ch] text-lg text-slate">
+            <p className="reveal mt-5 max-w-[58ch] lead text-slate">
               Our premises in Nagpur has its own units for manufacturing, quality checking and warehousing. Sizes, colours and layouts can be adapted
               for each order, and we also take on contract manufacturing.
             </p>
             <dl className="reveal mt-8 grid grid-cols-2 gap-6 border-y border-mist py-7">
               <div>
                 <dt className="sr-only">Premises</dt>
-                <dd className="font-widest text-[clamp(2.1rem,3vw+1rem,3.1rem)] font-extrabold leading-none">
+                <dd className="stat">
                   <CountUp value={20000} />
                 </dd>
                 <dd className="mt-2 text-slate">sq ft premises in Nagpur, with road access to the highway</dd>
               </div>
               <div>
                 <dt className="sr-only">Product range</dt>
-                <dd className="font-widest text-[clamp(2.1rem,3vw+1rem,3.1rem)] font-extrabold leading-none">
+                <dd className="stat">
                   <CountUp value={products.length} />
                 </dd>
                 <dd className="mt-2 text-slate">products across four ranges</dd>
@@ -362,10 +362,10 @@ export default function HomePage() {
       <section className="border-t border-mist bg-white" aria-labelledby="sectors-heading">
         <div className="container-page py-16 md:py-24">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h2 id="sectors-heading" className="max-w-2xl font-wide text-[2rem] leading-tight md:text-[2.75rem]">
+            <h2 id="sectors-heading" className="h-accent max-w-2xl h-section">
               Who we supply
             </h2>
-            <Link href="/clients" className="group inline-flex items-center gap-2 font-bold text-cyan-ink hover:underline">
+            <Link href="/clients" className="group inline-flex items-center gap-2 font-semibold text-cyan-ink hover:underline">
               Clients and industries
               <ArrowIcon className="h-4 w-4" />
             </Link>
@@ -378,7 +378,7 @@ export default function HomePage() {
                     <li key={slug} data-lane={categories.find((c) => c.slug === slug)?.lane} className="lane-bar h-1.5 w-6 rounded-full" />
                   ))}
                 </ul>
-                <h3 className="mt-4 text-lg font-extrabold">{s.name}</h3>
+                <h3 className="mt-4 h-card">{s.name}</h3>
                 <p className="mt-2 text-slate">{s.detail}</p>
               </li>
             ))}
@@ -392,7 +392,7 @@ export default function HomePage() {
       {/* Process */}
       <section className="bg-spray" aria-labelledby="process-heading">
         <div className="container-page py-16 md:py-24">
-          <h2 id="process-heading" className="max-w-2xl font-wide text-[2rem] leading-tight md:text-[2.75rem]">
+          <h2 id="process-heading" className="h-accent max-w-2xl h-section">
             How an order runs
           </h2>
           <div aria-hidden className="mt-10 hidden h-1 overflow-hidden rounded-full bg-mist lg:block">
@@ -403,12 +403,12 @@ export default function HomePage() {
               <li key={s.title} className="flex gap-4">
                 <span
                   aria-hidden
-                  className="font-widest tabular inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-cyan-ink text-xl font-extrabold text-cyan-ink"
+                  className="font-display tabular inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-cyan-ink text-lg font-bold text-cyan-ink"
                 >
                   {i + 1}
                 </span>
                 <div>
-                  <h3 className="text-lg font-extrabold">{s.title}</h3>
+                  <h3 className="h-card">{s.title}</h3>
                   <p className="mt-2 text-slate">{s.text}</p>
                 </div>
               </li>
@@ -423,10 +423,10 @@ export default function HomePage() {
           <VideoFacade id={featuredVideo.id} title={featuredVideo.title} thumbnail={videoThumbnails[featuredVideo.id]} />
         </div>
         <div>
-          <h2 id="video-heading" className="font-wide text-[2rem] leading-tight md:text-[2.5rem]">
+          <h2 id="video-heading" className="h-accent h-section">
             See our work on video
           </h2>
-          <p className="reveal mt-4 max-w-[52ch] text-lg text-slate">
+          <p className="reveal mt-4 max-w-[52ch] lead text-slate">
             Watch our company video, product videos and 3D walkthroughs of water park designs prepared by our team.
           </p>
           <Link href="/videos" className="btn btn-outline reveal mt-7">
@@ -440,10 +440,10 @@ export default function HomePage() {
       <section id="enquiry" className="border-t border-mist bg-white" aria-labelledby="enquiry-heading">
         <div className="container-page grid gap-12 py-16 md:py-24 lg:grid-cols-[1.6fr_1fr]">
           <div>
-            <h2 id="enquiry-heading" className="font-wide text-[2rem] leading-tight md:text-[2.75rem]">
+            <h2 id="enquiry-heading" className="h-accent h-section">
               Tell us about your project
             </h2>
-            <p className="mb-8 mt-4 max-w-[58ch] text-lg text-slate">
+            <p className="mb-8 mt-4 max-w-[58ch] lead text-slate">
               Describe the site and what you need. We will call you back to discuss it and send a quotation.
             </p>
             <Suspense fallback={<EnquiryForm kind="general" phone={site.phone} />}>
@@ -456,8 +456,8 @@ export default function HomePage() {
           >
             <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_100%_0%,rgb(11_90_143/0.7),transparent_70%)]" />
             <LaneStripe className="mb-7 h-1.5 w-16 overflow-hidden rounded-full" />
-            <h3 className="text-xl font-extrabold text-white">Prefer to talk?</h3>
-            <a href={telHref()} className="mt-3 block text-[1.3rem] font-extrabold min-[400px]:text-[1.5rem] sm:text-[1.7rem] leading-tight text-white tabular hover:underline">
+            <h3 className="h-panel text-white">Prefer to talk?</h3>
+            <a href={telHref()} className="mt-3 block font-display text-[1.3rem] font-bold tracking-tight min-[400px]:text-[1.5rem] sm:text-[1.7rem] leading-tight text-white tabular hover:underline">
               {site.phone.display}
             </a>
             <h3 className="mt-7 font-bold text-white">{site.office.label}</h3>

@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="container-page py-16 md:py-24">
-      <h1 className="intro-in font-widest text-[clamp(2.15rem,3.4vw+1rem,3.9rem)] leading-[1.02]">Page not found</h1>
-      <p className="mt-5 max-w-[60ch] text-lg text-slate">
+      <h1 className="intro-in h-page">Page not found</h1>
+      <p className="mt-5 max-w-[60ch] lead text-slate">
         This page has moved or no longer exists. If you followed a link to one of our old product pages, the product is likely in one of the ranges
         below.
       </p>
@@ -23,7 +23,7 @@ export default function NotFound() {
           <li key={c.slug} data-lane={c.lane}>
             <Link
               href={categoryHref(c.slug)}
-              className="card-lift group flex items-center gap-4 rounded-[var(--radius-card)] border border-mist bg-white px-5 py-4 text-lg font-extrabold shadow-[var(--shadow-card)]"
+              className="card-lift group flex items-center gap-4 rounded-[var(--radius-card)] border border-mist bg-white px-5 py-4 h-card shadow-[var(--shadow-card)]"
             >
               <span aria-hidden className="lane-bar h-8 w-1.5 shrink-0 rounded-full" />
               <span className="min-w-0 flex-1">{c.name}</span>

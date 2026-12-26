@@ -45,8 +45,8 @@ function VideoItem({ video, large }: { video: Video; large?: boolean }) {
         preload={large}
       />
       <div className={large ? "" : "mt-4"}>
-        <h3 className={large ? "font-wide text-[1.6rem] leading-tight md:text-[2rem]" : "text-lg font-extrabold leading-snug"}>{video.title}</h3>
-        <p className={`mt-2 text-slate ${large ? "text-lg" : ""}`}>{video.description}</p>
+        <h3 className={large ? "h-sub" : "h-card"}>{video.title}</h3>
+        <p className={`mt-2 text-slate ${large ? "lead" : ""}`}>{video.description}</p>
         <p className="mt-2 text-sm text-slate">
           Uploaded <time dateTime={video.uploadDate}>{formatDate(video.uploadDate)}</time>.{" "}
           <a href={`https://www.youtube.com/watch?v=${video.id}`} className="link" target="_blank" rel="noopener noreferrer">
@@ -85,7 +85,7 @@ export default function VideosPage() {
 
       <section className="border-t border-mist" aria-labelledby="product-heading">
         <div className="container-page py-16 md:py-20">
-          <h2 id="product-heading" className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+          <h2 id="product-heading" className="h-section">
             Product videos
           </h2>
           <ul className="reveal-group mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2">
@@ -98,10 +98,10 @@ export default function VideosPage() {
 
       <section id="design-walkthroughs" className="scroll-mt-24 bg-spray" aria-labelledby="design-heading">
         <div className="container-page py-16 md:py-20">
-          <h2 id="design-heading" className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+          <h2 id="design-heading" className="h-section">
             Water park design walkthroughs
           </h2>
-          <p className="reveal mt-4 max-w-[62ch] text-lg text-slate">
+          <p className="reveal mt-4 max-w-[62ch] lead text-slate">
             3D walkthroughs of water park designs prepared by our design team. They show designs, not recordings of finished parks.
           </p>
           <ul className="reveal-group mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

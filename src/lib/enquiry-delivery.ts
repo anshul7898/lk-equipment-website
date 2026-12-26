@@ -5,6 +5,8 @@
  */
 import { createTransport } from "nodemailer";
 
+import { enquiryEmailHtml, formatReceived } from "./enquiry-email.ts";
+
 export type EnquiryRecord = {
   reference: string;
   receivedAt: string;
@@ -71,14 +73,10 @@ const LABELS: [keyof EnquiryRecord, string][] = [
   ["page", "Sent from"],
 ];
 
-function escapeHtml(value: string) {
-  return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-}
-
 function rows(record: EnquiryRecord) {
   return LABELS.flatMap(([key, label]) => {
     const value = record[key];
-    return value ? [[label, String(value)] as const] : [];
+    return value ? [[label, key === "receivedAt" ? formatReceived(String(value)) : String(value)] as const] : [];
   });
 }
 
@@ -96,9 +94,7 @@ async function sendEmail(record: EnquiryRecord) {
     replyTo: record.email || undefined,
     subject: `${subject} [${record.reference}]`,
     text: lines.map(([k, v]) => `${k}: ${v}`).join("\n"),
-    html: `<table cellpadding="6" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">${lines
-      .map(([k, v]) => `<tr><th align="left" style="border-bottom:1px solid #ddd">${escapeHtml(k)}</th><td style="border-bottom:1px solid #ddd;white-space:pre-wrap">${escapeHtml(v)}</td></tr>`)
-      .join("")}</table>`,
+    html: enquiryEmailHtml(record),
   });
   return true;
 }

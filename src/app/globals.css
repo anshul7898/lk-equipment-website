@@ -26,24 +26,34 @@
   --color-green: #2eaa5b;
   --color-green-ink: #1e7b45;
 
+  /* Body copy that runs long (product descriptions, About) is a shade softer
+     than the headings: 10:1 on white. */
+  --color-ink: #24405c;
+
+  /* Type scale. Small and body sizes are fixed; headings and lead text grow
+     with the screen between a floor and a ceiling. Every fluid size adds a rem
+     part to its vw part, so browser zoom and the text size setting still
+     enlarge it (WCAG 1.4.4). */
   --text-sm: 0.875rem;
-  --text-sm--line-height: 1.45;
+  --text-sm--line-height: 1.55;
   --text-base: 1rem;
-  --text-base--line-height: 1.55;
+  --text-base--line-height: 1.65;
   --text-md: 1.0625rem;
-  --text-md--line-height: 1.6;
-  --text-lg: 1.3125rem;
-  --text-lg--line-height: 1.5;
-  --text-xl: 1.5rem;
-  --text-xl--line-height: 1.25;
-  --text-2xl: 2.25rem;
-  --text-2xl--line-height: 1.1;
-  --text-3xl: 3rem;
-  --text-3xl--line-height: 1.05;
-  --text-4xl: 3.75rem;
-  --text-4xl--line-height: 1.02;
-  --text-5xl: 4.5rem;
-  --text-5xl--line-height: 1;
+  --text-md--line-height: 1.65;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.3;
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-h3: clamp(1.25rem, 1.18rem + 0.3vw, 1.4375rem);
+  --text-h2-sm: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  --text-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem);
+  --text-cta: clamp(1.875rem, 1.35rem + 2.2vw, 3rem);
+  --text-product: clamp(1.875rem, 1.45rem + 1.8vw, 2.875rem);
+  --text-h1: clamp(2.125rem, 1.45rem + 2.7vw, 3.75rem);
+  /* The home headline also follows the screen height, so the buttons under it stay above the fold on laptops. */
+  --text-display: clamp(2.25rem, min(5.4vw, 8svh) + 0.6rem, 5.25rem);
+  --text-stat: clamp(2.25rem, 1.5rem + 2.8vw, 3.25rem);
 
   --radius-field: 8px;
   --radius-card: 14px;
@@ -61,66 +71,56 @@
   --shadow-lift: 0 2px 6px rgb(10 43 78 / 0.07), 0 26px 50px -22px rgb(10 43 78 / 0.45);
 }
 
-/* Arial sized to match Archivo's regular text while the web font loads (the values next/font computes for Archivo). */
+/* Arial sized to stand in for each family while its file loads, so lines wrap
+   the same before and after and nothing shifts. Regular and bold are separate
+   faces: one face without a weight range made browsers thicken regular Arial for
+   bold text, which set wider than the real bold. size-adjust is the measured
+   width of the web font against Arial (up to 549) and Arial Bold (550 up); the
+   overrides are the font's own line box divided by it, as next/font does. */
 @font-face {
-  font-family: "Archivo Fallback";
-  src: local("Arial");
-  ascent-override: 88.96%;
-  descent-override: 21.28%;
-  line-gap-override: 0%;
-  size-adjust: 98.7%;
-}
-
-/* The wide display face (.font-wide 120%, .font-widest 125%) sets about a
-   quarter wider than Arial, so with the fallback above a heading took one line
-   fewer until Archivo arrived, then grew and pushed the page down (a layout
-   shift of 0.11 on /projects on a slow connection). These fallbacks scale Arial
-   to the measured width of each weight, so headings wrap the same before and
-   after the font loads. The metric overrides keep Archivo's line box; next/font
-   divides them by size-adjust in the same way. */
-@font-face {
-  font-family: "Archivo Wide Fallback";
+  font-family: "Inter Fallback";
   src: local("Arial"), local("ArialMT");
   font-weight: 100 549;
-  size-adjust: 122%;
-  ascent-override: 72%;
-  descent-override: 17.2%;
+  size-adjust: 108.2%;
+  ascent-override: 89.5%;
+  descent-override: 22.3%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Archivo Wide Fallback";
+  font-family: "Inter Fallback";
   src: local("Arial Bold"), local("Arial-BoldMT");
   font-weight: 550 900;
-  size-adjust: 123.5%;
-  ascent-override: 71.1%;
-  descent-override: 17%;
+  size-adjust: 103%;
+  ascent-override: 94.1%;
+  descent-override: 23.4%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Archivo Widest Fallback";
+  font-family: "Jakarta Fallback";
   src: local("Arial"), local("ArialMT");
   font-weight: 100 549;
-  size-adjust: 127.5%;
-  ascent-override: 68.9%;
-  descent-override: 16.5%;
+  size-adjust: 106%;
+  ascent-override: 97.9%;
+  descent-override: 20.9%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Archivo Widest Fallback";
+  font-family: "Jakarta Fallback";
   src: local("Arial Bold"), local("Arial-BoldMT");
   font-weight: 550 900;
-  size-adjust: 128.5%;
-  ascent-override: 68.3%;
-  descent-override: 16.3%;
+  size-adjust: 101.2%;
+  ascent-override: 102.6%;
+  descent-override: 21.9%;
   line-gap-override: 0%;
 }
 
 @theme inline {
-  /* The extended-Latin face comes first: its unicode-range limits it to letters the main face lacks (see layout.tsx). */
-  --font-sans: var(--font-archivo-ext), var(--font-archivo), "Archivo Fallback", ui-sans-serif, system-ui, sans-serif;
+  /* Each extended-Latin face comes first: its unicode-range limits it to characters the main face lacks (see layout.tsx). */
+  --font-sans: var(--font-inter-ext), var(--font-inter), "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta-ext), var(--font-jakarta), "Jakarta Fallback", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -191,15 +191,18 @@
   body {
     font-family: var(--font-sans);
     font-size: var(--text-md);
-    line-height: 1.6;
+    line-height: var(--text-md--line-height);
     font-feature-settings: "kern";
   }
 
+  /* Headings without a size class of their own. */
   h1,
   h2,
-  h3 {
-    font-weight: 800;
-    font-variation-settings: "wdth" 112;
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.3;
     letter-spacing: -0.012em;
     text-wrap: balance;
     /* Display words are wide. "anywhere" (unlike break-word) also lowers the
@@ -208,8 +211,15 @@
     overflow-wrap: anywhere;
   }
 
-  h4 {
-    font-weight: 700;
+  strong,
+  b {
+    font-weight: 650;
+  }
+
+  ::placeholder {
+    /* 4.9:1 on white: visibly lighter than typed text, still readable. */
+    color: #5f7488;
+    opacity: 1;
   }
 
   p {
@@ -249,22 +259,138 @@
     }
   }
 
-  /* The wide display face makes single words very long (one 5-digit group of
-     the phone number is about 10em). "anywhere" lets such a word break, and lowers
-     the minimum width of whatever holds it, so the page still fits a phone at
-     200% text size. Words that fit are never split. */
-  .font-wide {
-    font-family: var(--font-archivo-ext), var(--font-archivo), "Archivo Wide Fallback", ui-sans-serif, system-ui, sans-serif;
-    font-variation-settings: "wdth" 120;
+  /* Heading levels. Each is one class, used on every page, so a level looks the
+     same everywhere. Utility classes still override colour and spacing. */
+  .h-display,
+  .h-page,
+  .h-product,
+  .h-section,
+  .h-cta,
+  .h-sub,
+  .h-panel,
+  .h-card,
+  .stat,
+  .font-display {
+    font-family: var(--font-display);
     overflow-wrap: anywhere;
   }
 
-  .font-widest {
-    font-family: var(--font-archivo-ext), var(--font-archivo), "Archivo Widest Fallback", ui-sans-serif, system-ui, sans-serif;
-    font-variation-settings: "wdth" 125;
-    overflow-wrap: anywhere;
+  /* The home headline */
+  .h-display {
+    font-size: var(--text-display);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
   }
 
+  /* Page titles */
+  .h-page {
+    font-size: var(--text-h1);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  /* Product names at the top of their own page */
+  .h-product {
+    font-size: var(--text-product);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.026em;
+    text-wrap: balance;
+  }
+
+  /* Main sections of a page */
+  .h-section {
+    font-size: var(--text-h2);
+    font-weight: 750;
+    line-height: 1.16;
+    letter-spacing: -0.024em;
+    text-wrap: balance;
+  }
+
+  /* The closing call to action */
+  .h-cta {
+    font-size: var(--text-cta);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+
+  /* Sections within a page, such as those on a product page */
+  .h-sub {
+    font-size: var(--text-h2-sm);
+    font-weight: 750;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  /* Panel and box headings */
+  .h-panel {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.015em;
+  }
+
+  /* Card and list item headings */
+  .h-card {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 1.36;
+    letter-spacing: -0.012em;
+  }
+
+  /* Large figures */
+  .stat {
+    font-size: var(--text-stat);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  /* Introductory paragraph under a heading */
+  .lead {
+    font-size: var(--text-lead);
+    line-height: 1.7;
+  }
+
+  /* A short rule in the four gelcoat colours under a main section heading. */
+  .h-accent::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 0.25rem;
+    margin-top: 1rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-cyan) 25%, var(--color-yellow) 25% 50%, var(--color-red) 50% 75%, var(--color-green) 75%);
+    print-color-adjust: exact;
+  }
+
+  /* Water-coloured text, used once: the second line of the home headline, on
+     the dark hero. The palest to the deepest stop are all above 6:1 there. */
+  .text-water {
+    background-image: linear-gradient(95deg, #e4f5fd 0%, #9fe0fb 45%, #46c5f5 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    /* The fill only reaches the box, so it has to include the descenders. */
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+
+  @media (forced-colors: active) {
+    .text-water {
+      background-image: none;
+      color: CanvasText;
+    }
+  }
+
+  /* Figures of equal width, for numbers only: Inter also widens hyphens with
+     this, so model codes are left proportional. */
   .tabular {
     font-variant-numeric: tabular-nums;
   }
@@ -277,9 +403,10 @@
     gap: 0.5rem;
     min-height: 3rem;
     border-radius: 999px;
-    font-weight: 700;
+    font-weight: 600;
     font-size: var(--text-base);
-    line-height: 1.2;
+    line-height: 1.25;
+    letter-spacing: -0.006em;
     text-align: center;
     text-decoration: none;
     /* A transparent border keeps every button outlined in Windows high
@@ -351,8 +478,10 @@
     border-radius: 999px;
     background: #fff;
     color: var(--color-navy);
-    font-weight: 650;
-    line-height: 1.2;
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.006em;
     transition:
       background-color 180ms ease,
       border-color 180ms ease,
@@ -434,12 +563,14 @@
   /* Form fields */
   .field-label {
     display: block;
-    font-weight: 700;
+    font-weight: 600;
     font-size: var(--text-base);
-    margin-bottom: 0.375rem;
+    line-height: 1.45;
+    margin-bottom: 0.4rem;
   }
 
   .field-hint {
+    font-size: var(--text-sm);
     font-weight: 400;
     color: var(--color-slate);
   }
@@ -479,6 +610,7 @@
     color: var(--color-red-ink);
     font-size: var(--text-sm);
     font-weight: 600;
+    line-height: 1.5;
   }
 
   textarea.field-input {
@@ -496,16 +628,20 @@
 
   /* Long-form text */
   .prose-lk > * + * {
-    margin-top: 1rem;
+    margin-top: 1.1em;
   }
 
   .prose-lk {
-    max-width: 68ch;
+    max-width: 66ch;
+    color: var(--color-ink);
+    font-size: var(--text-lead);
+    line-height: 1.75;
   }
 
   .prose-lk h2 {
-    font-size: var(--text-xl);
-    line-height: 1.25;
+    color: var(--color-navy);
+    font-size: var(--text-h3);
+    line-height: 1.32;
     margin-top: 2.25rem;
   }
 
@@ -623,9 +759,9 @@
     border-top: 1px solid var(--color-mist);
     padding-top: 0.625rem;
     color: var(--color-navy);
-    font-size: 0.8125rem;
+    font-size: var(--text-sm);
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.4;
     text-align: center;
     text-wrap: balance;
   }
@@ -633,10 +769,6 @@
   @media (min-width: 40rem) {
     .client-card {
       padding: 1rem 1rem 0.875rem;
-    }
-
-    .client-card-name {
-      font-size: 0.875rem;
     }
   }
 
@@ -758,8 +890,8 @@
   .hero-line {
     overflow: hidden;
     /* Room for descenders inside the clipping box. */
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
   }
 
   .hero-line > span {

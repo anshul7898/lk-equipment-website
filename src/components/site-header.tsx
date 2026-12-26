@@ -26,7 +26,7 @@ export function SiteHeader() {
         </Link>
         <HeaderNav productMenu={productMenu} companyLinks={companyLinks} primaryLinks={primaryLinks} />
         <div className="ml-auto flex items-center gap-3">
-          <a href={telHref()} className="hidden items-center gap-2 whitespace-nowrap font-bold tabular hover:underline xl:inline-flex">
+          <a href={telHref()} className="hidden items-center gap-2 whitespace-nowrap font-semibold tabular hover:underline xl:inline-flex">
             <PhoneIcon />
             {site.phone.display}
           </a>

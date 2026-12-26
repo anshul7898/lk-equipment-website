@@ -23,13 +23,13 @@ export default function ClientsPage() {
       />
 
       <section className="container-page py-16 md:py-20" aria-labelledby="industries-heading">
-        <h2 id="industries-heading" className="max-w-2xl font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+        <h2 id="industries-heading" className="h-accent max-w-2xl h-section">
           Industries we serve
         </h2>
         <ul className="reveal-group mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {sectors.map((s) => (
             <li key={s.name} className="flex flex-col rounded-[var(--radius-card)] border border-mist bg-white p-6 shadow-[var(--shadow-card)]">
-              <h3 className="text-lg font-extrabold">{s.name}</h3>
+              <h3 className="h-card">{s.name}</h3>
               <p className="mt-2 text-slate">{s.detail}</p>
               <ul className="mt-auto flex flex-wrap gap-2 pt-5" aria-label={`Product ranges for ${s.name.toLowerCase()}`}>
                 {s.categories.map((slug) => {
@@ -55,7 +55,7 @@ export default function ClientsPage() {
       <section className="bg-spray" aria-labelledby="clients-heading">
         <div className="container-page py-16 md:py-20">
           <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
-            <h2 id="clients-heading" className="font-wide text-[1.9rem] leading-tight md:text-[2.4rem]">
+            <h2 id="clients-heading" className="h-section">
               Organisations we have supplied
             </h2>
             <p className="max-w-[60ch] text-slate">
@@ -66,11 +66,11 @@ export default function ClientsPage() {
           <ul className="client-grid mt-10" aria-label="Customers shown in our company profile">
             <ClientCards clients={showcaseClients} />
           </ul>
-          <p className="mt-14 text-lg font-extrabold">All organisations, by sector</p>
+          <p className="mt-14 h-card">All organisations, by sector</p>
           <div className="mt-6 columns-1 gap-5 md:columns-2 lg:columns-3">
             {clientGroups.map((g) => (
               <section key={g.sector} className="mb-5 break-inside-avoid rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]" aria-labelledby={`group-${slugify(g.sector)}`}>
-                <h3 id={`group-${slugify(g.sector)}`} className="text-lg font-extrabold">
+                <h3 id={`group-${slugify(g.sector)}`} className="h-card">
                   {g.sector}
                 </h3>
                 <p className="text-sm text-slate">{g.note}</p>

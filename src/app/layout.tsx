@@ -14,41 +14,50 @@ import { site } from "@/lib/site";
 import "./globals.css";
 
 /**
- * Archivo (SIL Open Font License), self-hosted. The Google Fonts files carry
- * the full weight (100-900) and width (62-125%) ranges; the site only uses
- * weights 400-800 and widths 100-125% (.font-wide and .font-widest in
- * globals.css), so the files in ./fonts are cut to those ranges, which makes
- * the preloaded file a third smaller with identical letterforms. To rebuild
- * them, see "Fonts" in README.md. Keep new styles inside these ranges.
+ * Two families (SIL Open Font License, licence files in ./fonts), self-hosted:
+ * Plus Jakarta Sans for headings and Inter for text and controls. The files are
+ * the Fontsource latin and latin-ext subsets cut to weights 400 to 800, which
+ * keeps the two preloaded files at about 55 KB together. To rebuild them, see
+ * "Fonts" in README.md. The fallback faces that hold the layout while they load
+ * are in globals.css, so next/font adjusts nothing here.
  */
-const archivo = localFont({
-  src: "./fonts/archivo-latin.woff2",
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
   weight: "400 800",
-  declarations: [{ prop: "font-stretch", value: "100% 125%" }],
-  variable: "--font-archivo",
+  variable: "--font-inter",
   display: "swap",
-  // The automatic fallback would be measured at this file's default instance (SemiBold); "Archivo Fallback" in
-  // globals.css keeps the metrics measured for regular text, so the swap from Arial moves no more text than before.
+  adjustFontFallback: false,
+});
+
+const jakarta = localFont({
+  src: "./fonts/jakarta-latin.woff2",
+  weight: "400 800",
+  variable: "--font-jakarta",
+  display: "swap",
   adjustFontFallback: false,
 });
 
 /**
  * Accented Latin letters beyond Western European ones (for example in a name
- * typed into a form). Listed before the main face, but its unicode-range means
- * it downloads only when such a letter is on the page; not preloaded.
+ * typed into a form) and the rupee sign. Listed before the main faces, but
+ * their unicode-range means they download only when such a character is on
+ * the page; not preloaded.
  */
-const archivoExtended = localFont({
-  src: "./fonts/archivo-latin-ext.woff2",
+const interExt = localFont({
+  src: "./fonts/inter-latin-ext.woff2",
   weight: "400 800",
-  declarations: [
-    { prop: "font-stretch", value: "100% 125%" },
-    {
-      prop: "unicode-range",
-      value:
-        "U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF",
-    },
-  ],
-  variable: "--font-archivo-ext",
+  declarations: [{ prop: "unicode-range", value: "U+100-130,U+132-148,U+14A-151,U+154-1C3,U+1C5-254,U+256-27B,U+27E-284,U+286-290,U+292-2A4,U+2A6-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1D00-1DBF,U+1E00-1E9B,U+1E9D-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20AF,U+20B1-20B5,U+20B8-20BA,U+20BC-20BF,U+2113,U+2C7C,U+2C7F,U+A7FF" }],
+  variable: "--font-inter-ext",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
+
+const jakartaExt = localFont({
+  src: "./fonts/jakarta-latin-ext.woff2",
+  weight: "400 800",
+  declarations: [{ prop: "unicode-range", value: "U+100-130,U+132-148,U+14A-151,U+154-17E,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1CC,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2C7,U+2DD,U+1E08-1E09,U+1E0C-1E0F,U+1E14-1E17,U+1E1C-1E1D,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E2E-1E2F,U+1E36-1E37,U+1E3A-1E3B,U+1E42-1E49,U+1E4C-1E53,U+1E5A-1E5B,U+1E5E-1E69,U+1E6C-1E6F,U+1E78-1E7B,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20AB,U+20AD-20AE,U+20B1-20B5,U+20B8-20BA,U+20BC-20BF,U+2113" }],
+  variable: "--font-jakarta-ext",
   display: "swap",
   preload: false,
   adjustFontFallback: false,
@@ -89,7 +98,7 @@ const legacyStyles = `if(!window.CSSLayerBlockRule){var l=document.createElement
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${archivo.variable} ${archivoExtended.variable} antialiased`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en-IN" className={`${inter.variable} ${interExt.variable} ${jakarta.variable} ${jakartaExt.variable} antialiased`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: legacyStyles }} />
       </head>

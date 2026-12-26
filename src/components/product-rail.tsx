@@ -98,7 +98,7 @@ export function ProductRail({ items, categories }: { items: RailItem[]; categori
         <li className="flex w-[60%] shrink-0 snap-start items-center sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] xl:w-[calc((100%-3.75rem)/4)]">
           <Link
             href={filter === "all" ? "/products" : `/products/${filter}`}
-            className="group flex h-full min-h-48 w-full flex-col justify-end rounded-[var(--radius-card)] border-2 border-dashed border-mist p-6 font-wide text-xl font-extrabold leading-tight transition-colors hover:border-navy"
+            className="group flex h-full min-h-48 w-full flex-col justify-end rounded-[var(--radius-card)] border-2 border-dashed border-mist p-6 h-panel transition-colors hover:border-navy"
           >
             {filter === "all" ? "See the full range" : `All ${options.find((o) => o.value === filter)?.label.toLowerCase()}`}
             <span className="mt-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy text-white">
