@@ -1,3 +1,4 @@
+import { OfficeLink } from "@/components/office-link";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 
@@ -26,11 +27,13 @@ export async function SiteFooter() {
           <Logo tone="light" />
           <p className="lead mt-5 max-w-sm">{site.tagline}.</p>
           <address className="mt-5 not-italic">
-            {site.office.lines.map((l) => (
-              <span key={l} className="block">
-                {l}
-              </span>
-            ))}
+            <OfficeLink className="block">
+              {site.office.lines.map((l) => (
+                <span key={l} className="block">
+                  {l}
+                </span>
+              ))}
+            </OfficeLink>
           </address>
           <p className="mt-4 text-sm">GSTIN {site.gstin}</p>
           <a

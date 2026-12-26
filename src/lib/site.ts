@@ -71,6 +71,10 @@ export function whatsappHref(message: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
+export function officeMapsHref() {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.office.mapQuery)}`;
+}
+
 export function absoluteUrl(path: string) {
   return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
 }

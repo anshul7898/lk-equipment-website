@@ -1,3 +1,4 @@
+import { OfficeLink } from "@/components/office-link";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -126,7 +127,7 @@ export default function AboutPage() {
             blurDataURL={office.blurDataURL}
           />
         </div>
-        <figcaption className="mt-3 text-slate">Our office at Rajat Hills, Amravati Road, Nagpur.</figcaption>
+        <figcaption className="mt-3 text-slate">Our office at <OfficeLink className="link">Rajat Hills, Amravati Road, Nagpur</OfficeLink>.</figcaption>
       </figure>
 
       <section className="container-page py-16 md:py-24" aria-labelledby="offer-heading">

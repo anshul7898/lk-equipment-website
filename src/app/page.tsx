@@ -1,3 +1,4 @@
+import { OfficeLink } from "@/components/office-link";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense, type CSSProperties } from "react";
@@ -462,11 +463,13 @@ export default function HomePage() {
             </a>
             <h3 className="mt-7 font-bold text-white">{site.office.label}</h3>
             <address className="mt-1 not-italic">
-              {site.office.lines.map((l) => (
-                <span key={l} className="block">
-                  {l}
-                </span>
-              ))}
+              <OfficeLink className="block">
+                {site.office.lines.map((l) => (
+                  <span key={l} className="block">
+                    {l}
+                  </span>
+                ))}
+              </OfficeLink>
             </address>
             <Link href="/contact" className="link-light mt-5 inline-block font-semibold">
               Directions and other contact details

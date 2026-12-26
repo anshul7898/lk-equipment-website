@@ -1,6 +1,7 @@
 import { ClientShowcase } from "@/components/client-section";
 import Link from "next/link";
 
+import { OfficeLink } from "@/components/office-link";
 import { PageIntro } from "@/components/sections";
 import { analyticsEnabled } from "@/lib/analytics";
 import { pageMetadata } from "@/lib/seo";
@@ -12,17 +13,15 @@ export const metadata = pageMetadata({
   path: "/privacy-policy",
 });
 
-const LAST_UPDATED = "24 December 2026";
-
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <PageIntro crumbs={[{ href: "/privacy-policy", label: "Privacy policy" }]} title="Privacy policy" lead={`Last updated ${LAST_UPDATED}.`} />
+      <PageIntro crumbs={[{ href: "/privacy-policy", label: "Privacy policy" }]} title="Privacy policy" />
 
       <section className="container-page py-14 md:py-20">
         <div className="prose-lk text-md">
           <p>
-            This policy explains what happens to the details you send to {site.name}, {site.office.lines.join(", ")}, through this website.
+            This policy explains what happens to the details you send to {site.name}, <OfficeLink className="link">{site.office.lines.join(", ")}</OfficeLink>, through this website.
           </p>
 
           <h2>What we collect</h2>

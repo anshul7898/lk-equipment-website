@@ -1,3 +1,4 @@
+import { OfficeLink } from "@/components/office-link";
 import { ClientShowcase } from "@/components/client-section";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -70,12 +71,14 @@ export default function ContactPage() {
           <div>
             <h2 className="h-panel">{site.office.label}</h2>
             <address className="mt-2 not-italic text-slate">
-              <span className="block">{site.name}</span>
-              {site.office.lines.map((l) => (
-                <span key={l} className="block">
-                  {l}
-                </span>
-              ))}
+              <OfficeLink className="block">
+                <span className="block">{site.name}</span>
+                {site.office.lines.map((l) => (
+                  <span key={l} className="block">
+                    {l}
+                  </span>
+                ))}
+              </OfficeLink>
             </address>
             <a href={mapsDirectionsHref()} className="group mt-2 inline-flex items-center gap-2 font-semibold text-cyan-ink hover:underline" target="_blank" rel="noopener noreferrer">
               Get directions<span className="sr-only"> on Google Maps (opens in a new tab)</span>

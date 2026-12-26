@@ -10,16 +10,15 @@ browsers and user settings were **emulated** in that browser. No physical phone,
 tablet, TV, other browser engine or screen reader was used. Section 9 lists what
 still needs a real device.
 
-Test date: 24 and 25 December 2026. The final run of every check in this report
-was on commit `6a76374` (25 December) plus two fixes from this audit (the hero
-width in `em` and wrapping phone numbers, see section 2). That code includes the
-customer logo row added by the performance session. The printed-catalogue pages
-being added at the same time (new models and `/products/park-furniture/*` pages)
-were not part of this run; see section 9.
+Test dates: 24 to 26 December 2026. The final run of every check in this report
+was on commit `6f9770b`, which includes the customer logo row, the printed
+catalogue (101 sitemap paths) and the fixes from this audit. A site-wide
+typography change started on 26 December, after this run, and is not covered;
+see section 9.
 
 ## 1. Pages audited
 
-- **Automated rules (axe):** every page in the sitemap plus the 404 page: 84
+- **Automated rules (axe):** every page in the sitemap plus the 404 page: 101
   paths, each at phone (390 x 844) and desktop (1440 x 900) size, plus open states: the
   mobile menu, the products dropdown, the photo viewer, and the contact form showing
   errors.
@@ -55,7 +54,7 @@ Layout and responsiveness
   line fewer until Archivo loaded, then grew and pushed the page down (layout
   shift 0.109 on `/projects` on slow 3G). New fallbacks scale Arial to the
   measured width of each weight. The hero box is now in `em` instead of `ch`,
-  because `ch` changes with the font. Now 279 of 280 wide headings keep their
+  because `ch` changes with the font. Now 281 of 282 wide headings keep their
   height when the font loads (the one exception is a card that stretches to the
   height of its neighbours in the home product rail).
 - All three data tables (specifications, variants, materials) sit in one shared
@@ -195,22 +194,22 @@ WebKit through Playwright. Those runs are not repeated or confirmed here.
 ## 6. WCAG 2.2 AA checks
 
 Automated (axe-core 4.14.1, tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa and
-best-practice) on the final build: **0 violations** on 84 paths at 390 and 1440 px plus the open states, measured on the resting page (1.5 s after scrolling, so fades have finished). axe left 173 page states "needing review" for contrast, because the text sits on a photo or gradient it cannot measure; those were measured from pixels (see the second row of the next table).
+best-practice) on the final build: **0 violations** on 101 paths at 390 and 1440 px plus the open states, measured on the resting page (1.5 s after scrolling, so fades have finished). axe left 207 page states "needing review" for contrast, because the text sits on a photo or gradient it cannot measure; those were measured from pixels (see the second row of the next table).
 
 Automated checks written for this audit:
 
 | Criterion | Check | Result |
 | --- | --- | --- |
 | 1.4.3 Contrast (minimum) | Every text and background pair on key pages, computed from rendered colours | All pass: 28 distinct pairs, lowest 5.48:1 |
-| 1.4.3, text over photos and gradients | Every element axe could not decide: the text and its underline are hidden, the area behind each line of text is captured, and the text colour is compared with every pixel. The result is the 2nd-worst percentile, so a few stray pixels do not decide it | Pass: 978 elements on 84 paths at 390 and 1440 px, 0 below the required ratio; lowest 5.26:1 |
-| 1.4.3, at rest after scrolling | Opacity of every text element fully on screen, at each scroll position after scrolling stops | Pass: 0 faded items at 545 resting positions on 10 templates at 390 and 1440 px (measured 1.1 s after each scroll stops, opacity counted through all parents) |
+| 1.4.3, text over photos and gradients | Every element axe could not decide: the text and its underline are hidden, the area behind each line of text is captured, and the text colour is compared with every pixel. The result is the 2nd-worst percentile, so a few stray pixels do not decide it | Pass: 978 elements on 14 templates at 390 and 1440 px, 0 below the required ratio; lowest 5.26:1 |
+| 1.4.3, at rest after scrolling | Opacity of every text element fully on screen, at each scroll position after scrolling stops | Pass: 0 faded items at 585 resting positions on 10 templates at 390 and 1440 px (measured 1.1 s after each scroll stops, opacity counted through all parents) |
 | 1.4.4 Resize text | Browser font size at 200% | Pass at 768 and 1280 px (0 failures on 16 templates). Also tried on phones, beyond the AA requirement: every template fits a 390 px phone at 200% text; at 320 px see section 9 |
 | 1.4.10 Reflow | No sideways scroll at 320 px and up; at 280 px too | Pass: 0 failures at all 17 sizes from 280 px to 3840 px on 16 templates (customer-row captions excluded, see section 3) |
 | 1.4.11 Non-text contrast | Focus ring, field borders, selected states | Pass |
 | 1.4.12 Text spacing | WCAG spacing overrides at 320 to 1280 px | Pass: 0 failures at 320, 390, 768 and 1280 px on 16 templates |
 | 1.4.13 Content on hover or focus | Dropdowns open on click or Enter (not on hover), close with Escape or when focus leaves | Pass. One open point: see section 9 (gallery hover captions) |
-| 2.1.1 Keyboard, 2.1.2 No keyboard trap | Tab through every stop on 16 templates, in 3 profiles | Pass: 4,263 focus stops on 16 templates in 3 profiles (390 phone, 1440 desktop, 1920 TV-size), 0 failures |
-| 2.4.7 Focus visible, 2.4.11 Focus not obscured | Every stop shows the ring, and none is under the sticky header or bottom bar | Pass: 4,263 focus stops on 16 templates in 3 profiles (390 phone, 1440 desktop, 1920 TV-size), 0 failures |
+| 2.1.1 Keyboard, 2.1.2 No keyboard trap | Tab through every stop on 16 templates, in 3 profiles | Pass: 4,434 focus stops on 16 templates in 3 profiles (390 phone, 1440 desktop, 1920 TV-size), 0 failures |
+| 2.4.7 Focus visible, 2.4.11 Focus not obscured | Every stop shows the ring, and none is under the sticky header or bottom bar | Pass: 4,434 focus stops on 16 templates in 3 profiles (390 phone, 1440 desktop, 1920 TV-size), 0 failures |
 | 2.5.8 Target size (minimum) | Every link, button and field on 14 templates at 390 and 1440 px: at least 24 x 24 px, or spaced so a 24 px circle touches no other target (links in sentences exempt). The check was confirmed to catch planted 10 px buttons | Pass (28 of 28) |
 | 2.2.2 Pause, stop, hide | The moving customer row: the pause button is visible, named and 44 px tall; Enter pauses and Space resumes; the duplicate copy is hidden and has no focus stops; reduced motion shows a still row | Pass (13 of 13, at 390 and 1440 px) |
 | 2.3.3 Animation from interactions | Reduced motion: no running animations or transitions | Pass: no animations or transitions run, smooth scrolling off |
@@ -260,21 +259,23 @@ Measured as a mid-range phone (390 x 844 at 2x, 4x CPU slowdown) on Chrome's "Fa
 
 | Page | Largest paint | Layout shift | HTML | JS | CSS | Images | Font | Requests |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Home | 1.76 s | 0 | 41 KB | 165 KB | 15 KB | 214 KB | 58 KB | 23 |
-| Products | 1.65 s | 0 | 49 KB | 166 KB | 15 KB | 272 KB | 58 KB | 26 |
-| Product page (multilane racer slide) | 1.72 s | 0 | 25 KB | 172 KB | 15 KB | 80 KB | 58 KB | 30 |
-| Projects | 2.28 s | 0.058 | 41 KB | 154 KB | 15 KB | 1,151 KB | 58 KB | 46 |
-| Contact | 1.56 s | 0 | 21 KB | 166 KB | 15 KB | 0 KB | 58 KB | 17 |
+| Home | 1.76 to 3.41 s | 0 | 41 KB | 165 KB | 15 KB | 214 KB | 58 KB | 23 |
+| Products | 1.65 to 2.98 s | 0 | 57 KB | 166 KB | 15 KB | 272 KB | 58 KB | 26 |
+| Product page (multilane racer slide) | 1.72 to 2.29 s | 0 | 25 KB | 175 KB | 15 KB | 80 KB | 58 KB | 31 |
+| Projects | 2.28 to 2.55 s | 0 | 34 KB | 154 KB | 15 KB | 1,463 KB | 58 KB | 52 |
+| Contact | 1.56 to 2.05 s | 0 | 21 KB | 166 KB | 15 KB | 0 KB | 58 KB | 17 |
 
 Sizes are bytes transferred (compressed), measured on a local `next start` server,
-so there is no real network distance on top of the emulated latency. Every page is
-under the 2.5 s "good" largest-paint mark. Four pages do not shift at all. On
-`/projects` the filter buttons move down one row when the web font arrives
-(0.058, inside the 0.1 "good" mark; it was 0.109 before the font fix in section 2).
-The cause: the body-text fallback has no bold face, so bold labels are wider in
-the fallback and wrap differently. A bold fallback face sized to Archivo's bold
-widths would remove it; that is left to the owner of the font setup. Photos below
-the first screen load lazily (for example 96 of 105 on `/projects`). The site also has a Lighthouse study with
+so there is no real network distance on top of the emulated latency. Sizes are
+from `6f9770b`. Largest-paint times are the range over three runs on 25 and 26
+December. They vary with the load on the test machine (an 8 GB Mac that was
+swapping, with other work running; the slowest run was at a load average of 7.4),
+because the 4x CPU slowdown is applied on top of whatever CPU is free. The lowest
+figures, from the quietest run, are all under the 2.5 s "good" mark; the busiest
+run put home and products near 3 s. No page shifts its layout while loading. On
+`/projects` it was 0.109 before the font fix in section 2, and 0.058 in one
+intermediate run. Photos below the first screen load lazily (for example 120 of
+129 on `/projects`). The site also has a Lighthouse study with
 before-and-after figures in `docs/performance-report.md`.
 
 ## 9. Remaining limitations
@@ -324,10 +325,10 @@ before-and-after figures in `docs/performance-report.md`.
   normal build.
 - **Third-party content.** The YouTube player and the Google map are outside this
   site's control. Their own accessibility was not audited.
-- **Printed-catalogue pages, added after this run.** The printed catalogue was
-  being added while the final run went on: new models and grids on sub-range and
-  product pages, and new `/products/park-furniture/*` pages. Those changes were not
-  in the tested code, so they need the same checks once they are finished.
+- **Typography change after this run.** A site-wide typography change (fonts,
+  sizes, line heights) was started by another session on 26 December, after the
+  final run. Text size, contrast, spacing and overflow results may change with it,
+  so the checks need to run again once it is finished.
 - **Customer logos.** The logo row shows third-party trade marks taken from public
   sources (see `docs/client-logos.md`). The business owner must confirm each
   customer and, where required, get permission to show the logo before launch.
