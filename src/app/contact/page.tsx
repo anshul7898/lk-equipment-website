@@ -6,7 +6,6 @@ import { Suspense } from "react";
 import { WhatsAppIcon } from "@/components/contact-actions";
 import { ContactFormFromParams, EnquiryForm } from "@/components/enquiry-form";
 import { LaneStripe } from "@/components/hero-lanes";
-import { ArrowIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { MapEmbed } from "@/components/map-embed";
 import { PageIntro, mapsDirectionsHref } from "@/components/sections";
@@ -71,7 +70,7 @@ export default function ContactPage() {
           <div>
             <h2 className="h-panel">{site.office.label}</h2>
             <address className="mt-2 not-italic text-slate">
-              <OfficeLink className="block">
+              <OfficeLink hintClassName="text-cyan-ink">
                 <span className="block">{site.name}</span>
                 {site.office.lines.map((l) => (
                   <span key={l} className="block">
@@ -80,10 +79,6 @@ export default function ContactPage() {
                 ))}
               </OfficeLink>
             </address>
-            <a href={mapsDirectionsHref()} className="group mt-2 inline-flex items-center gap-2 font-semibold text-cyan-ink hover:underline" target="_blank" rel="noopener noreferrer">
-              Get directions<span className="sr-only"> on Google Maps (opens in a new tab)</span>
-              <ArrowIcon className="h-4 w-4" />
-            </a>
           </div>
 
           <div>

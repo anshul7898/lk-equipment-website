@@ -463,7 +463,7 @@ export default function HomePage() {
             </a>
             <h3 className="mt-7 font-bold text-white">{site.office.label}</h3>
             <address className="mt-1 not-italic">
-              <OfficeLink className="block">
+              <OfficeLink hintClassName="text-white">
                 {site.office.lines.map((l) => (
                   <span key={l} className="block">
                     {l}

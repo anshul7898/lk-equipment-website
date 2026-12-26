@@ -27,7 +27,7 @@ export async function SiteFooter() {
           <Logo tone="light" />
           <p className="lead mt-5 max-w-sm">{site.tagline}.</p>
           <address className="mt-5 not-italic">
-            <OfficeLink className="block">
+            <OfficeLink hintClassName="text-white">
               {site.office.lines.map((l) => (
                 <span key={l} className="block">
                   {l}

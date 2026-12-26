@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
       <section className="container-page py-14 md:py-20">
         <div className="prose-lk text-md">
           <p>
-            This policy explains what happens to the details you send to {site.name}, <OfficeLink className="link">{site.office.lines.join(", ")}</OfficeLink>, through this website.
+            This policy explains what happens to the details you send to {site.name}, <OfficeLink inline>{site.office.lines.join(", ")}</OfficeLink>, through this website.
           </p>
 
           <h2>What we collect</h2>

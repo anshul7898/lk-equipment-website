@@ -58,3 +58,12 @@ export function YouTubeIcon({ className = "h-5 w-5" }: IconProps) {
     </svg>
   );
 }
+
+export function MapPinIcon({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" {...line} className={className}>
+      <path d="M12 21s-7-6.2-7-11.500a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+      <circle cx="12" cy="9.500" r="2.500" />
+    </svg>
+  );
+}
